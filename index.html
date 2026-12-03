@@ -1,288 +1,532 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>주식회사 코어스칼라 | CoreScalar Inc.</title>
-    <style>
-        :root {
-            --bg-color: #ffffff;
-            --text-main: #111827;
-            --text-muted: #4b5563;
-            --border-color: #e5e7eb;
-            --accent-color: #0f172a;
-            --surface-color: #f8fafc;
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-        }
-        .container {
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-        header {
-            border-bottom: 1px solid var(--border-color);
-            padding: 24px 0;
-        }
-        .header-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-        .brand {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--accent-color);
-            letter-spacing: -0.02em;
-        }
-        .brand span {
-            font-weight: 400;
-            color: var(--text-muted);
-            font-size: 1rem;
-            margin-left: 6px;
-        }
-        nav {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-        nav a {
-            text-decoration: none;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            font-weight: 500;
-        }
-        nav a:hover {
-            color: var(--accent-color);
-        }
-        .lang-switch {
-            display: inline-block;
-            padding: 4px 10px;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--accent-color);
-            background-color: var(--surface-color);
-        }
-        .lang-switch:hover {
-            background-color: #e2e8f0;
-        }
-        .hero {
-            padding: 64px 0 48px;
-            border-bottom: 1px solid var(--border-color);
-        }
-        .hero-tag {
-            display: inline-block;
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #2563eb;
-            background: #eff6ff;
-            padding: 4px 10px;
-            border-radius: 4px;
-            margin-bottom: 16px;
-        }
-        .hero h1 {
-            font-size: 2rem;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            margin-bottom: 16px;
-            line-height: 1.3;
-        }
-        .hero p {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            max-width: 720px;
-            margin-bottom: 12px;
-        }
-        .hero .en-sub {
-            font-size: 0.95rem;
-            color: #6b7280;
-        }
-        section {
-            padding: 48px 0;
-            border-bottom: 1px solid var(--border-color);
-        }
-        h2 {
-            font-size: 1.35rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            letter-spacing: -0.02em;
-        }
-        h2 span {
-            font-size: 0.95rem;
-            font-weight: 400;
-            color: var(--text-muted);
-            margin-left: 8px;
-        }
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-        }
-        .info-card {
-            background: var(--surface-color);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 20px;
-        }
-        .info-card h3 {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-        .info-card p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-        .notice-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 16px;
-        }
-        .notice-desc {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin-bottom: 16px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.95rem;
-        }
-        th, td {
-            padding: 14px 12px;
-            text-align: left;
-            border-bottom: 1px solid var(--border-color);
-        }
-        th {
-            background-color: var(--surface-color);
-            font-weight: 600;
-            color: var(--text-main);
-            border-top: 1px solid var(--accent-color);
-        }
-        .col-no { width: 10%; text-align: center; }
-        .col-date { width: 20%; color: var(--text-muted); }
-        footer {
-            padding: 36px 0 48px;
-            font-size: 0.875rem;
-            color: var(--text-muted);
-        }
-        .footer-info p {
-            margin-bottom: 6px;
-        }
-        .footer-info a {
-            color: var(--accent-color);
-            text-decoration: none;
-        }
-        .footer-info a:hover {
-            text-decoration: underline;
-        }
-        .copyright {
-            margin-top: 16px;
-            font-size: 0.8rem;
-            color: #9ca3af;
-        }
-        @media (max-width: 600px) {
-            .hero h1 { font-size: 1.5rem; }
-            .col-date { width: 28%; font-size: 0.85rem; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>주식회사 코어스칼라 (CoreScalar Inc.) | O(1) 스칼라-벡터 연산 엔진</title>
+  <meta name="description" content="4차원 텐서 연산 및 삼각함수 병목을 배제한 3차원 유클리드 스칼라-벡터 상태 갱신 엔진 및 무손실 보정 프로토콜 - 주식회사 코어스칼라" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-card: #111827;
+      --bg-card-alt: #162033;
+      --border: #1e293b;
+      --border-accent: #2563eb;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #2563eb;
+      --green: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 1.1rem; color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 7px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      color: #fff; font-weight: 800; font-size: 0.9rem;
+    }
+    nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    nav a { color: var(--text-muted); font-size: 0.92rem; font-weight: 500; transition: color 0.15s; }
+    nav a:hover { color: var(--text); text-decoration: none; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-btn {
+      padding: 6px 12px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--bg-card);
+      color: var(--text); font-size: 0.85rem; font-weight: 600;
+    }
+    .lang-btn:hover { border-color: var(--accent); text-decoration: none; }
+    .cta-sm {
+      padding: 7px 14px; border-radius: 6px;
+      background: var(--accent-strong); color: #fff;
+      font-size: 0.85rem; font-weight: 600;
+    }
+    .cta-sm:hover { background: #1d4ed8; text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 68px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 75% 15%, rgba(37, 99, 235, 0.16), transparent 48%);
+    }
+    .eyebrow {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent); font-size: 0.82rem; font-weight: 600; margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      line-height: 1.25; font-weight: 800; letter-spacing: -0.03em;
+      margin-bottom: 18px; max-width: 860px;
+    }
+    .hero p.lead {
+      font-size: 1.08rem; color: var(--text-muted);
+      max-width: 780px; margin-bottom: 30px;
+    }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 44px; }
+    .btn-primary {
+      padding: 13px 22px; border-radius: 8px;
+      background: var(--accent-strong); color: #fff;
+      font-weight: 600; font-size: 0.96rem;
+    }
+    .btn-primary:hover { background: #1d4ed8; text-decoration: none; }
+    .btn-secondary {
+      padding: 13px 22px; border-radius: 8px;
+      background: var(--bg-card); color: var(--text);
+      border: 1px solid var(--border); font-weight: 600; font-size: 0.96rem;
+    }
+    .btn-secondary:hover { border-color: var(--accent); text-decoration: none; }
+
+    .metrics-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .metric-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px;
+    }
+    .metric-val {
+      font-size: 1.65rem; font-weight: 800; color: var(--accent);
+      letter-spacing: -0.02em; margin-bottom: 4px;
+    }
+    .metric-label { font-size: 0.92rem; font-weight: 600; color: var(--text); }
+    .metric-sub { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; }
+
+    /* Sections */
+    section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+    .sec-tag {
+      font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--accent); margin-bottom: 8px;
+    }
+    h2 {
+      font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .sec-desc { color: var(--text-muted); max-width: 760px; margin-bottom: 34px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px;
+    }
+    .card h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .card p, .card li { color: var(--text-muted); font-size: 0.94rem; }
+    .card ul { padding-left: 18px; margin-top: 8px; }
+    .card li { margin-bottom: 6px; }
+
+    .pill {
+      display: inline-block; padding: 3px 9px; border-radius: 6px;
+      font-size: 0.78rem; font-weight: 600; margin-bottom: 10px;
+      background: rgba(16, 185, 129, 0.14); color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .pill-amber {
+      background: rgba(245, 158, 11, 0.14); color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto; border: 1px solid var(--border);
+      border-radius: 12px; background: var(--bg-card);
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-card-alt); color: var(--text); font-weight: 700; white-space: nowrap; }
+    td { color: var(--text-muted); }
+    td strong { color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    .highlight-cell { color: var(--accent); font-weight: 700; }
+
+    /* Notice toggle */
+    .notice-title-btn {
+      background: none; border: none; color: var(--text);
+      font-size: 0.94rem; font-weight: 600; cursor: pointer;
+      text-align: left; padding: 0; font-family: inherit;
+    }
+    .notice-title-btn:hover { color: var(--accent); text-decoration: underline; }
+    .notice-detail {
+      display: none; background: #0f172a; padding: 18px 20px;
+      color: var(--text-muted); font-size: 0.9rem; line-height: 1.7;
+    }
+    .notice-detail.open { display: table-cell; }
+
+    /* Contact Box */
+    .cta-box {
+      background: linear-gradient(135deg, #111827, #172554);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 14px; padding: 32px;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .cta-box h3 { font-size: 1.35rem; margin-bottom: 8px; }
+    .cta-box p { color: var(--text-muted); max-width: 640px; font-size: 0.95rem; }
+
+    /* Footer */
+    footer { padding: 40px 0; color: var(--text-muted); font-size: 0.88rem; }
+    .footer-grid {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px;
+    }
+    .footer-grid strong { color: var(--text); }
+    @media (max-width: 760px) {
+      nav { display: none; }
+      .hero { padding: 56px 0 48px; }
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <div class="container header-inner">
-            <div class="brand">주식회사 코어스칼라 <span>CoreScalar Inc.</span></div>
-            <nav>
-                <a href="#about">기업개요</a>
-                <a href="#notice">전자공고</a>
-                <a href="#contact">연락처</a>
-                <a href="en.html" class="lang-switch" lang="en">English</a>
-            </nav>
+<header>
+  <div class="container nav-wrap">
+    <a href="#" class="brand">
+      <span class="brand-badge">CS</span>
+      <span>주식회사 코어스칼라 <small style="color:var(--text-muted);font-weight:500;">CoreScalar Inc.</small></span>
+    </a>
+    <nav>
+      <a href="#about">기업개요</a>
+      <a href="#tech">핵심기술</a>
+      <a href="#benchmarks">성능검증</a>
+      <a href="#ip">특허·학술</a>
+      <a href="#notices">전자공고</a>
+      <a href="#contact">문의·PoC</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="en.html" class="lang-btn" title="Switch to English">EN</a>
+      <a href="mailto:k.jung@corescalar.com?subject=%5B%EA%B8%B0%EC%88%A0%EA%B2%80%EC%A6%9D%20PoC%20%EB%AC%B8%EC%9D%98%5D%20CoreScalar%20%EC%97%B0%EC%82%B0%20%EC%97%94%EC%A7%84%20%ED%8F%89%EA%B0%80%20%ED%8C%A8%ED%82%A4%EC%A7%80%20%EC%9A%94%EC%B2%AD" class="cta-sm">PoC 문의</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">O(1) 3D Euclidean Scalar-Vector Computational Engine</span>
+      <h1>다차원 텐서 연산 병목을 대체하는<br/>3차원 유클리드 스칼라-벡터 연산 엔진</h1>
+      <p class="lead">
+        주식회사 코어스칼라(CoreScalar Inc.)는 4차원 계량·크리스토펠 텐서 및 반복 삼각함수 연산을 배제하고,
+        고정 48바이트(FP64) 상태 업데이트와 무손실 스칼라 보정 프로토콜만으로
+        배정밀도 기계 오차 한계(<code>~1e-16</code>)의 정합성과 대배치 GPU VRAM 절감을 달성하는 고성능 물리·궤도·AI 연산 소프트웨어를 개발합니다.
+      </p>
+      <div class="hero-btns">
+        <a href="#benchmarks" class="btn-primary">동일 환경(-O3) 실측 벤치마크 보기</a>
+        <a href="mailto:k.jung@corescalar.com?subject=%5B%EA%B8%B0%EC%88%A0%EA%B2%80%EC%A6%9D%20PoC%20%EB%AC%B8%EC%9D%98%5D%20CoreScalar%20%EC%97%B0%EC%82%B0%20%EC%97%94%EC%A7%84%20%ED%8F%89%EA%B0%80%20%ED%8C%A8%ED%82%A4%EC%A7%80%20%EC%9A%94%EC%B2%AD" class="btn-secondary">평가용 바이너리(.so) PoC 요청</a>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-val">3.8x – 5.4x</div>
+          <div class="metric-label">동일 컴파일러(-O3) 연산 가속</div>
+          <div class="metric-sub">4D 일반 크리스토펠 베이스라인 대비</div>
         </div>
-    </header>
-
-    <main class="container">
-        <div class="hero">
-            <div class="hero-tag">Computational Architecture &amp; IP Licensing</div>
-            <h1>주식회사 코어스칼라<br>CoreScalar Inc.</h1>
-            <p>고차원 텐서(Tensor) 연산을 경량 스칼라-벡터(Scalar-Vector) 상태 갱신 아키텍처로 치환하여 차세대 물리 시뮬레이션 및 AI 연산의 연산 오버헤드를 획기적으로 절감하는 원천 기술을 연구·개발하고 라이선싱합니다.</p>
-            <p class="en-sub">Developing and licensing next-generation algebraic state-update architectures that replace high-dimensional tensor overhead with lightweight scalar-vector computation.</p>
+        <div class="metric-card">
+          <div class="metric-val">48 Bytes</div>
+          <div class="metric-label">노드당 고정 상태 메모리 (FP64)</div>
+          <div class="metric-sub">FP32 기준 24B · O(1) 공간 복잡도</div>
         </div>
-
-        <section id="about">
-            <h2>사업 영역 <span>Business Areas</span></h2>
-            <div class="info-grid">
-                <div class="info-card">
-                    <h3>연산 가속 알고리즘 R&amp;D</h3>
-                    <p>3차원 스칼라 상태 갱신 기반의 실시간 물리 시뮬레이션 및 AI 연산 경량화 원천 알고리즘 개발</p>
-                </div>
-                <div class="info-card">
-                    <h3>지식재산권(IP) 관리 및 라이선싱</h3>
-                    <p>국내외 특허 포트폴리오 구축 및 글로벌 테크·항공우주·반도체 기업 대상 핵심 연산 IP 라이선싱</p>
-                </div>
-                <div class="info-card">
-                    <h3>소프트웨어 및 엔지니어링 솔루션</h3>
-                    <p>고성능 수치해석, 시뮬레이션 엔진 최적화 소프트웨어 개발 및 기술 자문</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="notice">
-            <div class="notice-header">
-                <h2>전자공고 <span>Public Notices</span></h2>
-            </div>
-            <p class="notice-desc">상법 제289조 제3항 및 당사 정관 규정에 따른 공식 전자공고 게시판입니다.</p>
-            <table>
-                <thead>
-                    <tr>
-                        <th class="col-no">번호</th>
-                        <th>공고 제목</th>
-                        <th class="col-date">공고일자</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="col-no">1</td>
-                        <td>주식회사 코어스칼라 공식 홈페이지 개설 및 전자공고 개시 안내</td>
-                        <td class="col-date">2026. 11. 14.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <section id="contact" style="border-bottom: none; padding-bottom: 16px;">
-            <h2>법인 정보 <span>Corporate Information</span></h2>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container footer-info">
-            <p><strong>상호:</strong> 주식회사 코어스칼라 (CoreScalar Inc.)</p>
-            <p><strong>대표이사:</strong> 정기만 (Kiman Jung)</p>
-            <p><strong>본점 소재지:</strong> 대한민국 세종특별자치시 보람동</p>
-            <p><strong>공고방법:</strong> 당사 인터넷 홈페이지 (https://corescalar.com)</p>
-            <p><strong>문의 이메일:</strong> <a href="mailto:k.jung@corescalar.com">k.jung@corescalar.com</a></p>
-            <div class="copyright">&copy; 2026 CoreScalar Inc. (주식회사 코어스칼라). All rights reserved.</div>
+        <div class="metric-card">
+          <div class="metric-val">≤ 1.34e-16</div>
+          <div class="metric-label">4D 일반상대론 대비 수치 정합성</div>
+          <div class="metric-sub">IEEE-754 이중정밀도 기계 오차 한계</div>
         </div>
-    </footer>
+        <div class="metric-card">
+          <div class="metric-val">-83.2% VRAM</div>
+          <div class="metric-label">8-Step Autograd 메모리 절감</div>
+          <div class="metric-sub">14.6GB T4에서 600만 배치 OOM 방지</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="sec-tag">About CoreScalar</div>
+      <h2>기업개요 및 해결하려는 연산 병목</h2>
+      <p class="sec-desc">
+        위성 궤도 전파, 고정밀 물리 시뮬레이션, 대규모 광선 추적 및 미분 가능 물리(Differentiable Physics) 파이프라인은
+        매 스텝 고차원 텐서 배열 할당과 삼각함수 호출로 인해 막대한 연산 지연과 GPU VRAM 고갈(OOM)을 겪고 있습니다.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>기존 4D 텐서·구면좌표 파이프라인의 한계</h3>
+          <ul>
+            <li>스텝당 4×4 계량 행렬 역연산 및 64성분 크리스토펠 텐서 축약 부하</li>
+            <li>구면 좌표계 극점 특이점(Polar Singularity) 및 반복 <code>sin/cos/atan2</code> 호출</li>
+            <li>자동미분(Autograd) 역전파 그래프 내 랭크 2 이상 중간 텐서 누적 보존으로 수백만 배치 규모에서 GPU 메모리 초과(OOM) 강제 종료 발생</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>코어스칼라의 3D 스칼라-벡터 아키텍처</h3>
+          <ul>
+            <li>다차원 텐서 배열을 선언하지 않고 3차원 데카르트 직교 벡터 내적·외적 및 고속 역제곱근(<code>rsqrt</code>)만으로 상태 갱신</li>
+            <li>무손실 스칼라 보정 프로토콜(Mode B)을 통해 강중력장·고속 회전(Kerr) 영역까지 4D 일반상대론과 이중정밀도 한계 내 동형 일치</li>
+            <li>C++/CUDA 네이티브 커널(<code>.so</code>) 형태로 기존 시뮬레이터 및 PyTorch 파이프라인에 즉시 플러그인 연동 가능</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technology -->
+  <section id="tech">
+    <div class="container">
+      <div class="sec-tag">Core Architecture</div>
+      <h2>핵심 기술 및 산업 적용 분야</h2>
+      <p class="sec-desc">
+        핵심 커널 수식은 특허 출원 및 평가용 바이너리 패키지로 보호되며, 아래의 3대 엔지니어링 모듈을 통해 현업 워크로드에 적용됩니다.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="pill">Dual-Mode Runtime</span>
+          <h3>Mode A / Mode B 하이브리드 커널</h3>
+          <p>
+            초고속 연산이 요구되는 약중력·대규모 광선 구간(Mode A)과 4차원 일반상대론과 무손실 정합성이 요구되는 정밀 궤도·강중력장 구간(Mode B)을 단일 C/CUDA API로 전환 실행합니다.
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill">Memory & OOM Control</span>
+          <h3>Autograd 그래프 텐서 보존량 82.6% 축소</h3>
+          <p>
+            역전파 그래프 내 랭크 2 이상 텐서(5,248 B/node) 보존을 완전히 제거하고 경량 스칼라 상태 변수만 유지하여, 보급형 16GB GPU에서도 600만 배치 이상을 OOM 없이 완주합니다.
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill">Cross-Domain Extension</span>
+          <h3>비보존·일반 텐서 스칼라-벡터 근사</h3>
+          <p>
+            보존계 물리 궤도뿐만 아니라 점성 유체(CFD), 이방성 구조해석(CAE), 6G/광학 전파, AI 자연 구배 최적화의 피셔 역행렬 연산까지 $O(1)$ 스칼라-벡터 구조로 확장 가능합니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benchmarks -->
+  <section id="benchmarks">
+    <div class="container">
+      <div class="sec-tag">Verified Benchmarks</div>
+      <h2>동일 컴파일러(-O3) 실측 벤치마크 요약</h2>
+      <p class="sec-desc">
+        모든 비교 실험은 동일한 컴파일러 최적화 옵션(<code>g++ -O3</code>, <code>nvcc -O3</code>) 및 동일 하드웨어(NVIDIA Tesla T4, 14.6GB VRAM) 환경에서 4D 일반 크리스토펠 솔버(4D Gen-Chr)와 1:1 대조 측정되었습니다.
+      </p>
+
+      <div class="table-wrap" style="margin-bottom:24px;">
+        <table>
+          <thead>
+            <tr>
+              <th>평가 항목</th>
+              <th>4D Gen-Chr (기존)</th>
+              <th>CoreScalar Mode A</th>
+              <th>CoreScalar Mode B (4D 보정)</th>
+              <th>비고 및 검증 조건</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>노드당 상태 메모리</strong></td>
+              <td>64 Bytes+ (4D 상태+텐서)</td>
+              <td class="highlight-cell">48 Bytes (FP64) / 24 Bytes (FP32)</td>
+              <td class="highlight-cell">48 Bytes (FP64) / 24 Bytes (FP32)</td>
+              <td>O(1) 고정 공간 복잡도</td>
+            </tr>
+            <tr>
+              <td><strong>GPU 연산 속도 (FP32, 1M Rays)</strong></td>
+              <td>37.71 ms (26.5 M-Ray/s)</td>
+              <td class="highlight-cell">7.01 ms (5.38x 가속)</td>
+              <td class="highlight-cell">8.48 ms (4.45x 가속 · 117.9 M-Ray/s)</td>
+              <td>Tesla T4, 120-Step RK4</td>
+            </tr>
+            <tr>
+              <td><strong>GPU 연산 속도 (FP64, 1M Rays)</strong></td>
+              <td>896.56 ms</td>
+              <td class="highlight-cell">188.57 ms (4.75x 가속)</td>
+              <td class="highlight-cell">234.21 ms (3.83x 가속)</td>
+              <td>Tesla T4, 120-Step RK4</td>
+            </tr>
+            <tr>
+              <td><strong>CPU 싱글코어 속도 (100K Rays)</strong></td>
+              <td>4,066.9 ms</td>
+              <td class="highlight-cell">896.5 ms (4.54x 가속)</td>
+              <td class="highlight-cell">1,019.2 ms (3.99x 가속)</td>
+              <td><code>g++ -O3</code>, FP64</td>
+            </tr>
+            <tr>
+              <td><strong>수치 정합성 (Kerr / 1PN·2PN)</strong></td>
+              <td>기준선 (4D GR)</td>
+              <td>1PN 일치 / 강장 2~6% 편차</td>
+              <td class="highlight-cell">상대 오차 ≤ 1.34 × 10⁻¹⁶</td>
+              <td>GPS, 수성 세차, GP-B, Kerr 검증</td>
+            </tr>
+            <tr>
+              <td><strong>8-Step Autograd VRAM (2M 배치)</strong></td>
+              <td>12,751.2 MB</td>
+              <td class="highlight-cell">1,610.8 MB (-87.4%)</td>
+              <td class="highlight-cell">2,137.2 MB (-83.2%)</td>
+              <td>PyTorch FP32 역전파 그래프</td>
+            </tr>
+            <tr>
+              <td><strong>대배치 실행 한계 (4M / 6M 배치)</strong></td>
+              <td style="color:#f87171;font-weight:700;">OOM (강제 종료)</td>
+              <td class="highlight-cell">3,272.8 MB / 4,799.9 MB (완주)</td>
+              <td class="highlight-cell">4,374.8 MB / 6,379.2 MB (완주)</td>
+              <td>14.6GB VRAM 환경 OOM 방지</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- IP & Peer Review -->
+  <section id="ip">
+    <div class="container">
+      <div class="sec-tag">IP & Academic Validation</div>
+      <h2>지식재산권 및 학술 검증 현황</h2>
+      <p class="sec-desc">
+        핵심 연산 파이프라인과 보정 프로토콜은 국내 특허 출원으로 권리화되어 있으며, 이론적 정합성은 국제 학술지 동료심사 트랙을 통해 검증받고 있습니다.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="pill">Patent Pending</span>
+          <h3>국내 특허 출원 완료</h3>
+          <p>
+            3차원 유클리드 스칼라 상태 업데이트, 무손실 보정 프로토콜, 역전파 VRAM 절감 및 비보존 일반 텐서 근사 아키텍처에 대해 국내 특허 출원(<strong>출원번호 10-2026-0221950</strong> 등)이 진행 중입니다.
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill pill-amber">Peer-Review Track</span>
+          <h3>Elsevier <em>Nuclear Physics B</em> 심사 진행</h3>
+          <p>
+            유한 상태 갱신 용량과 진공 유전율·투자율 변조 기반의 대수학적 도출 논문은 엘스비어(Elsevier) 투고 후 정식 동료심사 트랙을 통해 <strong><em>Nuclear Physics B</em> (With Editor)</strong> 단계에 있습니다.
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill">Independent Verification</span>
+          <h3>독립 검증용 평가 패키지(.so) 제공</h3>
+          <p>
+            핵심 커널 수식이 보호된 컴파일 완료 바이너리(<code>libcs_rel_cpu.so</code>, <code>libcs_rel_gpu.so</code>)와 독립 검증 스크립트를 통해 파트너사 환경에서 직접 성능과 정합성을 재현할 수 있습니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Public Notices (상법상 전자공고 유지) -->
+  <section id="notices">
+    <div class="container">
+      <div class="sec-tag">Corporate Public Notices</div>
+      <h2>전자공고</h2>
+      <p class="sec-desc">
+        당사 정관 규정에 의거하여 상법상 공고사항을 아래와 같이 게재합니다. 제목을 클릭하시면 공고 전문을 확인하실 수 있습니다.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:110px;">공고번호</th>
+              <th>공고 제목</th>
+              <th style="width:140px;">공고일자</th>
+              <th style="width:110px;">구분</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2026-01</td>
+              <td>
+                <button type="button" class="notice-title-btn" onclick="toggleNotice('notice-1')">
+                  주식회사 코어스칼라 법인 설립 공고
+                </button>
+              </td>
+              <td>2026. 11. 17.</td>
+              <td>설립공고</td>
+            </tr>
+            <tr>
+              <td colspan="4" id="notice-1" class="notice-detail">
+                <strong>[공고 제2026-01호] 주식회사 코어스칼라 설립 공고</strong><br/><br/>
+                당사는 상법 및 정관 규정에 따라 아래와 같이 법인을 설립하였음을 공고합니다.<br/>
+                1. 상호: 주식회사 코어스칼라 (CoreScalar Inc.)<br/>
+                2. 본점 소재지: 세종특별자치시 남세종로 454 (보람동)<br/>
+                3. 목적: 물리·공학·인공지능 연산 가속 소프트웨어 연구개발 및 라이선싱업 등<br/>
+                4. 대표이사: 정기만<br/>
+                5. 공고방법: 당사 인터넷 홈페이지(https://corescalar.com)에 게재함.<br/><br/>
+                2026년 11월 17일<br/>
+                주식회사 코어스칼라 대표이사 정기만
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / PoC -->
+  <section id="contact" style="border-bottom:none;">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h3>실무 검증(PoC) 및 기술협력 문의</h3>
+          <p>
+            자체 궤도 전파·비행역학(FDS), 다중물리 시뮬레이션, 대규모 광선 추적 또는 미분 가능 물리 파이프라인에 대한
+            독립 벤치마크 재현 및 평가용 바이너리(<code>.so</code>) 패키지가 필요하신 경우 아래 공식 이메일로 문의해 주십시오.
+          </p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="mailto:k.jung@corescalar.com?subject=%5B%EA%B8%B0%EC%88%A0%EA%B2%80%EC%A6%9D%20PoC%20%EB%AC%B8%EC%9D%98%5D%20CoreScalar%20%EC%97%B0%EC%82%B0%20%EC%97%94%EC%A7%84%20%ED%8F%89%EA%B0%80%20%ED%8C%A8%ED%82%A4%EC%A7%80%20%EC%9A%94%EC%B2%AD" class="btn-primary">
+            k.jung@corescalar.com 메일 보내기
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <strong>주식회사 코어스칼라 (CoreScalar Inc.)</strong> · 대표이사 정기만<br/>
+      본점: 세종특별자치시 남세종로 454 (보람동) · 이메일: <a href="mailto:k.jung@corescalar.com">k.jung@corescalar.com</a>
+    </div>
+    <div>
+      © 2026 CoreScalar Inc. All rights reserved. · <a href="en.html">English Version</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleNotice(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('open');
+  }
+</script>
 </body>
 </html>
-Google Drive에 저장됨
