@@ -1,331 +1,458 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CoreScalar Inc. | Computational Architecture &amp; IP Licensing</title>
-    <style>
-        :root {
-            --bg-color: #ffffff;
-            --text-main: #111827;
-            --text-muted: #4b5563;
-            --border-color: #e5e7eb;
-            --accent-color: #0f172a;
-            --surface-color: #f8fafc;
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-        }
-        .container {
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-        header {
-            border-bottom: 1px solid var(--border-color);
-            padding: 24px 0;
-        }
-        .header-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-        .brand {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--accent-color);
-            letter-spacing: -0.02em;
-        }
-        .brand span {
-            font-weight: 400;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-left: 6px;
-        }
-        nav {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-        nav a {
-            text-decoration: none;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            font-weight: 500;
-        }
-        nav a:hover {
-            color: var(--accent-color);
-        }
-        .lang-switch {
-            display: inline-block;
-            padding: 4px 10px;
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--accent-color);
-            background-color: var(--surface-color);
-        }
-        .lang-switch:hover {
-            background-color: #e2e8f0;
-        }
-        .hero {
-            padding: 64px 0 48px;
-            border-bottom: 1px solid var(--border-color);
-        }
-        .hero-tag {
-            display: inline-block;
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #2563eb;
-            background: #eff6ff;
-            padding: 4px 10px;
-            border-radius: 4px;
-            margin-bottom: 16px;
-        }
-        .hero h1 {
-            font-size: 2rem;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            margin-bottom: 16px;
-            line-height: 1.3;
-        }
-        .hero p {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            max-width: 780px;
-            margin-bottom: 12px;
-        }
-        section {
-            padding: 48px 0;
-            border-bottom: 1px solid var(--border-color);
-        }
-        h2 {
-            font-size: 1.35rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            letter-spacing: -0.02em;
-        }
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-        }
-        .info-card {
-            background: var(--surface-color);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 20px;
-        }
-        .info-card h3 {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-        .info-card p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-        .section-desc {
-            font-size: 0.92rem;
-            color: var(--text-muted);
-            margin-bottom: 16px;
-        }
-        .bench-note {
-            margin-top: 14px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            background: var(--surface-color);
-            border-left: 3px solid var(--accent-color);
-            padding: 10px 14px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.92rem;
-        }
-        th, td {
-            padding: 13px 12px;
-            text-align: left;
-            border-bottom: 1px solid var(--border-color);
-        }
-        th {
-            background-color: var(--surface-color);
-            font-weight: 600;
-            color: var(--text-main);
-            border-top: 1px solid var(--accent-color);
-        }
-        .badge-ok {
-            font-weight: 600;
-            color: #0f172a;
-        }
-        .col-no { width: 10%; text-align: center; }
-        .col-date { width: 20%; color: var(--text-muted); }
-        footer {
-            padding: 36px 0 48px;
-            font-size: 0.875rem;
-            color: var(--text-muted);
-        }
-        .footer-info p {
-            margin-bottom: 6px;
-        }
-        .footer-info a {
-            color: var(--accent-color);
-            text-decoration: none;
-        }
-        .footer-info a:hover {
-            text-decoration: underline;
-        }
-        .copyright {
-            margin-top: 16px;
-            font-size: 0.8rem;
-            color: #9ca3af;
-        }
-        @media (max-width: 600px) {
-            .hero h1 { font-size: 1.5rem; }
-            .col-date { width: 28%; font-size: 0.85rem; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoreScalar Inc. | O(1) 3D Euclidean Scalar-Vector Computational Engine</title>
+  <meta name="description" content="Trigonometry-free, 3D Euclidean scalar-vector state-update engine and lossless calibration protocol replacing 4D tensor bottlenecks in physics, astrodynamics, and differentiable AI." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-card: #111827;
+      --bg-card-alt: #162033;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #2563eb;
+      --green: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 1.1rem; color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .brand-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 7px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      color: #fff; font-weight: 800; font-size: 0.9rem;
+    }
+    nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    nav a { color: var(--text-muted); font-size: 0.92rem; font-weight: 500; transition: color 0.15s; }
+    nav a:hover { color: var(--text); text-decoration: none; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-btn {
+      padding: 6px 12px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--bg-card);
+      color: var(--text); font-size: 0.85rem; font-weight: 600;
+    }
+    .lang-btn:hover { border-color: var(--accent); text-decoration: none; }
+    .cta-sm {
+      padding: 7px 14px; border-radius: 6px;
+      background: var(--accent-strong); color: #fff;
+      font-size: 0.85rem; font-weight: 600;
+    }
+    .cta-sm:hover { background: #1d4ed8; text-decoration: none; }
+
+    .hero {
+      padding: 84px 0 68px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 75% 15%, rgba(37, 99, 235, 0.16), transparent 48%);
+    }
+    .eyebrow {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent); font-size: 0.82rem; font-weight: 600; margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(1.95rem, 3.8vw, 2.95rem);
+      line-height: 1.2; font-weight: 800; letter-spacing: -0.03em;
+      margin-bottom: 18px; max-width: 880px;
+    }
+    .hero p.lead {
+      font-size: 1.08rem; color: var(--text-muted);
+      max-width: 800px; margin-bottom: 30px;
+    }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 44px; }
+    .btn-primary {
+      padding: 13px 22px; border-radius: 8px;
+      background: var(--accent-strong); color: #fff;
+      font-weight: 600; font-size: 0.96rem;
+    }
+    .btn-primary:hover { background: #1d4ed8; text-decoration: none; }
+    .btn-secondary {
+      padding: 13px 22px; border-radius: 8px;
+      background: var(--bg-card); color: var(--text);
+      border: 1px solid var(--border); font-weight: 600; font-size: 0.96rem;
+    }
+    .btn-secondary:hover { border-color: var(--accent); text-decoration: none; }
+
+    .metrics-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .metric-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px;
+    }
+    .metric-val {
+      font-size: 1.65rem; font-weight: 800; color: var(--accent);
+      letter-spacing: -0.02em; margin-bottom: 4px;
+    }
+    .metric-label { font-size: 0.92rem; font-weight: 600; color: var(--text); }
+    .metric-sub { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; }
+
+    section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+    .sec-tag {
+      font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--accent); margin-bottom: 8px;
+    }
+    h2 {
+      font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .sec-desc { color: var(--text-muted); max-width: 780px; margin-bottom: 34px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px;
+    }
+    .card h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+    .card p, .card li { color: var(--text-muted); font-size: 0.94rem; }
+    .card ul { padding-left: 18px; margin-top: 8px; }
+    .card li { margin-bottom: 6px; }
+
+    .pill {
+      display: inline-block; padding: 3px 9px; border-radius: 6px;
+      font-size: 0.78rem; font-weight: 600; margin-bottom: 10px;
+      background: rgba(16, 185, 129, 0.14); color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .pill-amber {
+      background: rgba(245, 158, 11, 0.14); color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .table-wrap {
+      overflow-x: auto; border: 1px solid var(--border);
+      border-radius: 12px; background: var(--bg-card);
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-card-alt); color: var(--text); font-weight: 700; white-space: nowrap; }
+    td { color: var(--text-muted); }
+    td strong { color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    .highlight-cell { color: var(--accent); font-weight: 700; }
+
+    .cta-box {
+      background: linear-gradient(135deg, #111827, #172554);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 14px; padding: 32px;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .cta-box h3 { font-size: 1.35rem; margin-bottom: 8px; }
+    .cta-box p { color: var(--text-muted); max-width: 650px; font-size: 0.95rem; }
+
+    footer { padding: 40px 0; color: var(--text-muted); font-size: 0.88rem; }
+    .footer-grid {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px;
+    }
+    .footer-grid strong { color: var(--text); }
+    @media (max-width: 760px) {
+      nav { display: none; }
+      .hero { padding: 56px 0 48px; }
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <div class="container header-inner">
-            <div class="brand">CoreScalar Inc. <span>주식회사 코어스칼라</span></div>
-            <nav>
-                <a href="#about">Business Areas</a>
-                <a href="#benchmark">Benchmarks</a>
-                <a href="#notice">Public Notices</a>
-                <a href="#contact">Contact</a>
-                <a href="index.html" class="lang-switch" lang="ko">한국어</a>
-            </nav>
+<header>
+  <div class="container nav-wrap">
+    <a href="#" class="brand">
+      <span class="brand-badge">CS</span>
+      <span>CoreScalar Inc.</span>
+    </a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#tech">Technology</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#ip">IP &amp; Research</a>
+      <a href="#contact">Evaluation &amp; Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="index.html" class="lang-btn" title="한국어 페이지로 전환">KR</a>
+      <a href="mailto:k.jung@corescalar.com?subject=Technical%20Evaluation%20%26%20PoC%20Inquiry%20%E2%80%93%20CoreScalar%20Engine" class="cta-sm">Request Evaluation</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">O(1) 3D Euclidean Scalar-Vector Computational Engine</span>
+      <h1>Replacing 4D Tensor Bottlenecks with<br/>O(1) 3D Euclidean Scalar-Vector Algebra</h1>
+      <p class="lead">
+        CoreScalar Inc. develops trigonometry-free C++/CUDA computational kernels and lossless scalar calibration protocols
+        that eliminate 4D metric/Christoffel tensor allocations—delivering <strong>3.8x–5.4x speedup</strong> under identical
+        <code>-O3</code> flags, a fixed <strong>48-byte FP64 state</strong>, machine-epsilon accuracy (<code>~1e-16</code>), and
+        <strong>81–83% GPU VRAM reduction</strong> to prevent Out-of-Memory (OOM) failures at multi-million batch scales.
+      </p>
+      <div class="hero-btns">
+        <a href="#benchmarks" class="btn-primary">View Verified (-O3) Benchmarks</a>
+        <a href="mailto:k.jung@corescalar.com?subject=Technical%20Evaluation%20%26%20PoC%20Inquiry%20%E2%80%93%20CoreScalar%20Engine" class="btn-secondary">Request Stripped .so Evaluation Package</a>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-val">3.8x – 5.4x</div>
+          <div class="metric-label">Speedup Under Identical -O3</div>
+          <div class="metric-sub">vs. 4D General Christoffel baselines</div>
         </div>
-    </header>
-
-    <main class="container">
-        <div class="hero">
-            <div class="hero-tag">Computational Architecture &amp; IP Licensing</div>
-            <h1>CoreScalar Inc.</h1>
-            <p>CoreScalar Inc. researches, develops, and licenses algebraic state-update architectures that replace high-dimensional tensor computation with lightweight scalar-vector pipelines—achieving lossless 4D general relativity accuracy (~10<sup>&minus;16</sup>) while reducing GPU VRAM usage by 82.6% and preventing Out-of-Memory (OOM) crashes.</p>
+        <div class="metric-card">
+          <div class="metric-val">48 Bytes</div>
+          <div class="metric-label">Fixed Per-State Footprint (FP64)</div>
+          <div class="metric-sub">24B in FP32 · Strict O(1) memory</div>
         </div>
-
-        <section id="about">
-            <h2>Business Areas &amp; Roadmap</h2>
-            <div class="info-grid">
-                <div class="info-card">
-                    <h3>Scalar-Vector Compute &amp; OOM Prevention</h3>
-                    <p>Replacing rank-2+ tensor overhead with 3D Euclidean scalar-vector state updates, expanding across both conservative and non-conservative systems (Patent Pending).</p>
-                </div>
-                <div class="info-card">
-                    <h3>Next-Gen Hardware Accelerator Concept</h3>
-                    <p>Hardware acceleration architecture (FPGA/ASIC concept covered in provisional filings) replacing trigonometric LUTs and 4&times;4 matrix arrays with vector dot/cross units, RSQRT, and fixed SRAM buffers.</p>
-                </div>
-                <div class="info-card">
-                    <h3>IP Licensing &amp; Evaluation SDKs</h3>
-                    <p>Licensing core algorithms and C++/CUDA/Python SDKs for aerospace, defense A-PNT, satellite OBC/orbit propagation, and CAE simulation workloads.</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="benchmark">
-            <h2>CoreScalar Relativity Engine v1.0 — Verified Benchmarks</h2>
-            <p class="section-desc">Benchmarked on identical hardware (NVIDIA Tesla T4, 14.6 GB VRAM) and compiler optimization flags (<code>g++ -O3</code>, <code>nvcc -O3</code>, PyTorch Autograd) against 4D General Christoffel and 4D Analytic baselines. Patent Pending.</p>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Metric &amp; Test Condition</th>
-                        <th>Baseline 4D Solver (Gen-Chr)</th>
-                        <th>CoreScalar 3D (Mode B: Lossless 4D)</th>
-                        <th>Measured Gain</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Accuracy vs. 4D GR</strong> (1PN / 2PN / Kerr)</td>
-                        <td>Exact 4D Reference</td>
-                        <td>Rel. Error &le; 1.34 &times; 10<sup>&minus;16</sup></td>
-                        <td class="badge-ok">Lossless Isomorphic Match</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Per-Node State Footprint</strong> (O(1))</td>
-                        <td>High-Rank 4D Tensor Arrays</td>
-                        <td>48 Bytes (FP64) / 24 Bytes (FP32)</td>
-                        <td class="badge-ok">Constant O(1) Memory</td>
-                    </tr>
-                    <tr>
-                        <td><strong>GPU Ray-Tracing</strong> (1M Rays, 120-Step RK4, FP32)</td>
-                        <td>37.71 ms (26.50 M-Ray/s)</td>
-                        <td>8.48 ms (117.94 M-Ray/s)</td>
-                        <td class="badge-ok">4.45x Faster (FP64: 3.83x)</td>
-                    </tr>
-                    <tr>
-                        <td><strong>8-Step Autograd Saved Graph</strong> (FP32)</td>
-                        <td>6,224.0 B/node (260 Tensors)</td>
-                        <td>1,084.0 B/node (Scalars &amp; 3D Vectors)</td>
-                        <td class="badge-ok">82.6% (5.74x) Graph Reduction</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Peak VRAM &amp; Batch Limit</strong> (14.6 GB T4, 8-Step)</td>
-                        <td>12,751.2 MB @ 2M; OOM at &ge; 4M</td>
-                        <td>2,137.2 MB @ 2M; 6,379.2 MB @ 6M</td>
-                        <td class="badge-ok">-83.2% VRAM @ 2M; No OOM @ 6M</td>
-                    </tr>
-                </tbody>
-            </table>
-            <div class="bench-note">
-                <strong>Fairness &amp; Methodology Note:</strong> All baselines and CoreScalar kernels were compiled with <code>-O3</code> under identical ray/batch inputs (120-step RK4 ray tracing; 8-step differentiable physics backward pass). FP64 1M-ray tracing improved from 896.56 ms to 234.21 ms (3.83x).
-            </div>
-        </section>
-
-        <section id="notice">
-            <h2>Public Notices (전자공고)</h2>
-            <p class="section-desc">Official statutory electronic public notice board pursuant to Article 289(3) of the Korean Commercial Act and the Articles of Incorporation.</p>
-            <table>
-                <thead>
-                    <tr>
-                        <th class="col-no">No.</th>
-                        <th>Notice Title</th>
-                        <th class="col-date">Date</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="col-no">1</td>
-                        <td>Notice of Official Website Launch and Commencement of Electronic Public Notices — CoreScalar Inc. (주식회사 코어스칼라 공식 홈페이지 개설 및 전자공고 개시 안내)</td>
-                        <td class="col-date">2026. 11. 14.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <section id="contact" style="border-bottom: none; padding-bottom: 16px;">
-            <h2>Corporate Information &amp; Written PoC Inquiries</h2>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container footer-info">
-            <p><strong>Company:</strong> CoreScalar Inc. (주식회사 코어스칼라)</p>
-            <p><strong>CEO:</strong> Kiman Jung (정기만)</p>
-            <p><strong>Headquarters:</strong> Boram-dong, Sejong-si, Republic of Korea</p>
-            <p><strong>Official Public Notice URL:</strong> https://corescalar.com</p>
-            <p><strong>Inquiries (Licensing &amp; Written PoC Evaluation):</strong> <a href="mailto:k.jung@corescalar.com">k.jung@corescalar.com</a></p>
-            <div class="copyright">&copy; 2026 CoreScalar Inc. All rights reserved.</div>
+        <div class="metric-card">
+          <div class="metric-val">≤ 1.34e-16</div>
+          <div class="metric-label">Isomorphic 4D GR Accuracy</div>
+          <div class="metric-sub">IEEE-754 double-precision limit</div>
         </div>
-    </footer>
+        <div class="metric-card">
+          <div class="metric-val">-83.2% VRAM</div>
+          <div class="metric-label">8-Step Autograd Memory Savings</div>
+          <div class="metric-sub">6M+ batch execution on 16GB T4 GPU</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="sec-tag">Overview</div>
+      <h2>Solving High-Frequency Tensor &amp; VRAM Bottlenecks</h2>
+      <p class="sec-desc">
+        High-frequency astrodynamics propagation, relativistic ray-tracing, and differentiable physics pipelines suffer from
+        severe memory-bandwidth saturation and GPU VRAM exhaustion caused by per-step rank-2/rank-3 tensor allocations and trigonometric evaluations.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Legacy 4D Tensor &amp; Spherical Solvers</h3>
+          <ul>
+            <li>Per-step 4×4 matrix inversions and 64-component Christoffel symbol contractions</li>
+            <li>Coordinate polar singularities and heavy transcendental calls (<code>sin</code>, <code>cos</code>, <code>atan2</code>)</li>
+            <li>Retaining rank ≥ 2 intermediate tensors across Autograd steps causes severe VRAM exhaustion and OOM crashes at multi-million batch scales</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>CoreScalar 3D Scalar-Vector Pipeline</h3>
+          <ul>
+            <li>Zero rank ≥ 2 tensor allocation; operates purely on 3D Cartesian dot/cross products and fast inverse square roots (<code>rsqrt</code>)</li>
+            <li>Lossless scalar calibration protocols (Mode B) match 4D General Relativity to machine epsilon across weak-field (1PN) and strong-field Kerr regimes</li>
+            <li>Delivered as drop-in C++/CUDA shared libraries (<code>.so</code>) compatible with existing simulation engines and PyTorch differentiable workflows</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technology -->
+  <section id="tech">
+    <div class="container">
+      <div class="sec-tag">Architecture</div>
+      <h2>Core Capabilities &amp; Domain Extensions</h2>
+      <p class="sec-desc">
+        Proprietary kernel formulations are protected via patent filings and stripped evaluation binaries, offering three production-ready capabilities.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="pill">Dual-Mode API</span>
+          <h3>Mode A &amp; Mode B Hybrid Execution</h3>
+          <p>
+            Switch seamlessly via a single C/CUDA API between ultra-fast uncalibrated 3D updates (Mode A, &gt;117M rays/s on T4) and lossless 4D-isomorphic calibrated execution (Mode B).
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill">Differentiable Physics</span>
+          <h3>82.6% Autograd Graph Reduction</h3>
+          <p>
+            Eliminates rank ≥ 2 saved tensors (5,248 B/node → 0 B/node) during multi-step backpropagation, enabling 4M–6M+ batch training on standard 16GB-class NVIDIA GPUs without OOM crashes.
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill">General Tensor Reduction</span>
+          <h3>Non-Conservative &amp; General Tensors</h3>
+          <p>
+            Extends O(1) scalar-vector reduction beyond conservative physics to asymmetric/non-conservative operators, CFD/CAE solvers, optical propagation, and rank-1 Fisher inverse approximations.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benchmarks -->
+  <section id="benchmarks">
+    <div class="container">
+      <div class="sec-tag">Verified Benchmarks</div>
+      <h2>Apple-to-Apple (-O3) Performance &amp; Accuracy</h2>
+      <p class="sec-desc">
+        All benchmarks were executed under identical compiler optimization flags (<code>g++ -O3</code> and <code>nvcc -O3</code>) on identical hardware (NVIDIA Tesla T4, 14.6 GB VRAM) against standard 4D General Christoffel baselines.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Metric / Workload</th>
+              <th>4D Gen-Chr Baseline</th>
+              <th>CoreScalar Mode A</th>
+              <th>CoreScalar Mode B (4D-Iso)</th>
+              <th>Test Configuration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Per-State Memory Footprint</strong></td>
+              <td>64 Bytes+ (4D state + tensors)</td>
+              <td class="highlight-cell">48 Bytes (FP64) / 24 Bytes (FP32)</td>
+              <td class="highlight-cell">48 Bytes (FP64) / 24 Bytes (FP32)</td>
+              <td>Strict O(1) space complexity</td>
+            </tr>
+            <tr>
+              <td><strong>GPU Throughput (FP32, 1M Rays)</strong></td>
+              <td>37.71 ms (26.5 M-Ray/s)</td>
+              <td class="highlight-cell">7.01 ms (5.38x speedup)</td>
+              <td class="highlight-cell">8.48 ms (4.45x · 117.9 M-Ray/s)</td>
+              <td>Tesla T4, 120-Step RK4</td>
+            </tr>
+            <tr>
+              <td><strong>GPU Throughput (FP64, 1M Rays)</strong></td>
+              <td>896.56 ms</td>
+              <td class="highlight-cell">188.57 ms (4.75x speedup)</td>
+              <td class="highlight-cell">234.21 ms (3.83x speedup)</td>
+              <td>Tesla T4, 120-Step RK4</td>
+            </tr>
+            <tr>
+              <td><strong>Single-Core CPU (100K Rays)</strong></td>
+              <td>4,066.9 ms</td>
+              <td class="highlight-cell">896.5 ms (4.54x speedup)</td>
+              <td class="highlight-cell">1,019.2 ms (3.99x speedup)</td>
+              <td><code>g++ -O3</code>, FP64</td>
+            </tr>
+            <tr>
+              <td><strong>Numerical Agreement vs. 4D GR</strong></td>
+              <td>Reference</td>
+              <td>Exact 1PN / 2–6% strong-field</td>
+              <td class="highlight-cell">Rel. Error ≤ 1.34 × 10⁻¹⁶</td>
+              <td>GPS, Mercury, GP-B, Kerr tests</td>
+            </tr>
+            <tr>
+              <td><strong>8-Step Autograd VRAM (2M Batch)</strong></td>
+              <td>12,751.2 MB</td>
+              <td class="highlight-cell">1,610.8 MB (-87.4%)</td>
+              <td class="highlight-cell">2,137.2 MB (-83.2%)</td>
+              <td>PyTorch FP32 backward pass</td>
+            </tr>
+            <tr>
+              <td><strong>Large-Batch Scaling (4M / 6M)</strong></td>
+              <td style="color:#f87171;font-weight:700;">OOM (CRASH)</td>
+              <td class="highlight-cell">3,272.8 MB / 4,799.9 MB (Pass)</td>
+              <td class="highlight-cell">4,374.8 MB / 6,379.2 MB (Pass)</td>
+              <td>14.6 GB VRAM OOM prevention</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- IP & Peer Review -->
+  <section id="ip">
+    <div class="container">
+      <div class="sec-tag">IP &amp; Academic Status</div>
+      <h2>Intellectual Property &amp; Peer-Review Validation</h2>
+      <p class="sec-desc">
+        CoreScalar's algorithms and memory-reduction architectures are protected by pending patent applications and undergoing formal peer review.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="pill">Patent Pending</span>
+          <h3>Korean Patent Filings</h3>
+          <p>
+            Core 3D Euclidean scalar state-update pipelines, lossless calibration protocols, and Autograd VRAM-reduction methods are patent-pending (including <strong>KR Patent App. No. 10-2026-0221950</strong>).
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill pill-amber">With Editor</span>
+          <h3>Elsevier <em>Nuclear Physics B</em></h3>
+          <p>
+            Our theoretical manuscript on algebraic derivation via finite state-update capacity and vacuum constitutive modulation was transferred via Elsevier's peer-review track to <strong><em>Nuclear Physics B</em></strong> (currently <em>With Editor</em>).
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill">PoC Ready</span>
+          <h3>Stripped Evaluation Binaries (.so)</h3>
+          <p>
+            Compiled CPU FP64 and CUDA SASS-only evaluation libraries (<code>.so</code>) plus standalone Python verification scripts are available for independent partner benchmarking without exposing proprietary source code.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / PoC -->
+  <section id="contact" style="border-bottom:none;">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h3>Technical Evaluation &amp; Partnership Inquiries</h3>
+          <p>
+            Interested in benchmarking our C++/CUDA kernels on your astrodynamics, ray-tracing, or differentiable physics workloads?
+            Contact us to receive our non-confidential technical summary and stripped evaluation binary package.
+          </p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="mailto:k.jung@corescalar.com?subject=Technical%20Evaluation%20%26%20PoC%20Inquiry%20%E2%80%93%20CoreScalar%20Engine" class="btn-primary">
+            Contact k.jung@corescalar.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <strong>CoreScalar Inc.</strong> · CEO: Kiman Jung<br/>
+      Headquarters: 454, Namsejong-ro, Sejong-si, Republic of Korea · Email: <a href="mailto:k.jung@corescalar.com">k.jung@corescalar.com</a>
+    </div>
+    <div>
+      © 2026 CoreScalar Inc. All rights reserved. · <a href="index.html">한국어 (Korean)</a>
+    </div>
+  </div>
+</footer>
 
 </body>
 </html>
