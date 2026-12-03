@@ -1,3 +1,8 @@
+
+
+
+HTML 아이콘
+index
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -52,15 +57,33 @@
             font-size: 1rem;
             margin-left: 6px;
         }
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
         nav a {
             text-decoration: none;
             color: var(--text-muted);
             font-size: 0.95rem;
-            margin-left: 20px;
             font-weight: 500;
         }
         nav a:hover {
             color: var(--accent-color);
+        }
+        .lang-switch {
+            display: inline-block;
+            padding: 4px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            background-color: var(--surface-color);
+        }
+        .lang-switch:hover {
+            background-color: #e2e8f0;
         }
         .hero {
             padding: 64px 0 48px;
@@ -160,11 +183,6 @@
         }
         .col-no { width: 10%; text-align: center; }
         .col-date { width: 20%; color: var(--text-muted); }
-        .notice-empty {
-            text-align: center;
-            color: var(--text-muted);
-            padding: 36px 12px;
-        }
         footer {
             padding: 36px 0 48px;
             font-size: 0.875rem;
@@ -172,6 +190,13 @@
         }
         .footer-info p {
             margin-bottom: 6px;
+        }
+        .footer-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        .footer-info a:hover {
+            text-decoration: underline;
         }
         .copyright {
             margin-top: 16px;
@@ -193,6 +218,7 @@
                 <a href="#about">기업개요</a>
                 <a href="#notice">전자공고</a>
                 <a href="#contact">연락처</a>
+                <a href="en.html" class="lang-switch" lang="en">English</a>
             </nav>
         </div>
     </header>
@@ -257,10 +283,11 @@
             <p><strong>대표이사:</strong> 정기만 (Kiman Jung)</p>
             <p><strong>본점 소재지:</strong> 대한민국 세종특별자치시 보람동</p>
             <p><strong>공고방법:</strong> 당사 인터넷 홈페이지 (https://corescalar.com)</p>
-            <p><strong>문의 이메일:</strong> contact@corescalar.com</p>
+            <p><strong>문의 이메일:</strong> <a href="mailto:k.jung@corescalar.com">k.jung@corescalar.com</a></p>
             <div class="copyright">&copy; 2026 CoreScalar Inc. (주식회사 코어스칼라). All rights reserved.</div>
         </div>
     </footer>
 
 </body>
 </html>
+Google Drive에 저장됨
