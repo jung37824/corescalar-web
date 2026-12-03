@@ -106,7 +106,7 @@
         .hero p {
             color: var(--text-muted);
             font-size: 1.05rem;
-            max-width: 760px;
+            max-width: 780px;
             margin-bottom: 12px;
         }
         section {
@@ -143,6 +143,14 @@
             font-size: 0.92rem;
             color: var(--text-muted);
             margin-bottom: 16px;
+        }
+        .bench-note {
+            margin-top: 14px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: var(--surface-color);
+            border-left: 3px solid var(--accent-color);
+            padding: 10px 14px;
         }
         table {
             width: 100%;
@@ -211,72 +219,75 @@
         <div class="hero">
             <div class="hero-tag">Computational Architecture &amp; IP Licensing</div>
             <h1>CoreScalar Inc.</h1>
-            <p>CoreScalar Inc. researches, develops, and licenses next-generation algebraic state-update architectures that replace high-dimensional tensor overhead with lightweight 3D Euclidean scalar-vector computation—achieving lossless relativistic precision (~10<sup>&minus;16</sup>) while eliminating GPU VRAM Out-of-Memory (OOM) bottlenecks.</p>
+            <p>CoreScalar Inc. researches, develops, and licenses algebraic state-update architectures that replace high-dimensional tensor computation with lightweight scalar-vector pipelines—achieving lossless 4D general relativity accuracy (~10<sup>&minus;16</sup>) while reducing GPU VRAM usage by 82.6% and preventing Out-of-Memory (OOM) crashes.</p>
         </div>
 
         <section id="about">
-            <h2>Business Areas</h2>
+            <h2>Business Areas &amp; Roadmap</h2>
             <div class="info-grid">
                 <div class="info-card">
-                    <h3>Computational Acceleration R&amp;D</h3>
-                    <p>Developing parameter-free 3D scalar-vector state-update algorithms for real-time relativistic physics simulation, ray-tracing, and differentiable AI workloads.</p>
+                    <h3>Scalar-Vector Compute &amp; OOM Prevention</h3>
+                    <p>Replacing rank-2+ tensor overhead with 3D Euclidean scalar-vector state updates, expanding across both conservative and non-conservative systems (Patent Pending).</p>
                 </div>
                 <div class="info-card">
-                    <h3>IP Portfolio &amp; Licensing</h3>
-                    <p>Building domestic and international patent portfolios (Patent Pending) and licensing core compute IP to aerospace, defense, semiconductor, and CAE leaders.</p>
+                    <h3>Next-Gen Hardware Accelerator Concept</h3>
+                    <p>Hardware acceleration architecture (FPGA/ASIC concept covered in provisional filings) replacing trigonometric LUTs and 4&times;4 matrix arrays with vector dot/cross units, RSQRT, and fixed SRAM buffers.</p>
                 </div>
                 <div class="info-card">
-                    <h3>Software &amp; Engineering Solutions</h3>
-                    <p>Delivering C++/CUDA/Python SDKs and embedded onboard kernels (OBC/MCU) for satellite orbit propagation, anti-jamming navigation (A-PNT), and numerical simulation.</p>
+                    <h3>IP Licensing &amp; Evaluation SDKs</h3>
+                    <p>Licensing core algorithms and C++/CUDA/Python SDKs for aerospace, defense A-PNT, satellite OBC/orbit propagation, and CAE simulation workloads.</p>
                 </div>
             </div>
         </section>
 
         <section id="benchmark">
             <h2>CoreScalar Relativity Engine v1.0 — Verified Benchmarks</h2>
-            <p class="section-desc">Measured under identical hardware and compiler flags (NVIDIA Tesla T4 14.6 GB VRAM, <code>g++ -O3</code>, <code>nvcc -O3</code>). Patent Pending.</p>
+            <p class="section-desc">Benchmarked on identical hardware (NVIDIA Tesla T4, 14.6 GB VRAM) and compiler optimization flags (<code>g++ -O3</code>, <code>nvcc -O3</code>, PyTorch Autograd) against 4D General Christoffel and 4D Analytic baselines. Patent Pending.</p>
             <table>
                 <thead>
                     <tr>
-                        <th>Metric</th>
-                        <th>Conventional 4D Solver (Gen-Chr)</th>
+                        <th>Metric &amp; Test Condition</th>
+                        <th>Baseline 4D Solver (Gen-Chr)</th>
                         <th>CoreScalar 3D (Mode B: Lossless 4D)</th>
-                        <th>Advantage</th>
+                        <th>Measured Gain</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td><strong>Precision vs. 4D GR</strong> (1PN / 2PN / Kerr)</td>
+                        <td><strong>Accuracy vs. 4D GR</strong> (1PN / 2PN / Kerr)</td>
                         <td>Exact 4D Reference</td>
                         <td>Rel. Error &le; 1.34 &times; 10<sup>&minus;16</sup></td>
                         <td class="badge-ok">Lossless Isomorphic Match</td>
                     </tr>
                     <tr>
-                        <td><strong>Per-Node State Footprint</strong></td>
+                        <td><strong>Per-Node State Footprint</strong> (O(1))</td>
                         <td>High-Rank 4D Tensor Arrays</td>
                         <td>48 Bytes (FP64) / 24 Bytes (FP32)</td>
-                        <td class="badge-ok">O(1) Constant Memory</td>
+                        <td class="badge-ok">Constant O(1) Memory</td>
                     </tr>
                     <tr>
-                        <td><strong>GPU Ray-Tracing Throughput</strong> (1M Rays, FP32)</td>
+                        <td><strong>GPU Ray-Tracing</strong> (1M Rays, 120-Step RK4, FP32)</td>
                         <td>37.71 ms (26.50 M-Ray/s)</td>
                         <td>8.48 ms (117.94 M-Ray/s)</td>
                         <td class="badge-ok">4.45x Faster (FP64: 3.83x)</td>
                     </tr>
                     <tr>
-                        <td><strong>8-Step Autograd Saved Graph</strong></td>
+                        <td><strong>8-Step Autograd Saved Graph</strong> (FP32)</td>
                         <td>6,224.0 B/node (260 Tensors)</td>
                         <td>1,084.0 B/node (Scalars &amp; 3D Vectors)</td>
-                        <td class="badge-ok">82.6% (5.74x) VRAM Reduction</td>
+                        <td class="badge-ok">82.6% (5.74x) Graph Reduction</td>
                     </tr>
                     <tr>
-                        <td><strong>Large-Batch Limit</strong> (14.6 GB T4, 8-Step)</td>
-                        <td>OOM Crash at &ge; 4M Batch</td>
-                        <td>6M Batch Completed (6,379 MB, 386 ms)</td>
-                        <td class="badge-ok">Eliminates OOM Crashes</td>
+                        <td><strong>Peak VRAM &amp; Batch Limit</strong> (14.6 GB T4, 8-Step)</td>
+                        <td>12,751.2 MB @ 2M; OOM at &ge; 4M</td>
+                        <td>2,137.2 MB @ 2M; 6,379.2 MB @ 6M</td>
+                        <td class="badge-ok">-83.2% VRAM @ 2M; No OOM @ 6M</td>
                     </tr>
                 </tbody>
             </table>
+            <div class="bench-note">
+                <strong>Fairness &amp; Methodology Note:</strong> All baselines and CoreScalar kernels were compiled with <code>-O3</code> under identical ray/batch inputs (120-step RK4 ray tracing; 8-step differentiable physics backward pass). FP64 1M-ray tracing improved from 896.56 ms to 234.21 ms (3.83x).
+            </div>
         </section>
 
         <section id="notice">
@@ -301,7 +312,7 @@
         </section>
 
         <section id="contact" style="border-bottom: none; padding-bottom: 16px;">
-            <h2>Corporate Information &amp; PoC Inquiries</h2>
+            <h2>Corporate Information &amp; Written PoC Inquiries</h2>
         </section>
     </main>
 
