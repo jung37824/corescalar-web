@@ -1,28 +1,30 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>주식회사 코어스칼라 (CoreScalar Inc.) | O(1) 스칼라-벡터 연산 엔진</title>
-  <meta name="description" content="4차원 텐서 연산 및 삼각함수 병목을 배제한 3차원 유클리드 스칼라-벡터 상태 갱신 엔진 및 무손실 보정 프로토콜 - 주식회사 코어스칼라" />
+  <title>CoreScalar Inc. | Deterministic O(1) Scalar-Vector Engines for GNSS, Swarm &amp; 6-DOF Physics</title>
+  <meta name="description" content="CoreScalar Inc. builds zero-allocation, pure C99 ABI scalar-vector computational engines for Multi-GNSS positioning (RTK/PPP), 2D/3D swarm collision avoidance, and strict non-penetrating 6-DOF rigid-body physics." />
   <style>
     :root {
       --bg: #0b1120;
       --bg-card: #111827;
       --bg-card-alt: #162033;
+      --bg-elevated: #0f172a;
       --border: #1e293b;
-      --border-accent: #2563eb;
+      --border-strong: #334155;
       --text: #f1f5f9;
       --text-muted: #94a3b8;
       --accent: #38bdf8;
       --accent-strong: #2563eb;
       --green: #10b981;
       --amber: #f59e0b;
+      --red: #f87171;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Inter", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
@@ -30,13 +32,22 @@
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: #bae6fd;
+    }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 
     /* Header */
     header {
       position: sticky; top: 0; z-index: 100;
       background: rgba(11, 17, 32, 0.92);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .nav-wrap {
@@ -45,113 +56,144 @@
     }
     .brand {
       display: flex; align-items: center; gap: 10px;
-      font-weight: 700; font-size: 1.1rem; color: var(--text);
-      letter-spacing: -0.02em;
+      font-weight: 700; font-size: 1.08rem; color: var(--text);
+      letter-spacing: -0.02em; white-space: nowrap;
     }
+    .brand:hover { text-decoration: none; }
     .brand-badge {
       display: inline-flex; align-items: center; justify-content: center;
-      width: 30px; height: 30px; border-radius: 7px;
+      width: 32px; height: 32px; border-radius: 8px;
       background: linear-gradient(135deg, #2563eb, #38bdf8);
-      color: #fff; font-weight: 800; font-size: 0.9rem;
+      color: #fff; font-weight: 800; font-size: 0.92rem;
     }
     nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-    nav a { color: var(--text-muted); font-size: 0.92rem; font-weight: 500; transition: color 0.15s; }
+    nav a { color: var(--text-muted); font-size: 0.9rem; font-weight: 500; transition: color 0.15s; }
     nav a:hover { color: var(--text); text-decoration: none; }
     .nav-actions { display: flex; align-items: center; gap: 10px; }
     .lang-btn {
       padding: 6px 12px; border-radius: 6px;
-      border: 1px solid var(--border); background: var(--bg-card);
-      color: var(--text); font-size: 0.85rem; font-weight: 600;
+      border: 1px solid var(--border-strong); background: var(--bg-card);
+      color: var(--text); font-size: 0.84rem; font-weight: 600;
+      transition: border-color 0.15s;
     }
     .lang-btn:hover { border-color: var(--accent); text-decoration: none; }
     .cta-sm {
       padding: 7px 14px; border-radius: 6px;
       background: var(--accent-strong); color: #fff;
-      font-size: 0.85rem; font-weight: 600;
+      font-size: 0.84rem; font-weight: 600; white-space: nowrap;
     }
     .cta-sm:hover { background: #1d4ed8; text-decoration: none; }
 
     /* Hero */
     .hero {
-      padding: 84px 0 68px;
+      padding: 80px 0 64px;
       border-bottom: 1px solid var(--border);
-      background: radial-gradient(circle at 75% 15%, rgba(37, 99, 235, 0.16), transparent 48%);
+      background: radial-gradient(circle at 78% 12%, rgba(37, 99, 235, 0.18), transparent 46%),
+                  radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.08), transparent 40%);
     }
     .eyebrow {
-      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      display: inline-block; padding: 5px 13px; border-radius: 999px;
       background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3);
       color: var(--accent); font-size: 0.82rem; font-weight: 600; margin-bottom: 18px;
     }
     .hero h1 {
-      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
-      line-height: 1.25; font-weight: 800; letter-spacing: -0.03em;
-      margin-bottom: 18px; max-width: 860px;
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      line-height: 1.18; font-weight: 800; letter-spacing: -0.03em;
+      margin-bottom: 18px; max-width: 920px;
     }
     .hero p.lead {
-      font-size: 1.08rem; color: var(--text-muted);
-      max-width: 780px; margin-bottom: 30px;
+      font-size: 1.07rem; color: var(--text-muted);
+      max-width: 820px; margin-bottom: 30px;
     }
     .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 44px; }
     .btn-primary {
       padding: 13px 22px; border-radius: 8px;
       background: var(--accent-strong); color: #fff;
-      font-weight: 600; font-size: 0.96rem;
+      font-weight: 600; font-size: 0.95rem;
     }
     .btn-primary:hover { background: #1d4ed8; text-decoration: none; }
     .btn-secondary {
       padding: 13px 22px; border-radius: 8px;
       background: var(--bg-card); color: var(--text);
-      border: 1px solid var(--border); font-weight: 600; font-size: 0.96rem;
+      border: 1px solid var(--border-strong); font-weight: 600; font-size: 0.95rem;
     }
     .btn-secondary:hover { border-color: var(--accent); text-decoration: none; }
 
     .metrics-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 16px;
     }
     .metric-card {
       background: var(--bg-card); border: 1px solid var(--border);
       border-radius: 12px; padding: 20px;
     }
+    .metric-card.featured {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.06), var(--bg-card));
+    }
     .metric-val {
-      font-size: 1.65rem; font-weight: 800; color: var(--accent);
+      font-size: 1.6rem; font-weight: 800; color: var(--accent);
       letter-spacing: -0.02em; margin-bottom: 4px;
     }
+    .metric-card.featured .metric-val { color: #7dd3fc; }
     .metric-label { font-size: 0.92rem; font-weight: 600; color: var(--text); }
-    .metric-sub { font-size: 0.82rem; color: var(--text-muted); margin-top: 4px; }
+    .metric-sub { font-size: 0.81rem; color: var(--text-muted); margin-top: 4px; }
 
     /* Sections */
     section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+    .sec-header {
+      display: flex; flex-wrap: wrap; align-items: flex-end;
+      justify-content: space-between; gap: 16px; margin-bottom: 28px;
+    }
     .sec-tag {
-      font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--accent); margin-bottom: 8px;
+      font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.09em; color: var(--accent); margin-bottom: 8px;
     }
     h2 {
-      font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em;
-      margin-bottom: 12px;
+      font-size: clamp(1.55rem, 2.5vw, 1.9rem);
+      font-weight: 800; letter-spacing: -0.025em; margin-bottom: 10px;
     }
-    .sec-desc { color: var(--text-muted); max-width: 760px; margin-bottom: 34px; }
+    h3 { font-size: 1.12rem; font-weight: 700; color: var(--text); }
+    .sec-desc { color: var(--text-muted); max-width: 820px; font-size: 0.98rem; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+
     .card {
       background: var(--bg-card); border: 1px solid var(--border);
       border-radius: 12px; padding: 24px;
     }
-    .card h3 { font-size: 1.12rem; font-weight: 700; margin-bottom: 10px; color: var(--text); }
-    .card p, .card li { color: var(--text-muted); font-size: 0.94rem; }
+    .card h3 { margin-bottom: 10px; }
+    .card p, .card li { color: var(--text-muted); font-size: 0.93rem; }
     .card ul { padding-left: 18px; margin-top: 8px; }
     .card li { margin-bottom: 6px; }
+    .card-highlight {
+      border-color: rgba(56, 189, 248, 0.35);
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.07), var(--bg-card));
+    }
 
     .pill {
-      display: inline-block; padding: 3px 9px; border-radius: 6px;
-      font-size: 0.78rem; font-weight: 600; margin-bottom: 10px;
+      display: inline-block; padding: 3px 10px; border-radius: 6px;
+      font-size: 0.76rem; font-weight: 700; margin-bottom: 10px;
       background: rgba(16, 185, 129, 0.14); color: var(--green);
       border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .pill-blue {
+      background: rgba(56, 189, 248, 0.12); color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.32);
     }
     .pill-amber {
       background: rgba(245, 158, 11, 0.14); color: var(--amber);
       border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .sub-heading {
+      font-size: 1.05rem; font-weight: 700; color: var(--text);
+      margin: 28px 0 12px; display: flex; align-items: center; gap: 8px;
+    }
+    .sub-note {
+      font-size: 0.85rem; color: var(--text-muted); margin-top: 10px;
     }
 
     /* Tables */
@@ -159,15 +201,36 @@
       overflow-x: auto; border: 1px solid var(--border);
       border-radius: 12px; background: var(--bg-card);
     }
-    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; }
-    th, td { padding: 14px 16px; border-bottom: 1px solid var(--border); }
-    th { background: var(--bg-card-alt); color: var(--text); font-weight: 700; white-space: nowrap; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+    th, td { padding: 13px 15px; border-bottom: 1px solid var(--border); }
+    th {
+      background: var(--bg-card-alt); color: var(--text);
+      font-weight: 700; white-space: nowrap; font-size: 0.86rem;
+    }
     td { color: var(--text-muted); }
     td strong { color: var(--text); }
     tr:last-child td { border-bottom: none; }
+    tr.summary-row td {
+      background: rgba(56, 189, 248, 0.06);
+      color: var(--text); font-weight: 700;
+      border-top: 1px solid var(--border-strong);
+    }
     .highlight-cell { color: var(--accent); font-weight: 700; }
+    .good-cell { color: var(--green); font-weight: 700; }
+    .bad-cell { color: var(--red); font-weight: 600; }
 
-    /* Notice toggle */
+    /* Spec Strip */
+    .spec-strip {
+      display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 26px;
+    }
+    .spec-chip {
+      background: var(--bg-elevated); border: 1px solid var(--border-strong);
+      border-radius: 8px; padding: 7px 13px; font-size: 0.84rem; color: var(--text);
+      font-weight: 600;
+    }
+    .spec-chip span { color: var(--text-muted); font-weight: 400; margin-right: 4px; }
+
+    /* Notice toggle (KR) */
     .notice-title-btn {
       background: none; border: none; color: var(--text);
       font-size: 0.94rem; font-weight: 600; cursor: pointer;
@@ -180,41 +243,68 @@
     }
     .notice-detail.open { display: table-cell; }
 
-    /* Contact Box */
+    /* CTA Box */
     .cta-box {
       background: linear-gradient(135deg, #111827, #172554);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 14px; padding: 32px;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 14px; padding: 34px;
       display: flex; flex-wrap: wrap; align-items: center;
       justify-content: space-between; gap: 24px;
     }
-    .cta-box h3 { font-size: 1.35rem; margin-bottom: 8px; }
-    .cta-box p { color: var(--text-muted); max-width: 640px; font-size: 0.95rem; }
+    .cta-box h3 { font-size: 1.38rem; margin-bottom: 8px; }
+    .cta-box p { color: var(--text-muted); max-width: 660px; font-size: 0.95rem; }
+    .cta-checklist {
+      margin-top: 14px; display: flex; flex-wrap: wrap; gap: 12px;
+      font-size: 0.85rem; color: #cbd5e1;
+    }
+    .cta-checklist span {
+      background: rgba(15, 23, 42, 0.65); border: 1px solid var(--border-strong);
+      padding: 4px 10px; border-radius: 6px;
+    }
 
     /* Footer */
     footer { padding: 40px 0; color: var(--text-muted); font-size: 0.88rem; }
     .footer-grid {
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 20px;
     }
     .footer-grid strong { color: var(--text); }
+    .footer-right {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+    }
     .inception-badge-box {
-      display: inline-flex;
-      align-items: center;
-      background: #ffffff;
-      padding: 4px 6px;
-      border-radius: 4px;
-      border: 1px solid #e2e8f0;
-      margin-top: 5px;
+      display: inline-flex; align-items: center;
+      background: #ffffff; padding: 5px 8px;
+      border-radius: 6px; border: 1px solid #e2e8f0;
     }
     .inception-badge-box img {
-      display: block;
-      height: 44px;
-      width: auto;
+      display: block; height: 42px; width: auto;
     }
-    @media (max-width: 760px) {
+
+
+    .gh-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 15px; border-radius: 8px;
+      background: var(--bg-card-alt); color: var(--text);
+      border: 1px solid var(--border-strong);
+      font-size: 0.86rem; font-weight: 600; white-space: nowrap;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .gh-btn:hover {
+      border-color: var(--accent); background: rgba(56, 189, 248, 0.1);
+      color: var(--text); text-decoration: none;
+    }
+    .footer-repos {
+      display: flex; flex-wrap: wrap; gap: 8px 14px;
+      margin-top: 6px; font-size: 0.84rem;
+    }
+
+    @media (max-width: 860px) {
       nav { display: none; }
       .hero { padding: 56px 0 48px; }
+      .footer-right { align-items: flex-start; }
     }
+
   </style>
 </head>
 <body>
@@ -223,19 +313,19 @@
   <div class="container nav-wrap">
     <a href="#" class="brand">
       <span class="brand-badge">CS</span>
-      <span>주식회사 코어스칼라 <small style="color:var(--text-muted);font-weight:500;">CoreScalar Inc.</small></span>
+      <span>CoreScalar Inc.</span>
     </a>
     <nav>
-      <a href="#about">기업개요</a>
-      <a href="#tech">핵심기술</a>
-      <a href="#benchmarks">성능검증</a>
-      <a href="#ip">특허·학술</a>
-      <a href="#notices">전자공고</a>
-      <a href="#contact">문의·PoC</a>
+      <a href="#gnss">GNSS Nav</a>
+      <a href="#swarm">Swarm Nav</a>
+      <a href="#physics">6-DOF Physics</a>
+      <a href="#architecture">Core Math</a>
+      <a href="#ip">IP &amp; Security</a>
+      <a href="#contact">Evaluation</a>
     </nav>
     <div class="nav-actions">
-      <a href="en.html" class="lang-btn" title="Switch to English">EN</a>
-      <a href="mailto:k.jung@corescalar.com?subject=%5B%EA%B8%B0%EC%88%A0%EA%B2%80%EC%A6%9D%20PoC%20%EB%AC%B8%EC%9D%98%5D%20CoreScalar%20%EC%97%B0%EC%82%B0%20%EC%97%94%EC%A7%84%20%ED%8F%89%EA%B0%80%20%ED%8C%A8%ED%82%A4%EC%A7%80%20%EC%9A%94%EC%B2%AD" class="cta-sm">PoC 문의</a>
+      <a href="ko.html" class="lang-btn" title="한국어 페이지로 전환">KR</a>
+      <a href="mailto:k.jung@corescalar.com?subject=Encrypted%20Evaluation%20SDK%20Inquiry%20%E2%80%93%20CoreScalar%20Inc." class="cta-sm">Request PoC</a>
     </div>
   </div>
 </header>
@@ -244,261 +334,457 @@
   <!-- Hero -->
   <section class="hero">
     <div class="container">
-      <span class="eyebrow">O(1) 3D Euclidean Scalar-Vector Computational Engine</span>
-      <h1>다차원 텐서 연산 병목을 대체하는<br/>3차원 유클리드 스칼라-벡터 연산 엔진</h1>
+      <span class="eyebrow">Zero-Heap · Pure C99 ABI · Patent-Pending Scalar-Vector Engines</span>
+      <h1>Deterministic O(1) Scalar-Vector Engines for<br/>GNSS, Swarm Navigation &amp; 6-DOF Physics</h1>
       <p class="lead">
-        주식회사 코어스칼라(CoreScalar Inc.)는 4차원 계량·크리스토펠 텐서 및 반복 삼각함수 연산을 배제하고,
-        고정 48바이트(FP64) 상태 업데이트와 무손실 스칼라 보정 프로토콜만으로
-        배정밀도 기계 오차 한계(<code>~1e-16</code>)의 정합성과 대배치 GPU VRAM 절감을 달성하는 고성능 물리·궤도·AI 연산 소프트웨어를 개발합니다.
+        <strong>CoreScalar Inc.</strong> replaces heavy matrix/tensor bottlenecks and dynamic heap allocations with
+        proprietary scalar-vector state-update kernels. Delivered as ultra-compact, stripped C99 ABI native libraries
+        with <strong>zero C++ runtime (<code>libstdc++</code>) dependencies</strong>, our engines achieve industry-leading
+        accuracy, determinism, and memory efficiency from embedded MCUs to autonomous vehicles and robotics.
       </p>
       <div class="hero-btns">
-        <a href="#benchmarks" class="btn-primary">동일 환경(-O3) 실측 벤치마크 보기</a>
-        <a href="mailto:k.jung@corescalar.com?subject=%5B%EA%B8%B0%EC%88%A0%EA%B2%80%EC%A6%9D%20PoC%20%EB%AC%B8%EC%9D%98%5D%20CoreScalar%20%EC%97%B0%EC%82%B0%20%EC%97%94%EC%A7%84%20%ED%8F%89%EA%B0%80%20%ED%8C%A8%ED%82%A4%EC%A7%80%20%EC%9A%94%EC%B2%AD" class="btn-secondary">평가용 바이너리(.so) PoC 요청</a>
+        <a href="#gnss" class="btn-primary">Explore Flagship GNSS Engine</a>
+        <a href="#contact" class="btn-secondary">Request AES-256 Evaluation Package</a>
       </div>
 
       <div class="metrics-grid">
-        <div class="metric-card">
-          <div class="metric-val">3.8x – 5.4x</div>
-          <div class="metric-label">동일 컴파일러(-O3) 연산 가속</div>
-          <div class="metric-sub">4D 일반 크리스토펠 베이스라인 대비</div>
+        <div class="metric-card featured">
+          <div class="metric-val">0 False Fixes</div>
+          <div class="metric-label">GNSS Nav v1.4.7 (11,732 Real Epochs)</div>
+          <div class="metric-sub">vs. 89 RTKLIB · 9.1× better Horiz P50 · 20.0× lower RSS</div>
+        </div>
+        <div class="metric-card featured">
+          <div class="metric-val">50.6 KB SRAM</div>
+          <div class="metric-label">GNSS L1-Lite Embedded Footprint</div>
+          <div class="metric-sub">0 B Heap · Fits &lt;64 KB MCUs · Custom &lt;20 KB available</div>
         </div>
         <div class="metric-card">
-          <div class="metric-val">48 Bytes</div>
-          <div class="metric-label">노드당 고정 상태 메모리 (FP64)</div>
-          <div class="metric-sub">FP32 기준 24B · O(1) 공간 복잡도</div>
+          <div class="metric-val">13/13 (0 Cols)</div>
+          <div class="metric-label">Swarm Nav v1.5.1 (2D/3D Avoidance)</div>
+          <div class="metric-sub">4.84× faster than ORCA at N=2,000 · ~76 KB binary</div>
         </div>
         <div class="metric-card">
-          <div class="metric-val">≤ 1.34e-16</div>
-          <div class="metric-label">4D 일반상대론 대비 수치 정합성</div>
-          <div class="metric-sub">IEEE-754 이중정밀도 기계 오차 한계</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-val">-83.2% VRAM</div>
-          <div class="metric-label">8-Step Autograd 메모리 절감</div>
-          <div class="metric-sub">14.6GB T4에서 600만 배치 OOM 방지</div>
+          <div class="metric-val">0.0000 mm</div>
+          <div class="metric-label">6-DOF Physics v3.6.3 Non-Penetration</div>
+          <div class="metric-sub">Up to 12.24× faster than MuJoCo Newton-16x · 55 KB binary</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- About -->
-  <section id="about">
+  <!-- 1. Flagship Engine: CoreScalar Nav SDK (GNSS) -->
+  <section id="gnss">
     <div class="container">
-      <div class="sec-tag">About CoreScalar</div>
-      <h2>기업개요 및 해결하려는 연산 병목</h2>
-      <p class="sec-desc">
-        위성 궤도 전파, 고정밀 물리 시뮬레이션, 대규모 광선 추적 및 미분 가능 물리(Differentiable Physics) 파이프라인은
-        매 스텝 고차원 텐서 배열 할당과 삼각함수 호출로 인해 막대한 연산 지연과 GPU VRAM 고갈(OOM)을 겪고 있습니다.
-      </p>
-      <div class="grid-2">
-        <div class="card">
-          <h3>기존 4D 텐서·구면좌표 파이프라인의 한계</h3>
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">01 · Flagship Engine — Multi-GNSS Positioning</div>
+          <h2>CoreScalar Nav SDK (v1.4.7)</h2>
+          <p class="sec-desc">
+            Deterministic, zero-heap, embedded-ready Multi-GNSS positioning engine (WLS / PPP / RTK).
+            Executes four relativistic corrections, a Joseph-form EKF, IGG-III outlier rejection, Partial Ambiguity Resolution (PAR),
+            and a post-fit residual false-fix guard inside a single caller-supplied static workspace.
+          </p>
+        </div>
+        <a href="https://github.com/jung37824/corescalar_nav_1.4.7" target="_blank" rel="noopener noreferrer" class="gh-btn">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub · Benchmarks &amp; C99 ABI</span>
+        </a>
+      </div>
+
+      <div class="spec-strip">
+        <div class="spec-chip"><span>Dynamic Heap</span> 0 B</div>
+        <div class="spec-chip"><span>C99 Exports</span> 7 Symbols (No libstdc++)</div>
+        <div class="spec-chip"><span>Static SRAM</span> 183.2 KB Pro / 50.6 KB L1-Lite</div>
+        <div class="spec-chip"><span>Constellations</span> GPS · Galileo · BeiDou · QZSS</div>
+      </div>
+
+      <!-- GNSS Product Lineup -->
+      <div class="grid-3" style="margin-bottom: 30px;">
+        <div class="card card-highlight">
+          <span class="pill pill-blue">Multi-Frequency Flagship</span>
+          <h3>CoreScalar Pro (183.2 KB)</h3>
+          <p>Dual-frequency (L1 + L2/L5 IF) + L1 fallback for autonomous SoCs, drone FCs, smartphone APs, and high-end MCUs.</p>
           <ul>
-            <li>스텝당 4×4 계량 행렬 역연산 및 64성분 크리스토펠 텐서 축약 부하</li>
-            <li>구면 좌표계 극점 특이점(Polar Singularity) 및 반복 <code>sin/cos/atan2</code> 호출</li>
-            <li>자동미분(Autograd) 역전파 그래프 내 랭크 2 이상 중간 텐서 누적 보존으로 수백만 배치 규모에서 GPU 메모리 초과(OOM) 강제 종료 발생</li>
+            <li><strong>Workspace:</strong> 183.2 KB static SRAM, 0 B heap, &lt;4 KB stack</li>
+            <li><strong>Capacity:</strong> 32 sats / 72 states / 32 DD block</li>
+            <li><strong>Modes:</strong> WLS, Dual-Freq PPP, Dual-Freq RTK + PAR</li>
+          </ul>
+        </div>
+        <div class="card card-highlight">
+          <span class="pill">Embedded &lt;64 KB Budget</span>
+          <h3>CoreScalar L1-Lite (50.6 KB)</h3>
+          <p>Single-frequency (L1/E1/B1/G1) build for low-cost ARM Cortex-M4/M33 MCUs and $2–$4 entry-level GNSS chips.</p>
+          <ul>
+            <li><strong>Workspace:</strong> 50.6 KB static SRAM (dual-freq compiled out)</li>
+            <li><strong>Auto Top-20 Selector:</strong> Filters up to 64 sats → 94.4% Fix Rate, 0 False Fix, <strong>6.1× faster</strong> on 28-sat NLOS stress</li>
+            <li><strong>Modes:</strong> WLS, L1 Klobuchar PPP, L1 RTK + PAR</li>
           </ul>
         </div>
         <div class="card">
-          <h3>코어스칼라의 3D 스칼라-벡터 아키텍처</h3>
+          <span class="pill pill-amber">Tailored Silicon</span>
+          <h3>Custom Ultra-Lite (&lt;20 KB)</h3>
+          <p>Ultra-compact standalone build engineered for cost-sensitive IoT trackers and deeply constrained MCU targets.</p>
           <ul>
-            <li>다차원 텐서 배열을 선언하지 않고 3차원 데카르트 직교 벡터 내적·외적 및 고속 역제곱근(<code>rsqrt</code>)만으로 상태 갱신</li>
-            <li>무손실 스칼라 보정 프로토콜(Mode B)을 통해 강중력장·고속 회전(Kerr) 영역까지 4D 일반상대론과 이중정밀도 한계 내 동형 일치</li>
-            <li>C++/CUDA 네이티브 커널(<code>.so</code>) 형태로 기존 시뮬레이터 및 PyTorch 파이프라인에 즉시 플러그인 연동 가능</li>
+            <li><strong>Workspace:</strong> &lt;20 KB SRAM tailored to target MCU budget</li>
+            <li><strong>Modes:</strong> Standalone WLS / Code-PPP / Carrier-PPP</li>
+            <li><strong>ABI:</strong> Identical 7-symbol pure C99 interface</li>
           </ul>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Technology -->
-  <section id="tech">
-    <div class="container">
-      <div class="sec-tag">Core Architecture</div>
-      <h2>핵심 기술 및 산업 적용 분야</h2>
-      <p class="sec-desc">
-        핵심 커널 수식은 특허 출원 및 평가용 바이너리 패키지로 보호되며, 아래의 3대 엔지니어링 모듈을 통해 현업 워크로드에 적용됩니다.
-      </p>
-      <div class="grid-3">
-        <div class="card">
-          <span class="pill">Dual-Mode Runtime</span>
-          <h3>Mode A / Mode B 하이브리드 커널</h3>
-          <p>
-            초고속 연산이 요구되는 약중력·대규모 광선 구간(Mode A)과 4차원 일반상대론과 무손실 정합성이 요구되는 정밀 궤도·강중력장 구간(Mode B)을 단일 C/CUDA API로 전환 실행합니다.
-          </p>
-        </div>
-        <div class="card">
-          <span class="pill">Memory & OOM Control</span>
-          <h3>Autograd 그래프 텐서 보존량 82.6% 축소</h3>
-          <p>
-            역전파 그래프 내 랭크 2 이상 텐서(5,248 B/node) 보존을 완전히 제거하고 경량 스칼라 상태 변수만 유지하여, 보급형 16GB GPU에서도 600만 배치 이상을 OOM 없이 완주합니다.
-          </p>
-        </div>
-        <div class="card">
-          <span class="pill">Cross-Domain Extension</span>
-          <h3>비보존·일반 텐서 스칼라-벡터 근사</h3>
-          <p>
-            보존계 물리 궤도뿐만 아니라 점성 유체(CFD), 이방성 구조해석(CAE), 6G/광학 전파, AI 자연 구배 최적화의 피셔 역행렬 연산까지 $O(1)$ 스칼라-벡터 구조로 확장 가능합니다.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Benchmarks -->
-  <section id="benchmarks">
-    <div class="container">
-      <div class="sec-tag">Verified Benchmarks</div>
-      <h2>동일 컴파일러(-O3) 실측 벤치마크 요약</h2>
-      <p class="sec-desc">
-        모든 비교 실험은 동일한 컴파일러 최적화 옵션(<code>g++ -O3</code>, <code>nvcc -O3</code>) 및 동일 하드웨어(NVIDIA Tesla T4, 14.6GB VRAM) 환경에서 4D 일반 크리스토펠 솔버(4D Gen-Chr)와 1:1 대조 측정되었습니다.
-      </p>
-
-      <div class="table-wrap" style="margin-bottom:24px;">
-        <table>
-          <thead>
-            <tr>
-              <th>평가 항목</th>
-              <th>4D Gen-Chr (기존)</th>
-              <th>CoreScalar Mode A</th>
-              <th>CoreScalar Mode B (4D 보정)</th>
-              <th>비고 및 검증 조건</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>노드당 상태 메모리</strong></td>
-              <td>64 Bytes+ (4D 상태+텐서)</td>
-              <td class="highlight-cell">48 Bytes (FP64) / 24 Bytes (FP32)</td>
-              <td class="highlight-cell">48 Bytes (FP64) / 24 Bytes (FP32)</td>
-              <td>O(1) 고정 공간 복잡도</td>
-            </tr>
-            <tr>
-              <td><strong>GPU 연산 속도 (FP32, 1M Rays)</strong></td>
-              <td>37.71 ms (26.5 M-Ray/s)</td>
-              <td class="highlight-cell">7.01 ms (5.38x 가속)</td>
-              <td class="highlight-cell">8.48 ms (4.45x 가속 · 117.9 M-Ray/s)</td>
-              <td>Tesla T4, 120-Step RK4</td>
-            </tr>
-            <tr>
-              <td><strong>GPU 연산 속도 (FP64, 1M Rays)</strong></td>
-              <td>896.56 ms</td>
-              <td class="highlight-cell">188.57 ms (4.75x 가속)</td>
-              <td class="highlight-cell">234.21 ms (3.83x 가속)</td>
-              <td>Tesla T4, 120-Step RK4</td>
-            </tr>
-            <tr>
-              <td><strong>CPU 싱글코어 속도 (100K Rays)</strong></td>
-              <td>4,066.9 ms</td>
-              <td class="highlight-cell">896.5 ms (4.54x 가속)</td>
-              <td class="highlight-cell">1,019.2 ms (3.99x 가속)</td>
-              <td><code>g++ -O3</code>, FP64</td>
-            </tr>
-            <tr>
-              <td><strong>수치 정합성 (Kerr / 1PN·2PN)</strong></td>
-              <td>기준선 (4D GR)</td>
-              <td>1PN 일치 / 강장 2~6% 편차</td>
-              <td class="highlight-cell">상대 오차 ≤ 1.34 × 10⁻¹⁶</td>
-              <td>GPS, 수성 세차, GP-B, Kerr 검증</td>
-            </tr>
-            <tr>
-              <td><strong>8-Step Autograd VRAM (2M 배치)</strong></td>
-              <td>12,751.2 MB</td>
-              <td class="highlight-cell">1,610.8 MB (-87.4%)</td>
-              <td class="highlight-cell">2,137.2 MB (-83.2%)</td>
-              <td>PyTorch FP32 역전파 그래프</td>
-            </tr>
-            <tr>
-              <td><strong>대배치 실행 한계 (4M / 6M 배치)</strong></td>
-              <td style="color:#f87171;font-weight:700;">OOM (강제 종료)</td>
-              <td class="highlight-cell">3,272.8 MB / 4,799.9 MB (완주)</td>
-              <td class="highlight-cell">4,374.8 MB / 6,379.2 MB (완주)</td>
-              <td>14.6GB VRAM 환경 OOM 방지</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- IP & Peer Review -->
-  <section id="ip">
-    <div class="container">
-      <div class="sec-tag">IP & Academic Validation</div>
-      <h2>지식재산권 및 학술 검증 현황</h2>
-      <p class="sec-desc">
-        핵심 연산 파이프라인과 보정 프로토콜은 국내 특허 출원으로 권리화되어 있으며, 이론적 정합성은 국제 학술지 동료심사 트랙을 통해 검증받고 있습니다.
-      </p>
-      <div class="grid-3">
-        <div class="card">
-          <span class="pill">Patent Pending</span>
-          <h3>국내 특허 출원 완료</h3>
-          <p>
-            3차원 유클리드 스칼라 상태 업데이트, 무손실 보정 프로토콜, 역전파 VRAM 절감 및 비보존 일반 텐서 근사 아키텍처에 대해 국내 특허 출원(<strong>출원번호 10-2026-0221950</strong> 등)이 진행 중입니다.
-          </p>
-        </div>
-        <div class="card">
-          <span class="pill pill-amber">Peer-Review Track</span>
-          <h3>Elsevier <em>Nuclear Physics B</em> 심사 진행</h3>
-          <p>
-            유한 상태 갱신 용량과 진공 유전율·투자율 변조 기반의 대수학적 도출 논문은 엘스비어(Elsevier) 투고 후 정식 동료심사 트랙을 통해 <strong><em>Nuclear Physics B</em> (With Editor)</strong> 단계에 있습니다.
-          </p>
-        </div>
-        <div class="card">
-          <span class="pill">Independent Verification</span>
-          <h3>독립 검증용 평가 패키지(.so) 제공</h3>
-          <p>
-            핵심 커널 수식이 보호된 컴파일 완료 바이너리(<code>libcs_rel_cpu.so</code>, <code>libcs_rel_gpu.so</code>)와 독립 검증 스크립트를 통해 파트너사 환경에서 직접 성능과 정합성을 재현할 수 있습니다.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Public Notices (상법상 전자공고 유지) -->
-  <section id="notices">
-    <div class="container">
-      <div class="sec-tag">Corporate Public Notices</div>
-      <h2>전자공고</h2>
-      <p class="sec-desc">
-        당사 정관 규정에 의거하여 상법상 공고사항을 아래와 같이 게재합니다. 제목을 클릭하시면 공고 전문을 확인하실 수 있습니다.
-      </p>
+      <!-- Real-World PPC-Dataset Benchmark -->
+      <div class="sub-heading">Real-World Urban Canyon Benchmark — PPC-Dataset (6 Tracks / 11,732 Epochs, RTK)</div>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th style="width:110px;">공고번호</th>
-              <th>공고 제목</th>
-              <th style="width:140px;">공고일자</th>
-              <th style="width:110px;">구분</th>
+              <th>Track (Tokyo / Nagoya)</th>
+              <th>Epochs</th>
+              <th>Horiz P50 (CS / RTKLIB)</th>
+              <th>Horiz RMS (CS / RTKLIB)</th>
+              <th>Fix Rate (CS / RTKLIB)</th>
+              <th>False Fix &gt;50 cm</th>
+              <th>Wall-Time Speedup</th>
+              <th>Peak RSS Reduction</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>2026-01</td>
-              <td>
-                <button type="button" class="notice-title-btn" onclick="toggleNotice('notice-1')">
-                  주식회사 코어스칼라 법인 설립 공고
-                </button>
-              </td>
-              <td>2026. 11. 17.</td>
-              <td>설립공고</td>
+              <td><strong>nagoya/run1</strong></td>
+              <td>1,520</td>
+              <td><span class="highlight-cell">0.20 m</span> / 1.90 m</td>
+              <td><strong>4.30 m</strong> / 8.48 m</td>
+              <td><span class="highlight-cell">35.4%</span> / 14.3%</td>
+              <td><span class="good-cell">0</span> / 15</td>
+              <td class="highlight-cell">4.2× (1.58 s / 6.57 s)</td>
+              <td><strong>15.5×</strong> (2.50 / 38.79 MB)</td>
             </tr>
             <tr>
-              <td colspan="4" id="notice-1" class="notice-detail">
-                <strong>[공고 제2026-01호] 주식회사 코어스칼라 설립 공고</strong><br/><br/>
-                당사는 상법 및 정관 규정에 따라 아래와 같이 법인을 설립하였음을 공고합니다.<br/>
-                1. 상호: 주식회사 코어스칼라 (CoreScalar Inc.)<br/>
-                2. 본점 소재지: 세종특별자치시 남세종로 454 (보람동)<br/>
-                3. 목적: 물리·공학·인공지능 연산 가속 소프트웨어 연구개발 및 라이선싱업 등<br/>
-                4. 대표이사: 정기만<br/>
-                5. 공고방법: 당사 인터넷 홈페이지(https://corescalar.com)에 게재함.<br/><br/>
-                2026년 11월 17일<br/>
-                주식회사 코어스칼라 대표이사 정기만
-              </td>
+              <td><strong>nagoya/run2</strong></td>
+              <td>1,891</td>
+              <td><span class="highlight-cell">0.51 m</span> / 6.76 m</td>
+              <td><strong>4.84 m</strong> / 13.23 m</td>
+              <td><span class="highlight-cell">24.1%</span> / 12.9%</td>
+              <td><span class="good-cell">0</span> / 10</td>
+              <td class="highlight-cell">6.6× (1.28 s / 8.42 s)</td>
+              <td><strong>17.6×</strong> (2.62 / 46.27 MB)</td>
+            </tr>
+            <tr>
+              <td><strong>nagoya/run3</strong></td>
+              <td>1,041</td>
+              <td><span class="highlight-cell">0.77 m</span> / 3.45 m</td>
+              <td><strong>3.37 m</strong> / 4.58 m</td>
+              <td><span class="highlight-cell">11.2%</span> / 1.2%</td>
+              <td><span class="good-cell">0</span> / 6</td>
+              <td class="highlight-cell">8.6× (0.49 s / 4.22 s)</td>
+              <td><strong>10.4×</strong> (2.62 / 27.25 MB)</td>
+            </tr>
+            <tr>
+              <td><strong>tokyo/run1</strong></td>
+              <td>2,388</td>
+              <td><span class="highlight-cell">0.48 m</span> / 2.72 m</td>
+              <td><strong>4.39 m</strong> / 7.02 m</td>
+              <td><span class="highlight-cell">29.7%</span> / 7.0%</td>
+              <td><span class="good-cell">0</span> / 37</td>
+              <td class="highlight-cell">5.3× (1.81 s / 9.63 s)</td>
+              <td><strong>23.2×</strong> (2.50 / 58.09 MB)</td>
+            </tr>
+            <tr>
+              <td><strong>tokyo/run2</strong></td>
+              <td>1,831</td>
+              <td><span class="highlight-cell">0.03 m</span> / 1.96 m</td>
+              <td><strong>2.34 m</strong> / 4.69 m</td>
+              <td><span class="highlight-cell">52.4%</span> / 4.9%</td>
+              <td><span class="good-cell">0</span> / 13</td>
+              <td class="highlight-cell">5.5× (2.18 s / 12.00 s)</td>
+              <td><strong>21.6×</strong> (2.50 / 54.07 MB)</td>
+            </tr>
+            <tr>
+              <td><strong>tokyo/run3</strong></td>
+              <td>3,061</td>
+              <td><span class="highlight-cell">0.02 m</span> / 1.52 m</td>
+              <td><strong>2.31 m</strong> / 5.19 m</td>
+              <td><span class="highlight-cell">53.2%</span> / 15.8%</td>
+              <td><span class="good-cell">0</span> / 8</td>
+              <td class="highlight-cell">4.7× (4.16 s / 19.60 s)</td>
+              <td><strong>31.4×</strong> (2.62 / 82.54 MB)</td>
+            </tr>
+            <tr class="summary-row">
+              <td>6-Track Mean / Total</td>
+              <td>11,732</td>
+              <td>0.33 m / 3.05 m (9.1×)</td>
+              <td>3.59 m / 7.20 m (2.0×)</td>
+              <td>34.3% / 9.3% (3.7×)</td>
+              <td class="good-cell">0 / 89</td>
+              <td class="highlight-cell">5.25× (11.50 s / 60.43 s)</td>
+              <td class="highlight-cell">20.0× (2.56 / 51.17 MB)</td>
             </tr>
           </tbody>
         </table>
+      </div>
+      <p class="sub-note">
+        Baseline: RTKLIB demo5 b34 strictly causal forward filter (10° mask). In causal standalone PPP mode across the same 6 tracks, CoreScalar achieved <strong>99.4% mean availability</strong> (vs. 80.2%) and <strong>1.79 m Horiz P50</strong> (vs. 3.11 m) at <strong>10.0× faster runtime</strong> (3.09 s vs. 31.01 s).
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. CoreScalar Swarm Navigation SDK -->
+  <section id="swarm">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">02 · Multi-Agent Collision Avoidance &amp; Flow-Field Navigation</div>
+          <h2>CoreScalar Swarm Navigation SDK (v1.5.1)</h2>
+          <p class="sec-desc">
+            Zero-penetration, zero-allocation real-time 2D/3D multi-agent collision avoidance and deadlock-resolution layer
+            for UAV swarms, UTM/GCS, warehouse AMRs, digital twins, and crowd simulation. Replaces iterative optimization
+            with scalarized tensor operations running at hundreds to tens of thousands of Hertz on a single CPU thread.
+          </p>
+        </div>
+        <a href="https://github.com/jung37824/corescalar_ZeroClash-" target="_blank" rel="noopener noreferrer" class="gh-btn">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub · Benchmarks &amp; C99 ABI</span>
+        </a>
+      </div>
+
+      <div class="spec-strip">
+        <div class="spec-chip"><span>Safety Audit</span> 13/13 (100%) 0-Collision</div>
+        <div class="spec-chip"><span>Per-Tick Heap</span> 0 B / tick</div>
+        <div class="spec-chip"><span>Binary Size</span> ~76 KB (13 C99 Symbols)</div>
+        <div class="spec-chip"><span>RAM (N=2,000)</span> 305 KB (2D) / 307 KB (3D)</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Benchmark Scenario (Single-Thread C++17 -O3)</th>
+              <th>ORCA / RVO2 Reach &amp; Cols</th>
+              <th>CoreScalar v1.5.1 Reach &amp; Cols</th>
+              <th>ORCA Speed</th>
+              <th>CoreScalar Speed</th>
+              <th>Advantage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>2D Scale N=2,000</strong> (Obstacles + Flow)</td>
+              <td>99.9% / <span class="bad-cell">6,867 cols</span></td>
+              <td><strong>100.0%</strong> / <span class="good-cell">0 cols</span></td>
+              <td>117 Hz (8.54 ms)</td>
+              <td class="highlight-cell">567 Hz (1.76 ms)</td>
+              <td class="highlight-cell">4.84× faster · 0 collisions</td>
+            </tr>
+            <tr>
+              <td><strong>3D Scale N=2,000</strong> (Airspace + Flow)</td>
+              <td>100.0% / <span class="bad-cell">7 cols</span></td>
+              <td><strong>100.0%</strong> / <span class="good-cell">0 cols</span></td>
+              <td>144 Hz (6.92 ms)</td>
+              <td class="highlight-cell">402 Hz (2.49 ms)</td>
+              <td class="highlight-cell">2.78× faster · 0 collisions</td>
+            </tr>
+            <tr>
+              <td><strong>3D Antipodal Sphere N=128</strong> (3D Flow)</td>
+              <td>100.0% / <span class="bad-cell">1,266 cols</span></td>
+              <td><strong>100.0%</strong> / <span class="good-cell">0 cols</span></td>
+              <td>1,776 Hz (0.563 ms)</td>
+              <td class="highlight-cell">7,970 Hz (0.125 ms)</td>
+              <td class="highlight-cell">4.49× faster · 0 collisions</td>
+            </tr>
+            <tr>
+              <td><strong>2D Narrow Doorway Swap N=40</strong> (Walls)</td>
+              <td><span class="bad-cell">57.5%</span> / <span class="bad-cell">51 cols</span></td>
+              <td><span class="good-cell">100.0%</span> / <span class="good-cell">0 cols</span></td>
+              <td>10,604 Hz</td>
+              <td class="highlight-cell">40,326 Hz</td>
+              <td class="highlight-cell">Deadlock-free · 3.80× faster</td>
+            </tr>
+            <tr>
+              <td><strong>2D Ring-64</strong> (Flow Field)</td>
+              <td>100.0% / <span class="bad-cell">919 cols</span></td>
+              <td><strong>100.0%</strong> / <span class="good-cell">0 cols</span></td>
+              <td>7,848 Hz</td>
+              <td class="highlight-cell">27,431 Hz</td>
+              <td class="highlight-cell">3.50× faster · 0 collisions</td>
+            </tr>
+            <tr>
+              <td><strong>Large-Map Scaling</strong> (N=500, M=4,000 Obs)</td>
+              <td>Linear scan baseline</td>
+              <td>Spatial O(N+M) index</td>
+              <td>19.24 ms/tick</td>
+              <td class="highlight-cell">0.314 ms (3,183 Hz)</td>
+              <td class="highlight-cell">61.2× faster</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub-note">
+        Audited independently via continuous swept-segment clearance checks across every timestep [t, t+Δt] outside the solver timer. Integrates via C99, C++17, Python (<code>ctypes</code>), and C# / Unity.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. CoreScalar 6-DOF Physics Engine -->
+  <section id="physics">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">03 · Rigid-Body Contact &amp; Coulomb Friction</div>
+          <h2>CoreScalar 6-DOF Physics Engine (v3.6.3)</h2>
+          <p class="sec-desc">
+            Strict non-penetrating (<code>0.0000 mm</code>) polydisperse 6-DOF rigid-body contact and Coulomb friction engine
+            for robotics manipulation, discrete element modeling (DEM), and digital twins. Verified against MuJoCo 4.1.0 across
+            9 high-load grids (up to 512 spheres / 3,072 DOFs) with exact O(N²) substep-level clearance auditing.
+          </p>
+        </div>
+        <a href="https://github.com/jung37824/CoreScalar-6-DOF" target="_blank" rel="noopener noreferrer" class="gh-btn">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub · Benchmarks &amp; C99 ABI</span>
+        </a>
+      </div>
+
+      <div class="spec-strip">
+        <div class="spec-chip"><span>Max Penetration</span> 0.0000 mm (All Substeps)</div>
+        <div class="spec-chip"><span>Binary Size</span> 55.3 KB Pro / 71.8 KB Eval</div>
+        <div class="spec-chip"><span>C99 Exports</span> 6 Symbols (libc &amp; libm only)</div>
+        <div class="spec-chip"><span>Pro vs. Eval Parity</span> 15/15 Bit-Exact</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Stage &amp; Grid (N / DOFs)</th>
+              <th>MuJoCo 4.1.0 Baseline</th>
+              <th>MuJoCo Max Penet.</th>
+              <th>CoreScalar v3.6.3-Fast</th>
+              <th>CoreScalar Max Penet.</th>
+              <th>Speedup &amp; Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Stage 1 · Compression + Shear</strong><br/><small>5×5×5 (125 / 750 DOFs)</small></td>
+              <td>PGS-16x: 546.8 ms<br/>Newton-16x: 240.4 ms</td>
+              <td class="bad-cell">1.738 mm</td>
+              <td class="highlight-cell">69.6 ms (2.78 ms/frame)</td>
+              <td class="good-cell">0.0000 mm</td>
+              <td class="highlight-cell">7.86× vs. PGS-16x<br/>3.46× vs. Newton-16x</td>
+            </tr>
+            <tr>
+              <td><strong>Stage 1 · Compression + Shear</strong><br/><small>8×8×8 (512 / 3,072 DOFs)</small></td>
+              <td>PGS-16x: 1,017.6 ms<br/>Newton-16x: 1,130.8 ms</td>
+              <td class="bad-cell">1.172–1.211 mm</td>
+              <td class="highlight-cell">183.3 ms (7.33 ms/frame)</td>
+              <td class="good-cell">0.0000 mm</td>
+              <td class="highlight-cell">5.55× vs. PGS-16x<br/>6.17× vs. Newton-16x</td>
+            </tr>
+            <tr>
+              <td><strong>Stage 2 · High-Vel Oblique Impact</strong><br/><small>6×6×6 (216 / 1,296 DOFs)</small></td>
+              <td>PGS-16x: 848.2 ms<br/>Newton-16x: 1,363.5 ms</td>
+              <td class="bad-cell">1.592 mm</td>
+              <td class="highlight-cell">270.1 ms (18.01 ms/frame)</td>
+              <td class="good-cell">0.0000 mm</td>
+              <td class="highlight-cell">3.14× vs. PGS-16x<br/>5.05× vs. Newton-16x</td>
+            </tr>
+            <tr>
+              <td><strong>Stage 2 · High-Vel Oblique Impact</strong><br/><small>8×8×8 (512 / 3,072 DOFs)</small></td>
+              <td>PGS-16x: 2,299.2 ms<br/>Newton-16x: 10,523.0 ms</td>
+              <td class="bad-cell">1.637 mm<br/><small>(CG diverged: 26,258 mm)</small></td>
+              <td class="highlight-cell">859.8 ms (57.32 ms/frame)</td>
+              <td class="good-cell">0.0000 mm</td>
+              <td class="highlight-cell">2.67× vs. PGS-16x<br/>12.24× vs. Newton-16x</td>
+            </tr>
+            <tr>
+              <td><strong>Stage 3 · Polydisperse Impact</strong><br/><small>R ∈ [25, 55] mm · 10.65× mass / 51.54× inertia</small></td>
+              <td>PGS-4x/16x &amp; Newton-16x<br/>(5×5×5 to 8×8×8)</td>
+              <td class="bad-cell">2.03–16.27 mm<br/><small>(&gt;50–65% of R_min)</small></td>
+              <td class="highlight-cell">477.1 ms (5³) – 2,521.7 ms (8³)</td>
+              <td class="good-cell">0.0000 mm</td>
+              <td class="good-cell">0-PEN PASS across all grids</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub-note">
+        Available in <code>Fast</code> (high-throughput) and <code>Strict</code> (high-precision rotational) presets via a single Dual C99 ABI build, with persistent O(N) workspace buffers eliminating per-frame heap allocation.
+      </p>
+    </div>
+  </section>
+
+  <!-- Core Mathematical Foundation -->
+  <section id="architecture">
+    <div class="container">
+      <div class="sec-tag">Underlying Core Architecture</div>
+      <h2>O(1) 3D Euclidean Scalar-Vector Algebra</h2>
+      <p class="sec-desc">
+        All CoreScalar SDKs are built on our proprietary scalarization of high-dimensional tensor operations—eliminating
+        rank-2/rank-3 tensor allocations, coordinate polar singularities, and heavy trigonometric bottlenecks across CPU and GPU workloads.
+      </p>
+      <div class="grid-4">
+        <div class="card">
+          <div class="metric-val" style="font-size:1.45rem;">3.8× – 5.4×</div>
+          <h3 style="margin-top:6px;">Identical -O3 Speedup</h3>
+          <p>Verified against 4D General Christoffel baselines on Tesla T4 GPU &amp; single-core CPU under identical compiler flags.</p>
+        </div>
+        <div class="card">
+          <div class="metric-val" style="font-size:1.45rem;">48 Bytes</div>
+          <h3 style="margin-top:6px;">Fixed Per-State FP64</h3>
+          <p>24 Bytes in FP32 with strict O(1) space complexity and zero per-step intermediate tensor heap allocation.</p>
+        </div>
+        <div class="card">
+          <div class="metric-val" style="font-size:1.45rem;">≤ 1.34e-16</div>
+          <h3 style="margin-top:6px;">Machine-Epsilon Parity</h3>
+          <p>Lossless scalar calibration matches 4D General Relativity across weak-field (GPS/1PN) and strong-field Kerr regimes.</p>
+        </div>
+        <div class="card">
+          <div class="metric-val" style="font-size:1.45rem;">-83.2% VRAM</div>
+          <h3 style="margin-top:6px;">Autograd OOM Prevention</h3>
+          <p>Eliminates saved rank ≥ 2 tensors in PyTorch backpropagation, running 6M+ batches on 16 GB GPUs without OOM.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IP Protection & Security Policy -->
+  <section id="ip">
+    <div class="container">
+      <div class="sec-tag">IP Protection &amp; Evaluation Governance</div>
+      <h2>Patent-Pending Security &amp; Confidential Evaluation</h2>
+      <p class="sec-desc">
+        To maintain strict intellectual property protection prior to full patent grant, CoreScalar Inc. operates under a
+        closed-source, non-public technical disclosure policy. No engine source code, unencrypted binaries, or academic
+        preprints are publicly distributed.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="pill">Patent Pending</span>
+          <h3>Strict Pre-Grant IP Confidentiality</h3>
+          <p>
+            Core scalar-vector state-update algorithms, GNSS filtering/false-fix guards, swarm avoidance kernels, and
+            6-DOF non-penetrating solvers are protected under pending Korean patent applications (including
+            <strong>KR Patent App. No. 10-2026-0221950</strong> and subsequent engine filings). Journal publication is
+            intentionally withheld until patent registration is complete.
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill pill-blue">AES-256 Delivery</span>
+          <h3>Serialized Encrypted PoC Packages</h3>
+          <p>
+            Qualified engineering teams receive an individually generated, per-organization <strong>AES-256 encrypted evaluation archive</strong>
+            containing the stripped single-tier/platform binary, SHA-256 integrity checksum, public C99 header, Python <code>ctypes</code> loader,
+            and configurable time/usage limits.
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill pill-amber">Transparent Benchmarks</span>
+          <h3>Reproducible Sanitized Audits</h3>
+          <p>
+            While proprietary internals remain strictly protected, we provide sanitized epoch-by-epoch JSON logs,
+            300 DPI verification charts, and independent comparison harnesses so partner teams can validate accuracy,
+            WCET latency, and memory ceilings directly on their own hardware.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -508,15 +794,21 @@
     <div class="container">
       <div class="cta-box">
         <div>
-          <h3>실무 검증(PoC) 및 기술협력 문의</h3>
+          <h3>Request a Serialized Evaluation SDK (PoC)</h3>
           <p>
-            자체 궤도 전파·비행역학(FDS), 다중물리 시뮬레이션, 대규모 광선 추적 또는 미분 가능 물리 파이프라인에 대한
-            독립 벤치마크 재현 및 평가용 바이너리(<code>.so</code>) 패키지가 필요하신 경우 아래 공식 이메일로 문의해 주십시오.
+            Ready to benchmark CoreScalar Nav (GNSS), Swarm Navigation, or 6-DOF Physics on your target hardware?
+            Email our engineering team with your target engine, platform, and evaluation use case to receive an
+            AES-256 encrypted evaluation package.
           </p>
+          <div class="cta-checklist">
+            <span>1. Engine &amp; Tier (GNSS Pro/L1-Lite · Swarm · 6-DOF)</span>
+            <span>2. Platform (Linux x86_64 · ARM64 · Android NDK · Cortex-M)</span>
+            <span>3. Password Delivery (Out-of-Band Split / All-in-One)</span>
+          </div>
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
-          <a href="mailto:k.jung@corescalar.com?subject=%5B%EA%B8%B0%EC%88%A0%EA%B2%80%EC%A6%9D%20PoC%20%EB%AC%B8%EC%9D%98%5D%20CoreScalar%20%EC%97%B0%EC%82%B0%20%EC%97%94%EC%A7%84%20%ED%8F%89%EA%B0%80%20%ED%8C%A8%ED%82%A4%EC%A7%80%20%EC%9A%94%EC%B2%AD" class="btn-primary">
-            k.jung@corescalar.com 메일 보내기
+          <a href="mailto:k.jung@corescalar.com?subject=Encrypted%20Evaluation%20SDK%20Inquiry%20%E2%80%93%20CoreScalar%20Inc." class="btn-primary">
+            Contact k.jung@corescalar.com
           </a>
         </div>
       </div>
@@ -527,11 +819,18 @@
 <footer>
   <div class="container footer-grid">
     <div>
-      <strong>주식회사 코어스칼라 (CoreScalar Inc.)</strong> · 대표이사 정기만<br/>
-      본점: 세종특별자치시 남세종로 454 (보람동) · 이메일: <a href="mailto:k.jung@corescalar.com">k.jung@corescalar.com</a>
+      <strong>CoreScalar Inc.</strong> · CEO: Kiman Jung<br/>
+      Headquarters: 454, Namsejong-ro, Sejong-si, Republic of Korea · Email: <a href="mailto:k.jung@corescalar.com">k.jung@corescalar.com</a><br/>
+      <div class="footer-repos">
+        <span>GitHub:</span>
+        <a href="https://github.com/jung37824/corescalar_nav_1.4.7" target="_blank" rel="noopener noreferrer">GNSS Nav</a> ·
+        <a href="https://github.com/jung37824/corescalar_ZeroClash-" target="_blank" rel="noopener noreferrer">Swarm Nav</a> ·
+        <a href="https://github.com/jung37824/CoreScalar-6-DOF" target="_blank" rel="noopener noreferrer">6-DOF Physics</a>
+      </div>
+      <span style="font-size:0.82rem;display:inline-block;margin-top:4px;">© 2026 CoreScalar Inc. All rights reserved. Patent pending.</span>
     </div>
-    <div style="text-align: left;">
-      © 2026 CoreScalar Inc. All rights reserved. · <a href="en.html">English Version</a>
+    <div class="footer-right">
+      <div><a href="ko.html">한국어 페이지 (Korean Version)</a></div>
       <span class="inception-badge-box">
         <img src="nvidia-inception-program-badge-rgb-for-screen.png" alt="NVIDIA Inception Program Member" />
       </span>
@@ -539,11 +838,5 @@
   </div>
 </footer>
 
-<script>
-  function toggleNotice(id) {
-    const el = document.getElementById(id);
-    if (el) el.classList.toggle('open');
-  }
-</script>
 </body>
 </html>
