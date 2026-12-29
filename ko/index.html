@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>주식회사 코어스칼라 (CoreScalar Inc.) | 보정료 0원 GNSS &amp; 제로-힙 순수 C99 엔진</title>
+  <meta name="description" content="주식회사 코어스칼라는 보정료 0원(Zero-Subscription) 다중 GNSS 측위, 초저전력 야생동물·가축 가상울타리 태그, 항재밍, 소형위성 GNC(RTOD/ADCS/OISL), 전역 경로·군집 항법, 강체 접촉 6-DOF DEM을 위한 결정론적 제로-힙 순수 ISO C99 연산 엔진을 개발합니다." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-badge">CS</span>
+      <span>CoreScalar Inc.</span>
+    </a>
+    <nav aria-label="주요 메뉴">
+      <a href="index.html" class="active">개요</a>
+      <a href="gnss.html">GNSS &middot; 보정료 0원</a>
+      <a href="gnc.html">위성 GNC</a>
+      <a href="nav-stack.html">통합 항법 스택</a>
+      <a href="dem.html">6-DOF DEM</a>
+      <a href="#contact">평가판 문의</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="../index.html" class="lang-btn" title="Switch to English">EN</a>
+      <a href="mailto:k.jung@corescalar.com?subject=%5B%ED%8F%89%EA%B0%80%ED%8C%90%20SDK%20%EB%AC%B8%EC%9D%98%5D%20%EC%A3%BC%EC%8B%9D%ED%9A%8C%EC%82%AC%20%EC%BD%94%EC%96%B4%EC%8A%A4%EC%B9%BC%EB%9D%BC" class="cta-sm">평가판 요청</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">순수 ISO C99 &middot; 0 B 동적 힙 &middot; 보정료 0원 GNSS &amp; 7-엔진 공통 ABI</span>
+      <h1>보정료 0원 GNSS &middot; 위성 GNC &middot; 자율항법 &middot; DEM을 위한<br />결정론적 제로-힙 순수 C99 엔진</h1>
+      <p class="lead">
+        <strong>주식회사 코어스칼라 (CoreScalar Inc.)</strong>는 임베디드 OEM, 우주항공, 로보틱스, 초저전력 추적 태그 및 자율 모빌리티를 위한
+        초경량&middot;특허 출원 스칼라-벡터 연산 커널을 개발합니다. 모든 엔진은 호출자 소유 정적 메모리 아레나 내부에서
+        <strong>런타임 동적 힙 0 B</strong>, <strong>전역 <code>.data/.bss</code> 0 B</strong>, <strong><code>libstdc++</code> 미의존</strong> 구조로
+        동작하며, 별도 리눅스 OBC 없이 기존 제어 보드 MCU에 직접 탑재됩니다.
+      </p>
+      <div class="hero-btns">
+        <a href="gnss.html" class="btn-primary">보정료 0원 GNSS 스위트 살펴보기</a>
+        <a href="gnss.html#animal-tag" class="btn-secondary">동물 태그 &middot; 가상울타리 (50.6 KB)</a>
+        <a href="#contact" class="btn-secondary">AES-256 평가판 SDK 요청</a>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card featured">
+          <div class="metric-val">0 B 힙</div>
+          <div class="metric-label">결정론적 정적 아레나</div>
+          <div class="metric-sub">전 7종 C99 엔진 <code>--wrap</code> 전수 검증 &middot; 최대 스택 &le; 1 KB</div>
+        </div>
+        <div class="metric-card featured">
+          <div class="metric-val">보정료 0원</div>
+          <div class="metric-label">Zero-Sub GNSS &amp; L1-Lite 태그</div>
+          <div class="metric-sub">Galileo HAS &middot; QZSS MADOCA &middot; KASS &middot; 개활지 15&ndash;30 cm &middot; 가상울타리 오충격 0.00%</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">144.6 KB SRAM</div>
+          <div class="metric-label">위성 통합 GNC v1.1.1</div>
+          <div class="metric-sub">RTOD + ADCS + OISL &middot; GRACE-FO 3개 환경 실비행 검증</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">0.0000 mm</div>
+          <div class="metric-label">DEM v1.0.0 &amp; 통합 항법 v2.1.0</div>
+          <div class="metric-sub">MuJoCo 대비 16.6&times; 고속 (N=1,024) &middot; 연속 충돌 0건 (SIL 14/14)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Suites -->
+  <section id="products">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">상용 엔진 포트폴리오</div>
+          <h2>4대 전문 제품군, 하나의 통합 C99 ABI</h2>
+          <p class="sec-desc">
+            아래 도메인을 선택하여 실측 데이터셋 벤치마크, 메모리&middot;지연시간 예산, C99 ABI 규격 및 다중 엔진 연동 구성을 확인하세요.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- 01 GNSS -->
+        <article class="product-card">
+          <div>
+            <div class="product-meta">
+              <span class="pill pill-blue">01 &middot; 보정료 0원 GNSS &amp; 항재밍</span>
+              <span class="product-version">Nav v1.4.8 &middot; ESKF v1.1.2 &middot; I/O v1.0.0</span>
+            </div>
+            <h3>보정료 0원 GNSS 측위 &middot; 항재밍 &middot; 동물 태그 스위트</h3>
+            <p class="product-summary">
+              무료 위성 보정 신호(Galileo HAS &middot; QZSS MADOCA-PPP/CLAS &middot; KASS &middot; SouthPAN)와
+              온디바이스 0-Heap 순수 C99 엔진을 결합해 유료 보정 구독료와 RTK 통신비를 0원으로 낮추며,
+              <strong>50.6 KB L1-Lite 야생동물&middot;가축 가상울타리 태그</strong>부터 3-Engine 항재밍&middot;이중안테나 스푸핑 방어까지 단일 ABI로 지원합니다.
+            </p>
+            <ul class="product-specs">
+              <li><span>유료 DGNSS&middot;PPP 대비 (도쿄&middot;나고야 6트랙)</span><strong>6/6 전승 &middot; 가용성 100.0%</strong></li>
+              <li><span>개활지 / 도심 정밀도 (보정료 0원)</span><strong>15&ndash;30 cm (2&ndash;5분) / P50 0.53&ndash;1.31 m</strong></li>
+              <li><span>야생동물&middot;가축 가상울타리 (L1-Lite)</span><strong>50.6 KB &middot; 오충격 0.00% &middot; 수명 3.2&ndash;8.1배</strong></li>
+              <li><span>항재밍 &middot; 정적 SRAM (기존 MCU 탑재)</span><strong>C3 60/60 차단 &middot; -8 게이트 &middot; 32.4&ndash;431 KB</strong></li>
+            </ul>
+          </div>
+          <a href="gnss.html" class="product-link">보정료 0원 &middot; 동물 태그 벤치마크 보기 &rarr;</a>
+        </article>
+
+        <!-- 02 Satellite GNC -->
+        <article class="product-card">
+          <div>
+            <div class="product-meta">
+              <span class="pill pill-blue">02 &middot; 저궤도(LEO) &amp; 소형위성 비행SW</span>
+              <span class="product-version">Unified GNC Suite v1.1.1</span>
+            </div>
+            <h3>위성 통합 GNC 스위트 (RTOD &middot; ADCS &middot; OISL)</h3>
+            <p class="product-summary">
+              동결된 3종의 순수 C99 비행 커널(LEO 실시간 궤도결정, 6D/9D 자이로리스 FDIR 자세제어, 위성간 광통신 거리&middot;동기화)을
+              헤더 전용 브리지로 결합해 GFZ GRACE-FO L1B 실비행 데이터(평온기 &middot; G5 폭풍 &middot; 기동)에서 교차 검증했습니다.
+            </p>
+            <ul class="product-specs">
+              <li><span>LEO RTOD 24시간 실비행 (Pro)</span><strong>0.051 m (IGS) / 0.089 m (실시간 RTS)</strong></li>
+              <li><span>ADCS-Pro &amp; 9D 자이로리스 FDIR</span><strong>1.26&Prime;&ndash;2.24&Prime; 홀드아웃 &middot; 평균 2.78 &mu;s</strong></li>
+              <li><span>OISL 양방향 거리변화율 &amp; 동기화</span><strong>4.29 &mu;m/s RMS &middot; 결정론적 오차 0.0 ps</strong></li>
+              <li><span>3종 통합 정적 SRAM</span><strong>144.59 KB (Pro) / 51.71 KB (Lite)</strong></li>
+            </ul>
+          </div>
+          <a href="gnc.html" class="product-link">GRACE-FO 실비행 리플레이 및 규격 보기 &rarr;</a>
+        </article>
+
+        <!-- 03 Integrated Navigation Stack -->
+        <article class="product-card">
+          <div>
+            <div class="product-meta">
+              <span class="pill">03 &middot; 자율주행 물류 &amp; 드론 군집</span>
+              <span class="product-version">Nav Stack v2.1.0 (ABI 0x020100)</span>
+            </div>
+            <h3>전역 경로 계획 &amp; 비관통 군집 통합 항법 스택</h3>
+            <p class="product-summary">
+              비등방성 유동장 전역 위상 계획기(Module 1)와 O(N) 연속시간 무충돌 군집 제어기(Module 2)를 통합했으며,
+              이동 표적 시선각 유도&middot;호위, 고정익 제약, ESKF 공분산 반경 팽창 기능을 네이티브로 지원합니다.
+            </p>
+            <ul class="product-specs">
+              <li><span>정식 SIL 검증 (Pro &amp; Lite)</span><strong>14/14 PASS &middot; 연속시간 충돌 0건</strong></li>
+              <li><span>ORCA 대비 연속시간 충돌 감사</span><strong>100% 도달 &middot; 충돌 0건 (ORCA 최대 6,867건)</strong></li>
+              <li><span>처리 속도 (Pro / Lite)</span><strong>436&ndash;449 Hz (N=2,000) / 10&ndash;20 kHz (N=128)</strong></li>
+              <li><span>정적 아레나 &amp; ABI</span><strong>189 KB (Lite) / 1.15 MB (Pro) &middot; 24 심볼</strong></li>
+            </ul>
+          </div>
+          <a href="nav-stack.html" class="product-link">SIL-14 검증 및 ORCA 비교 결과 보기 &rarr;</a>
+        </article>
+
+        <!-- 04 6-DOF DEM -->
+        <article class="product-card">
+          <div>
+            <div class="product-meta">
+              <span class="pill">04 &middot; 로보틱스 &middot; CAE &middot; 분체 공정</span>
+              <span class="product-version">cs_dem v1.0.0 (CPU / MT / CUDA)</span>
+            </div>
+            <h3>CoreScalar 6-DOF 강체 접촉 DEM OEM 커널</h3>
+            <p class="product-summary">
+              구체&middot;캡슐&middot;2~8구 클럼프 3형상과 평면&middot;원뿔 호퍼&middot;캡슐&middot;OBB 그리퍼 4종 이동 경계를 지원하는
+              연속시간 비관통 접촉 솔버로, 6축 반력 출력 및 ROS 2 &middot; MuJoCo &middot; Unity 제로카피 브리지를 제공합니다.
+            </p>
+            <ul class="product-specs">
+              <li><span>외부 FP64 기하 감사</span><strong>0.0000 mm 비관통 (12/12 SIL)</strong></li>
+              <li><span>MuJoCo 4.2.0 대비 (N=1,024)</span><strong>16.6&times; 고속 &middot; Peak RSS 6.2&times; 절감</strong></li>
+              <li><span>100 Hz 2-Jaw OBB 그리퍼 코시뮬레이션</span><strong>0.149 ms/프레임 (실시간 67&times; 여유)</strong></li>
+              <li><span>Linux x86_64 라이브러리 &amp; 스택</span><strong>100.2 KB .so &middot; 15 심볼 &middot; 스택 752 B</strong></li>
+            </ul>
+          </div>
+          <a href="dem.html" class="product-link">MuJoCo / LAMMPS 벤치마크 보기 &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Common Engineering Standards -->
+  <section id="architecture" class="section-alt">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">핵심 아키텍처 &amp; OEM 보증</div>
+          <h2>하드 리얼타임 및 안전 필수 시스템을 위한 설계 원칙</h2>
+          <p class="sec-desc">
+            코어스칼라의 모든 엔진은 공통 스칼라-벡터 수학 기반과 엄격한 C99 ABI 규약을 따르므로,
+            단일 컴파일 단위(TU) 안에 여러 엔진을 심볼 충돌이나 힙 단편화 없이 함께 링크할 수 있습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="metric-val" style="font-size:1.35rem;">엄격 ISO C99</div>
+          <h3>런타임 의존성 최소화</h3>
+          <p><code>-std=c99 -O3 -fno-fast-math -Wall -Wextra -Werror -pedantic</code> 빌드. <code>libstdc++</code> 없이 <code>libc</code>와 <code>libm</code>만 링크합니다.</p>
+        </div>
+        <div class="card">
+          <div class="metric-val" style="font-size:1.35rem;">0 B .data / .bss</div>
+          <h3>100% 재진입 가능</h3>
+          <p>모든 상태를 호출자 소유의 64바이트 정렬 정적 아레나에 보관하여 다중 인스턴스 RTOS 태스크, HIL, 비행컴퓨터에 적합합니다.</p>
+        </div>
+        <div class="card">
+          <div class="metric-val" style="font-size:1.35rem;">SHA-256 일치</div>
+          <h3>비트 단위 결정론</h3>
+          <p>오염 메모리 스크럽(<code>0xAA</code>/<code>0x55</code>), 멀티스레드 백엔드 및 동결 코어 감사를 거쳐 동일한 입력에서 항상 동일한 결과를 보장합니다.</p>
+        </div>
+        <div class="card">
+          <div class="metric-val" style="font-size:1.35rem;">드롭인 브리지</div>
+          <h3>코시뮬레이션 즉시 연동</h3>
+          <p>헤더 전용 제로카피 브리지로 GNSS, ESKF, ADCS, 항법, DEM을 ROS 2, MuJoCo, Unity 및 자체 C/C++/Python 스택에 바로 연결합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IP Protection & Security Policy -->
+  <section id="ip">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">지식재산권 보호 &amp; 기술 평가 정책</div>
+          <h2>특허 출원 기반 보안 및 기밀 평가판(PoC) 운영</h2>
+          <p class="sec-desc">
+            주식회사 코어스칼라는 폐쇄형 OEM 라이선스 정책을 따릅니다. 공개 저장소에는 검증된 벤치마크 데이터,
+            300 DPI 차트, 동결된 공개 C99 ABI 헤더만 공개하며 핵심 알고리즘 소스코드는 배포하지 않습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="pill">특허 출원 완료</span>
+          <h3 style="margin-top:10px;">핵심 IP 보호</h3>
+          <p>
+            스칼라-벡터 상태갱신 연산, GNSS 필터링 및 스푸핑 차단 게이트, 위성 GNC 추정기, 군집 회피 및
+            비관통 DEM 솔버는 원천 국내 특허 출원 4건(<strong>제10-2026-0221950호, 제10-2026-0225259호,
+            제10-2026-0227985호, 제10-2026-0227986호</strong>) 및 핵심 엔진별 후속 가출원으로 보호됩니다.
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill pill-blue">AES-256 배포</span>
+          <h3 style="margin-top:10px;">기관별 암호화 평가판 SDK</h3>
+          <p>
+            기술 평가를 요청한 기업&middot;연구기관에는 대상 플랫폼(<code>Linux x86_64</code>, <code>ARM64/Jetson</code>, <code>Windows</code>, 임베디드 RTOS)용
+            심볼 은닉 바이너리와 SHA-256 매니페스트가 담긴 <strong>AES-256 암호화 평가판 패키지</strong>를 개별 발급합니다.
+          </p>
+        </div>
+        <div class="card">
+          <span class="pill pill-amber">투명한 검증</span>
+          <h3 style="margin-top:10px;">1주 무료 오프라인 리플레이 PoC</h3>
+          <p>
+            하드웨어 포팅 전이라도 익명화된 비행&middot;주행&middot;태그&middot;공정 로그를 제공해 주시면, 오프라인 리플레이 비교를 통해
+            보정료 0원 정확도, 항재밍 생존성, WCET 지연시간, 메모리 상한을 부담 없이 먼저 확인하실 수 있습니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / PoC -->
+  <section id="contact" style="border-bottom:none;">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h3>기관별 암호화 평가판 SDK (PoC) 요청</h3>
+          <p>
+            보유 중인 타깃 하드웨어나 센서 로그로 코어스칼라 보정료 0원 GNSS&middot;동물 태그&middot;항재밍, 위성 GNC, 통합 항법 스택, 6-DOF DEM 엔진을
+            직접 검증해 보세요. 대상 스위트와 플랫폼을 이메일로 보내주시면 빠르게 안내해 드립니다.
+          </p>
+          <div class="cta-checklist">
+            <span>1. 대상 스위트 (보정료 0원 GNSS &middot; L1-Lite 태그 &middot; GNC &middot; 항법 스택 &middot; DEM)</span>
+            <span>2. 플랫폼 (x86_64 &middot; ARM64 &middot; Cortex-M/R &middot; RTOS &middot; CUDA)</span>
+            <span>3. 전달 방식 (AES-256 분리 비밀번호 / NDA)</span>
+          </div>
+        </div>
+        <div>
+          <a href="mailto:k.jung@corescalar.com?subject=%5B%ED%8F%89%EA%B0%80%ED%8C%90%20SDK%20%EB%AC%B8%EC%9D%98%5D%20%EC%A3%BC%EC%8B%9D%ED%9A%8C%EC%82%AC%20%EC%BD%94%EC%96%B4%EC%8A%A4%EC%B9%BC%EB%9D%BC" class="btn-primary">
+            k.jung@corescalar.com 문의
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <strong>주식회사 코어스칼라 (CoreScalar Inc.)</strong> &middot; 대표이사: 정기만<br />
+      세종특별자치시 남세종로 454 &middot; 이메일: <a href="mailto:k.jung@corescalar.com">k.jung@corescalar.com</a> &middot; ORCID: <a href="https://orcid.org/0009-0007-7283-2083" target="_blank" rel="noopener noreferrer">0009-0007-7283-2083</a>
+      <div class="footer-links">
+        <a href="index.html">개요</a> &middot;
+        <a href="gnss.html">GNSS &middot; 보정료 0원</a> &middot;
+        <a href="gnss.html#animal-tag">동물 태그</a> &middot;
+        <a href="gnc.html">위성 GNC</a> &middot;
+        <a href="nav-stack.html">통합 항법 스택</a> &middot;
+        <a href="dem.html">6-DOF DEM</a> &middot;
+        <a href="https://github.com/jung37824" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <div style="font-size:0.82rem;margin-top:6px;">&copy; 2026 CoreScalar Inc. All rights reserved. Patent pending.</div>
+    </div>
+    <div class="footer-right">
+      <div><a href="../index.html">English Version (영문 페이지)</a></div>
+      <span class="inception-badge-box">
+        <img src="../assets/nvidia-inception-program-badge-rgb-for-screen.png" alt="NVIDIA Inception Program Member" />
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

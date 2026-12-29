@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>위성 통합 GNC 스위트 v1.1.1 (RTOD · ADCS · OISL) | 주식회사 코어스칼라</title>
+  <meta name="description" content="제로-힙 순수 C99 위성 비행소프트웨어 스위트: LEO RTOD v1.1.0, 9D 자이로리스 FDIR 지원 ADCS v1.1.0, OISL v1.0.0 — GRACE-FO L1B 3개 환경 실비행 검증." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-badge">CS</span>
+      <span>CoreScalar Inc.</span>
+    </a>
+    <nav aria-label="주요 메뉴">
+      <a href="index.html">개요</a>
+      <a href="gnss.html">GNSS &middot; 항재밍</a>
+      <a href="gnc.html" class="active">위성 GNC</a>
+      <a href="nav-stack.html">통합 항법 스택</a>
+      <a href="dem.html">6-DOF DEM</a>
+      <a href="#contact">평가판 문의</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="../gnc.html" class="lang-btn" title="Switch to English">EN</a>
+      <a href="mailto:k.jung@corescalar.com?subject=%5B%ED%8F%89%EA%B0%80%ED%8C%90%20SDK%20%EB%AC%B8%EC%9D%98%5D%20%EC%A3%BC%EC%8B%9D%ED%9A%8C%EC%82%AC%20%EC%BD%94%EC%96%B4%EC%8A%A4%EC%B9%BC%EB%9D%BC" class="cta-sm">평가판 요청</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">개요</a> <span>/</span> <span>위성 통합 GNC 스위트</span></div>
+      <span class="eyebrow">02 &middot; 저궤도(LEO) &amp; 소형위성 탑재 비행소프트웨어</span>
+      <h1>CoreScalar 위성 통합 GNC 스위트 (v1.1.1)</h1>
+      <p class="lead">
+        동결된 3종의 순수 ISO C99 탑재 비행 엔진—<strong>LEO RTOD v1.1.0</strong>(<code>libcs_leo</code>),
+        <strong>OISL v1.0.0</strong>(<code>libcs_oisl</code>), <strong>ADCS v1.1.0</strong>(<code>libcs_adcs</code>)—을
+        헤더 전용 브리지(<code>cs_adcs_gnc_bridge.h</code>)로 결합했습니다. 동적 힙 호출 0건,
+        <strong>27/27 SHA-256 코어 무수정 검증</strong>, GFZ GRACE-FO L1B 3개 환경 실비행 리플레이를 통과했습니다.
+      </p>
+
+      <div class="spec-strip">
+        <div class="spec-chip"><span>3종 통합 힙 호출</span> 0건 (전수 감사)</div>
+        <div class="spec-chip"><span>통합 정적 SRAM</span> 144.59 KB Pro / 51.71 KB Lite</div>
+        <div class="spec-chip"><span>ADCS 최대 스택</span> 976 B (상한 1,024 B)</div>
+        <div class="spec-chip"><span>코어 무결성</span> 27/27 SHA-256 일치</div>
+        <div class="spec-chip"><span>검증 게이트</span> Gate A / B / C 전수 PASS</div>
+      </div>
+
+      <div class="hero-btns" style="margin-bottom:0;">
+        <a href="#three-regime" class="btn-primary">3개 환경 실비행 교차검증 보기</a>
+        <a href="#contact" class="btn-secondary">비행SW 평가판 SDK 요청</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio & Resource Summary -->
+  <section>
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">엔진 포트폴리오 및 자원 예산</div>
+          <h2>3종 동결 비행 커널, 단일 정적 메모리 예산</h2>
+          <p class="sec-desc">
+            고정 주기 RTOS(10 Hz ADCS / 0.1 Hz RTOD)로 동작하는 자원 제약형 LEO 큐브샛&middot;초소형위성 OBC 탑재를 전제로 설계되었습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>구성 엔진</th>
+              <th>ABI 버전</th>
+              <th>정적 SRAM (Pro / Lite)</th>
+              <th>최대 스택</th>
+              <th>정상 연산 시간 (평균 / P99)</th>
+              <th>동적 힙</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>LEO RTOD v1.1.0</strong> (<code>libcs_leo</code>)</td>
+              <td><code>0x00010100</code></td>
+              <td><strong>139,712 B</strong> (136.44 KB) / <strong>48,256 B</strong> (47.12 KB)</td>
+              <td>상한 제한</td>
+              <td>1,278.2 / 1,464.2 &mu;s (Pro 24h)</td>
+              <td class="good-cell">0</td>
+            </tr>
+            <tr>
+              <td><strong>OISL v1.0.0</strong> (<code>libcs_oisl</code>)</td>
+              <td><code>0x00010000</code></td>
+              <td><strong>22,440 B</strong> 스트립 바이너리 (5 심볼)</td>
+              <td>상한 제한</td>
+              <td>14.19 / 16.68 &mu;s (양방향 4회 호출)</td>
+              <td class="good-cell">0</td>
+            </tr>
+            <tr>
+              <td><strong>ADCS v1.1.0</strong> (<code>libcs_adcs</code>)</td>
+              <td><code>0x00010100</code></td>
+              <td><strong>8,256 B</strong> / <strong>4,608 B</strong></td>
+              <td class="good-cell">976 B (&le; 1 KB)</td>
+              <td>2.785 / 5.605 &mu;s (Real_A 3궤도)</td>
+              <td class="good-cell">0</td>
+            </tr>
+            <tr class="summary-row">
+              <td>통합 스위트 v1.1.1 (3종 통합)</td>
+              <td>통합</td>
+              <td class="highlight-cell">148,056 B (144.59 KB) / 52,952 B (51.71 KB)</td>
+              <td>상한 제한</td>
+              <td>실시간 10 Hz ADCS / 0.1 Hz RTOD</td>
+              <td class="good-cell">0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub-note">
+        표기된 SRAM은 테스트 하네스 파일 I/O 버퍼를 제외한 순수 비행 엔진 3종의 정적 아레나 합계입니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- Standalone Engine Benchmarks -->
+  <section class="section-alt">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">단독 엔진 실비행 리플레이 검증</div>
+          <h2>LEO RTOD &middot; OISL &middot; ADCS 단독 벤치마크 (GRACE-FO L1B)</h2>
+          <p class="sec-desc">
+            GFZ ISDC GRACE-FO C/D 실제 Level-1B 텔레메트리(2023-06-30, 관측 8,563 / 명목 8,640 에폭) 기반 검증 결과입니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 2.1 LEO RTOD -->
+      <div class="sub-heading">1. LEO RTOD v1.1.0 — 24시간 연속 실비행 및 실시간 IGS-RTS 벤치마크 (GRACE-FO C)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>시나리오</th>
+              <th>3D RMS</th>
+              <th>R / T / N RMS</th>
+              <th>P95 3D</th>
+              <th>수렴 시간</th>
+              <th>평균 / P99 지연시간</th>
+              <th>정적 SRAM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>R1 Pro 60&times;60 IGS Final + ANTEX</strong></td>
+              <td class="highlight-cell">0.0513 m</td>
+              <td>0.0291 / 0.0347 / 0.0241 m</td>
+              <td>0.0864 m</td>
+              <td>90.0 s</td>
+              <td>1,278.2 / 1,464.2 &mu;s</td>
+              <td>139,712 B</td>
+            </tr>
+            <tr>
+              <td><strong>R2 Pro 60&times;60 CNES 실시간 IGS-RTS</strong></td>
+              <td class="highlight-cell">0.0894 m</td>
+              <td>0.0591 / 0.0583 / 0.0331 m</td>
+              <td>0.1534 m</td>
+              <td>40.0 s</td>
+              <td>1,264.5 / 1,429.3 &mu;s</td>
+              <td>139,712 B</td>
+            </tr>
+            <tr>
+              <td><strong>R3 Pro 60&times;60 GPS 방송궤도력 자율항법</strong></td>
+              <td><strong>0.8897 m</strong></td>
+              <td>0.4905 / 0.7178 / 0.1891 m</td>
+              <td>1.7230 m</td>
+              <td>140.0 s</td>
+              <td>357.4 / 414.9 &mu;s</td>
+              <td>139,712 B</td>
+            </tr>
+            <tr>
+              <td><strong>R4 Lite 10&times;10 CNES 실시간 IGS-RTS</strong></td>
+              <td><strong>0.8347 m</strong></td>
+              <td>0.5964 / 0.4445 / 0.3787 m</td>
+              <td>1.4316 m</td>
+              <td>2,980.0 s</td>
+              <td>131.9 / 156.7 &mu;s</td>
+              <td>48,256 B</td>
+            </tr>
+            <tr>
+              <td><strong>R5 Lite 10&times;10 GPS 방송궤도력 자율항법</strong></td>
+              <td><strong>2.2525 m</strong></td>
+              <td>1.3200 / 1.3607 / 1.2165 m</td>
+              <td>3.7891 m</td>
+              <td>안정 수렴</td>
+              <td class="good-cell">76.8 / 93.8 &mu;s</td>
+              <td>48,256 B</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub-note">
+        물리 모델 단계별 검증(6시간 GRACE-FO C): 3D RMS <strong>-87.35%</strong> 개선 (0.3946 m &rarr; 0.0499 m). 고장 내성 스트레스 검증(7/7 PASS): 300초 GNSS 단절 시 클럭 코스팅으로 표류 <strong>35.5&times;</strong> 감소 (0.02 m ON vs 0.71 m OFF), 5 m/s 추력 기동 후 <strong>5.0초</strong> 내 복구 (0.0073 m).
+      </p>
+
+      <!-- 2.2 OISL & 2.3 ADCS -->
+      <div class="grid-2" style="margin-top:28px;">
+        <div class="card">
+          <span class="pill pill-blue">OISL v1.0.0 &middot; 1064.5 nm / 281.63 THz</span>
+          <h3 style="margin-top:8px;">6시간 GRACE-FO LRI1B 실비행 &amp; 시각동기</h3>
+          <ul>
+            <li><strong>위성간 기준 거리:</strong> 평균 170.9294 km (10,801 에폭 @ 0.5 Hz)</li>
+            <li><strong>지구 샤피로 지연:</strong> 평균 0.2208 mm (양방향 링크)</li>
+            <li><strong>선행 지향각(Point-Ahead):</strong> 평균 1.2647 &mu;rad / 최대 1.2707 &mu;rad</li>
+            <li><strong>양방향 거리변화율 잔차:</strong> <strong>4.2889 &mu;m/s RMS</strong> (P95 7.98 &mu;m/s)</li>
+            <li><strong>단방향 잔차 (ON vs OFF):</strong> 4.2753 vs 7.5592 &mu;m/s (<strong>-43.44%</strong>)</li>
+            <li><strong>양방향 시각동기:</strong> 결정론적 오차 <strong>0.0 ps</strong> / 몬테카를로 <strong>0.691 ps RMS</strong> (1,000회)</li>
+            <li><strong>CPU 연산 시간:</strong> 평균 14.19 &mu;s / P95 16.68 &mu;s (양방향 4회 호출, 힙 0)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="pill">ADCS v1.1.0 &middot; 6D/9D MEKF + 외란관측기</span>
+          <h3 style="margin-top:8px;">GRACE-FO 실비행 리플레이 &amp; 저주기 자이로 FDIR</h3>
+          <ul>
+            <li><strong>Real_A (3궤도 / 24시간, 10초 별추적기 홀드아웃):</strong> <strong>1.2566&Prime;</strong> / <strong>2.2446&Prime;</strong> RMS (평균 2.78 &mu;s)</li>
+            <li><strong>Real_A (3궤도, 1 Hz 별추적기 기준):</strong> <strong>0.6636&Prime;</strong> RMS (평균 3.87 &mu;s, 기각 0건)</li>
+            <li><strong>Real_B 9D 자이로리스 FDIR (1 Hz ST):</strong> 전환 후 <strong>0.2912&Prime;</strong> RMS (2.0초 전환)</li>
+            <li><strong>Real_B 저주기 ST FDIR (5초 주기):</strong> 전환 후 <strong>0.6391&Prime;</strong>(on-tick) / <strong>0.6394&Prime;</strong>(off-tick)</li>
+            <li><strong>자동 회귀 게이트:</strong> SIL Phase-3 12/12 PASS &amp; 코어 단위테스트 8/8 PASS (Pro &amp; Lite)</li>
+            <li><strong>메모리&middot;스택:</strong> 8,256 B Pro / 4,608 B Lite SRAM &middot; 최대 스택 976 B</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Regime Cross-Validation -->
+  <section id="three-regime">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">통합 GNC 스위트 v1.1.1 교차 검증</div>
+          <h2>GRACE-FO 3개 환경 교차검증 (평온기 &middot; G5 지자기 폭풍 &middot; KBR 기동)</h2>
+          <p class="sec-desc">
+            평온한 우주 환경, 2024년 5월 극심한 G5 지자기 폭풍(<code>Ap=271</code>), 그리고 능동 KBR 보정 기동(<code>3.83&deg;</code> 동적 자세 편차)
+            전 구간에서 3종 연동 정확도와 FDIR 안정성을 교차 검증했습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>스위트 검증 지표</th>
+              <th>2023-06-30 평온기 (Ap=6)</th>
+              <th>2024-05-11 G5 폭풍 (Ap=271)</th>
+              <th>2020-09-17 KBR 기동 (Ap=2)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Suite-1A Pro 위성 C / D 3D RMS</strong></td>
+              <td class="highlight-cell">0.0513 m / 0.0550 m</td>
+              <td class="highlight-cell">0.0547 m / 0.0585 m</td>
+              <td class="highlight-cell">0.0621 m / 0.0688 m</td>
+            </tr>
+            <tr>
+              <td><strong>Suite-1B 연동 편차 vs 1A (C / D)</strong></td>
+              <td>-0.0012 / +0.0012 mm</td>
+              <td class="good-cell">+0.0000 / +0.0000 mm</td>
+              <td class="good-cell">+0.0000 / +0.0000 mm</td>
+            </tr>
+            <tr>
+              <td><strong>Suite-1A 무자세 대조군 (위성 C)</strong></td>
+              <td>N/A</td>
+              <td>N/A</td>
+              <td>0.5232 m (<strong>8.4&times; 악화</strong>)</td>
+            </tr>
+            <tr>
+              <td><strong>Suite-2 CNES 실시간 RTS (위성 C / D)</strong></td>
+              <td>0.0894 / 0.0887 m</td>
+              <td>0.1031 / 0.1014 m</td>
+              <td>0.0823 / 0.0844 m</td>
+            </tr>
+            <tr>
+              <td><strong>Suite-5 Lite GRAPHIC (위성 C / D)</strong></td>
+              <td>0.8347 / 1.1961 m</td>
+              <td>0.8695 / 0.8279 m</td>
+              <td>0.6008 / 0.5245 m</td>
+            </tr>
+            <tr>
+              <td><strong>ADCS-Pro 24시간 RMS (위성 C / D)</strong></td>
+              <td>2.8815&Prime; / 8.03&Prime;</td>
+              <td>1.8647&Prime; / 2.5266&Prime;</td>
+              <td>16.5399&Prime; / 2.2523&Prime;</td>
+            </tr>
+            <tr>
+              <td><strong>Suite-3 FDIR 9D 자이로리스 RMS</strong></td>
+              <td class="good-cell">2.5967&Prime; (기각 0)</td>
+              <td class="good-cell">5.1606&Prime; (기각 0)</td>
+              <td class="good-cell">6.3843&Prime; (기동 전, 기각 0)</td>
+            </tr>
+            <tr>
+              <td><strong>Suite-4 코시뮬레이션 지향 / 자세 오차</strong></td>
+              <td>4.000&Prime; / 2.559&Prime;</td>
+              <td>4.249&Prime; / 2.560&Prime;</td>
+              <td>4.207&Prime; / 2.542&Prime;</td>
+            </tr>
+            <tr>
+              <td><strong>Suite-4 식(Eclipse) 토크 스파이크 / 재포착</strong></td>
+              <td>0.00275 N&middot;m / 0.10 s</td>
+              <td>0.00363 N&middot;m / 0.10 s</td>
+              <td>0.00369 N&middot;m / 0.10 s</td>
+            </tr>
+            <tr>
+              <td><strong>Suite-4 RTOD 0.5초 레버암 RMS</strong></td>
+              <td>0.00575 mm</td>
+              <td>0.00577 mm</td>
+              <td>0.00576 mm</td>
+            </tr>
+            <tr>
+              <td><strong>OISL LRI1B_Y 양방향 ON / 단방향 ON vs OFF</strong></td>
+              <td>4.66 / 4.67 vs 8.90 &mu;m/s</td>
+              <td>LRI 오프라인 (0건)</td>
+              <td>3.72 / 3.73 vs 4.22 &mu;m/s</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub-note">
+        <strong>투명한 경계 조건 공개:</strong> 실시간 연동 OISL 도플러 편이는 1.33–2.99 kHz 범위로 MHz급 광포착 대역폭 내 충분한 여유를 유지합니다. 능동 KBR 기동 중 FDIR 구간(18,000–34,980 s)에서는 1 Hz 별추적기 주기 적용 시 자이로리스 RMS가 735.96&Prime;(0.2 Hz)에서 478.65&Prime;(2.0초 전환)로 개선됩니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="border-bottom:none;">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h3>위성 GNC 평가판 바이너리 및 산학&middot;임무 PoC 문의</h3>
+          <p>
+            대학 큐브샛 연구실, 뉴스페이스 위성체&middot;OBC 개발사, 우주항공 R&amp;D 컨소시엄을 대상으로
+            AES-256 암호화 평가판(<code>libcs_leo</code>, <code>libcs_adcs</code>, <code>libcs_oisl</code>) 및 맞춤형 임무 리플레이 검증을 지원합니다.
+          </p>
+          <div class="cta-checklist">
+            <span>1. 희망 모듈 (RTOD &middot; ADCS &middot; OISL &middot; 3종 통합)</span>
+            <span>2. 대상 OBC (ARM Cortex-R/M &middot; LEON3/4 &middot; Linux ARM64/x86_64)</span>
+          </div>
+        </div>
+        <div>
+          <a href="mailto:k.jung@corescalar.com?subject=%5B%EC%9C%84%EC%84%B1%20GNC%20%ED%8F%89%EA%B0%80%ED%8C%90%20%EB%AC%B8%EC%9D%98%5D%20%EC%BD%94%EC%96%B4%EC%8A%A4%EC%B9%BC%EB%9D%BC" class="btn-primary">
+            위성 GNC 평가판 요청
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <strong>주식회사 코어스칼라 (CoreScalar Inc.)</strong> &middot; 대표이사: 정기만<br />
+      세종특별자치시 남세종로 454 &middot; 이메일: <a href="mailto:k.jung@corescalar.com">k.jung@corescalar.com</a> &middot; ORCID: <a href="https://orcid.org/0009-0007-7283-2083" target="_blank" rel="noopener noreferrer">0009-0007-7283-2083</a>
+      <div class="footer-links">
+        <a href="index.html">개요</a> &middot;
+        <a href="gnss.html">GNSS &middot; 항재밍</a> &middot;
+        <a href="gnc.html">위성 GNC</a> &middot;
+        <a href="nav-stack.html">통합 항법 스택</a> &middot;
+        <a href="dem.html">6-DOF DEM</a> &middot;
+        <a href="https://github.com/jung37824" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <div style="font-size:0.82rem;margin-top:6px;">&copy; 2026 CoreScalar Inc. All rights reserved. Patent pending.</div>
+    </div>
+    <div class="footer-right">
+      <div><a href="../gnc.html">English Version (영문 페이지)</a></div>
+      <span class="inception-badge-box">
+        <img src="../assets/nvidia-inception-program-badge-rgb-for-screen.png" alt="NVIDIA Inception Program Member" />
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

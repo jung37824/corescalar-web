@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoreScalar 6-DOF DEM Engine v1.0.0 | CoreScalar Inc.</title>
+  <meta name="description" content="Deterministic, zero-heap, pure C99 hard-contact (0.0000 mm) 6-DOF Discrete Element Method (DEM) and granular-tool interaction OEM kernel verified against MuJoCo 4.2.0 and LAMMPS." />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-badge">CS</span>
+      <span>CoreScalar Inc.</span>
+    </a>
+    <nav aria-label="Primary Navigation">
+      <a href="index.html">Overview</a>
+      <a href="gnss.html">GNSS &amp; Anti-Jam</a>
+      <a href="gnc.html">Satellite GNC</a>
+      <a href="nav-stack.html">Nav Stack</a>
+      <a href="dem.html" class="active">6-DOF DEM</a>
+      <a href="#contact">Evaluation</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="ko/dem.html" class="lang-btn" title="한국어 페이지로 전환">KR</a>
+      <a href="mailto:k.jung@corescalar.com?subject=Encrypted%20Evaluation%20SDK%20Inquiry%20%E2%80%93%20CoreScalar%20Inc." class="cta-sm">Request PoC</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Overview</a> <span>/</span> <span>6-DOF DEM Engine</span></div>
+      <span class="eyebrow">04 &middot; Robotics Manipulation, Heavy Equipment &amp; Granular CAE</span>
+      <h1>CoreScalar DEM Engine (<code>cs_dem</code> v1.0.0)</h1>
+      <p class="lead">
+        Deterministic, zero-heap, pure ISO C99 hard-contact (<strong><code>0.0000 mm</code> non-penetration</strong>) 6-DOF
+        Discrete Element Method and granular-tool interaction OEM kernel. Replaces global 6N&times;6N sparse contact
+        matrices and soft-spring penalty overlap with CoreScalar's scalar-vector continuous-time solver across
+        <strong>spheres, capsules, 2–8 sphere clumps</strong>, and <strong>4 industrial kinematic boundaries</strong>.
+      </p>
+
+      <div class="spec-strip">
+        <div class="spec-chip"><span>FP64 Audit</span> 0.0000 mm Non-Penetration</div>
+        <div class="spec-chip"><span>Linux .so Size</span> 100.1 KB (15 ABI Symbols)</div>
+        <div class="spec-chip"><span>Dynamic Heap</span> 0 B (Audited)</div>
+        <div class="spec-chip"><span>Max Stack</span> 752 B (&le; 1 KB)</div>
+        <div class="spec-chip"><span>SIL / Security</span> 12/12 SIL &middot; 24/24 Audit Gates</div>
+      </div>
+
+      <div class="hero-btns" style="margin-bottom:0;">
+        <a href="#benchmarks" class="btn-primary">View MuJoCo &amp; LAMMPS Benchmarks</a>
+        <a href="#contact" class="btn-secondary">Request Encrypted DEM SDK</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benchmarks -->
+  <section id="benchmarks">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">Independent External FP64 Auditor (x86_64, 2 vCPU)</div>
+          <h2>Real-Dataset, Stress &amp; Scalability Benchmarks</h2>
+          <p class="sec-desc">
+            Executed under identical initial-state JSONs and matched material parameters against <strong>MuJoCo 4.2.0</strong>
+            (Newton / CG / PGS) and <strong>LAMMPS GRANULAR</strong>, scored independently by an engine-agnostic FP64 geometric auditor.
+          </p>
+        </div>
+      </div>
+
+      <!-- 1. Real Datasets -->
+      <div class="sub-heading">1. Real &amp; Public Dataset Verification (MFiX-DEM DS-3 &amp; PLA Conical Hopper DS-2)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Benchmark Suite</th>
+              <th>CoreScalar DEM v1.0.0</th>
+              <th>MuJoCo 4.2.0</th>
+              <th>LAMMPS GRANULAR</th>
+              <th>Engineering Takeaway</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>DS-3 60-Sphere Gravity Box</strong><br /><small>Zenodo 19691595, 1,500 frames</small></td>
+              <td>RMSE <strong>2.93–3.04 mm</strong><br />Pen <span class="good-cell">0.00 &mu;m</span> &middot; Load Err <span class="highlight-cell">1.25%</span></td>
+              <td>RMSE 3.55–3.93 mm<br />Pen 63.0–82.7 &mu;m &middot; Load 4.9–20.8%</td>
+              <td>RMSE 2.63–2.87 mm<br />Pen 56.8–60.5 &mu;m &middot; Load 2.1–9.9%</td>
+              <td>Lowest floor-load equilibrium error &amp; strict 0.00 &mu;m separation.</td>
+            </tr>
+            <tr>
+              <td><strong>DS-2 PLA Conical Hopper</strong><br /><small>PMC9837167, N=200, 1.0 s</small></td>
+              <td>200/200 discharged<br />MDR 0.2308 kg/s &middot; Pen <span class="good-cell">0.00 &mu;m</span></td>
+              <td>200/200 discharged<br />MDR 0.2727 kg/s &middot; Pen <span class="bad-cell">575–745 &mu;m</span></td>
+              <td class="bad-cell">Diverged (seam escape)</td>
+              <td>Analytical hollow frustum maintains 0.00 &mu;m wall/particle clearance.</td>
+            </tr>
+            <tr>
+              <td><strong>DS-3 1-Sphere 45&deg; Oblique Bounce</strong><br /><small>e=0.90 soft-spring ref</small></td>
+              <td>Spin err <span class="highlight-cell">20.2%</span> &middot; Pen <span class="good-cell">0.00 &mu;m</span><br /><small>Normal v<sub>z</sub> damped (+0.30 vs +1.27 m/s)</small></td>
+              <td>Spin err 64.4% &middot; Pen 684 &mu;m<br />v<sub>z</sub> = +1.275 m/s</td>
+              <td>Spin err 45.2% &middot; Pen 684 &mu;m<br />v<sub>z</sub> = +1.272 m/s</td>
+              <td>Superior friction-spin coupling; known trade-off on high-e (e &ge; 0.90) soft-spring rebound.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 2. Stress Suites -->
+      <div class="sub-heading">2. Hard-Contact Industrial Stress Suites (3-Shape Impact, 100:1 Mass Ratio, 100 Hz Gripper)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Stress Scenario</th>
+              <th>CoreScalar DEM v1.0.0 (dt = 2 ms)</th>
+              <th>MuJoCo 4.2.0 (Newton / CG / PGS)</th>
+              <th>LAMMPS GRANULAR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>S1. 3-Shape Drop (v<sub>0</sub> = -4 m/s, N=48)</strong><br /><small>Sphere + Capsule + 2-Sphere Clump</small></td>
+              <td><span class="good-cell">0.00 &mu;m</span> (0 div, 2.11 s @ 2 ms / 1.46 s @ 1 ms)</td>
+              <td>2 ms: <span class="bad-cell">3,327–3,333 &mu;m</span><br />0.5 ms: <span class="bad-cell">1,452–1,453 &mu;m</span></td>
+              <td>N/A (spheres only)</td>
+            </tr>
+            <tr>
+              <td><strong>S1. Extreme Impact (v<sub>0</sub> = -20 m/s, N=48)</strong></td>
+              <td><span class="good-cell">0.00 &mu;m</span> (0 div, 1.46 s @ 2 ms)</td>
+              <td>2 ms: <span class="bad-cell">3/3 NaN DIVERGED</span><br />0.5 ms: Nwt 2,446 &mu;m, CG 19,478 &mu;m, PGS <span class="bad-cell">NaN</span></td>
+              <td>N/A (spheres only)</td>
+            </tr>
+            <tr>
+              <td><strong>S2. 100:1 Mass / 4:1 Radius Stack (N=18)</strong><br /><small>Ref Floor Weight 42.365 N</small></td>
+              <td><span class="good-cell">0.00 &mu;m</span> &middot; F<sub>z</sub> = 42.3647 N (<span class="highlight-cell">0.000% err</span>, 0.441 s)</td>
+              <td>2 ms: 99.4 &mu;m, 0.81–2.71% err<br />0.5 ms: 26.5 &mu;m, 0.11–0.77% err</td>
+              <td>0.1 ms: 392.3 &mu;m, 0.000% err<br />2 ms: <span class="bad-cell">DIVERGED</span></td>
+            </tr>
+            <tr>
+              <td><strong>S3. 2-Jaw OBB Gripper Co-Sim (100 Hz)</strong><br /><small>Target Lift &gt; 40 mm, Budget 10 ms/frame</small></td>
+              <td><span class="good-cell">LIFT PASS (57.56 mm)</span> &middot; <span class="good-cell">0.00 &mu;m</span><br /><span class="highlight-cell">0.149 ms/frame (67&times; RT margin)</span></td>
+              <td><span class="bad-cell">Slipped (15.00 mm)</span>, 51–200 &mu;m pen</td>
+              <td>N/A (no kinematic OBB jaw)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3. Scalability -->
+      <div class="sub-heading">3. Scalability (N = 256 to 4,096, T = 0.10 s) &amp; Memory Footprint</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Particle Count (N)</th>
+              <th>CoreScalar CPU_C99 (dt = 2.5 ms)</th>
+              <th>MuJoCo 4.2 Newton (dt = 2.5 ms)</th>
+              <th>LAMMPS GRANULAR (0.2 ms / 2.5 ms)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>N = 256</strong></td>
+              <td>0.632 s &middot; <span class="good-cell">0.00 &mu;m</span> &middot; RSS 31.9 MB (Arena 0.43 MB)</td>
+              <td>0.663 s &middot; 5,140.5 &mu;m &middot; RSS 71.2 MB</td>
+              <td>0.442 s (514.1 &mu;m) / 2.5 ms <span class="bad-cell">DIV</span></td>
+            </tr>
+            <tr>
+              <td><strong>N = 1,024</strong></td>
+              <td><span class="highlight-cell">2.742 s (16.6&times; faster)</span> &middot; <span class="good-cell">0.00 &mu;m</span> &middot; RSS <strong>33.4 MB</strong></td>
+              <td>45.499 s &middot; 7,287.3 &mu;m &middot; RSS 207.0 MB</td>
+              <td>0.562 s (911.1 &mu;m) / 2.5 ms <span class="bad-cell">DIV</span></td>
+            </tr>
+            <tr>
+              <td><strong>N = 4,096</strong></td>
+              <td><span class="highlight-cell">16.111 s</span> &middot; <span class="good-cell">0.00 &mu;m</span> &middot; RSS <strong>40.7 MB</strong> (Arena 5.69 MB)</td>
+              <td class="bad-cell">TIMEOUT (&gt; 180 s)</td>
+              <td>1.115 s (2,306.6 &mu;m) / 2.5 ms <span class="bad-cell">DIV</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub-note">
+        <strong>Bitwise Determinism:</strong> 100% SHA-256 bit-exact across dirty arena scrubs (<code>0xAA</code> vs. <code>0x55</code>) on <code>CPU_C99</code>, <code>CPU_MT</code>, and strict IEEE-754 <code>CUDA_EMU</code>. At N=1,024, CoreScalar is <strong>16.6&times; faster</strong>, uses <strong>6.2&times; lower Peak RSS</strong>, and deploys in a <strong>526&times; smaller binary</strong> (100 KB <code>.so</code> vs. 51.5 MB MuJoCo package).
+      </p>
+    </div>
+  </section>
+
+  <!-- Product Profiles & Co-Sim -->
+  <section class="section-alt">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">OEM Product Profiles &amp; Language Bindings</div>
+          <h2>From Edge RTOS to Multi-Core Servers &amp; NVIDIA GPUs</h2>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:28px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Specification</th>
+              <th>Tier 1 Lite (<code>libcs_dem_lite</code>)</th>
+              <th>Tier 1 Pro (<code>libcs_dem_cpu</code>)</th>
+              <th>Tier 2A MT / 2B CUDA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Target Deployment</strong></td>
+              <td>Edge / HIL / Embedded RTOS / Robotics</td>
+              <td>Industrial Digital Twins / CAE / Co-Sim</td>
+              <td>Multi-Core Servers (&ge;4 cores) / NVIDIA GPUs</td>
+            </tr>
+            <tr>
+              <td><strong>Static Arena (64B Aligned)</strong></td>
+              <td class="highlight-cell">494.75 KB (N=512, B=32)</td>
+              <td class="highlight-cell">7.40 MB (N=8,192, B=128)</td>
+              <td>Caller-owned static host + persistent GPU arena</td>
+            </tr>
+            <tr>
+              <td><strong>Linux x86_64 <code>.so</code> Size</strong></td>
+              <td>100.1 KB (102,600 B)</td>
+              <td>100.1 KB (102,600 B)</td>
+              <td>112.5 KB (MT) / 152.9 KB (CUDA_EMU)</td>
+            </tr>
+            <tr>
+              <td><strong>Heap / Static Globals / Stack</strong></td>
+              <td class="good-cell">0 B / 0 B / 752 B max</td>
+              <td class="good-cell">0 B / 0 B / 752 B max</td>
+              <td class="good-cell">0 B host heap / 0 B / 752 B max</td>
+            </tr>
+            <tr>
+              <td><strong>Exported C99 ABI &amp; Hardening</strong></td>
+              <td colspan="3">Strictly <strong>15 symbols</strong> (<code>CS_DEM_1.0</code>), Full RELRO + BIND_NOW, <code>libc</code>/<code>libm</code> only (zero <code>libstdc++</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="pill pill-blue">C99 &middot; C++17 &middot; Python</span>
+          <h3 style="margin-top:8px;">Pure-ABI OEM Bindings</h3>
+          <p>Includes a zero-heap C++17 RAII wrapper (<code>cs_dem_raii.hpp</code>, <code>new=0</code>) and a zero-dependency Python 3 <code>ctypes</code> wrapper (<code>corescalar_dem.py</code>) with optional NumPy zero-copy views.</p>
+        </div>
+        <div class="card">
+          <span class="pill">Co-Simulation Bridges</span>
+          <h3 style="margin-top:8px;">ROS 2 &middot; MuJoCo &middot; Unity &middot; ESKF</h3>
+          <p>Header-only <code>cs_dem_cosim_bridge.h</code> provides left-handed Y-up conversion for Unity, NED&harr;ENU transforms, and Stale-Hold runaway guards for 100 Hz robot/excavator co-simulation.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-amber">12/12 Industrial SIL</span>
+          <h3 style="margin-top:8px;">Hoppers, Drums &amp; Fault Injection</h3>
+          <p>Verified across conical hoppers, 20 RPM rotating drums with 4 OBB lifters (1.03% reaction error), wet cohesive powder arching, 30 m/s impact, and 36-case NaN/Inf/capacity fault injection.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="border-bottom:none;">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h3>Request an AES-256 Encrypted DEM Evaluation Binary</h3>
+          <p>
+            Available for Linux x86_64, ARM64/Jetson, Windows x64, embedded RTOS, and CUDA builds with organization-bound
+            <code>license_blob_t</code> credentials and full benchmark JSON logs.
+          </p>
+          <div class="cta-checklist">
+            <span>1. Tier (Lite · Pro CPU · Multi-Thread · CUDA)</span>
+            <span>2. Use Case (Robotics Gripper · Powder/Hopper · Excavation · CAE)</span>
+          </div>
+        </div>
+        <div>
+          <a href="mailto:k.jung@corescalar.com?subject=CoreScalar%20DEM%20v1.0.0%20Evaluation%20SDK%20Inquiry" class="btn-primary">
+            Request DEM Evaluation
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <strong>CoreScalar Inc.</strong> &middot; CEO: Kiman Jung<br />
+      454, Namsejong-ro, Sejong-si, Republic of Korea &middot; Email: <a href="mailto:k.jung@corescalar.com">k.jung@corescalar.com</a> &middot; ORCID: <a href="https://orcid.org/0009-0007-7283-2083" target="_blank" rel="noopener noreferrer">0009-0007-7283-2083</a>
+      <div class="footer-links">
+        <a href="index.html">Overview</a> &middot;
+        <a href="gnss.html">GNSS &amp; Anti-Jam</a> &middot;
+        <a href="gnc.html">Satellite GNC</a> &middot;
+        <a href="nav-stack.html">Nav Stack</a> &middot;
+        <a href="dem.html">6-DOF DEM</a> &middot;
+        <a href="https://github.com/jung37824" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <div style="font-size:0.82rem;margin-top:6px;">&copy; 2026 CoreScalar Inc. All rights reserved. Patent pending.</div>
+    </div>
+    <div class="footer-right">
+      <div><a href="ko/dem.html">한국어 페이지 (Korean Version)</a></div>
+      <span class="inception-badge-box">
+        <img src="assets/nvidia-inception-program-badge-rgb-for-screen.png" alt="NVIDIA Inception Program Member" />
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satellite Unified GNC Suite v1.1.1 (RTOD · ADCS · OISL) | CoreScalar Inc.</title>
+  <meta name="description" content="Zero-heap pure C99 satellite flight software suite: LEO RTOD v1.1.0, ADCS v1.1.0 with 9D gyroless FDIR, and OISL v1.0.0 — verified across 3 GRACE-FO L1B flight regimes." />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-badge">CS</span>
+      <span>CoreScalar Inc.</span>
+    </a>
+    <nav aria-label="Primary Navigation">
+      <a href="index.html">Overview</a>
+      <a href="gnss.html">GNSS &amp; Anti-Jam</a>
+      <a href="gnc.html" class="active">Satellite GNC</a>
+      <a href="nav-stack.html">Nav Stack</a>
+      <a href="dem.html">6-DOF DEM</a>
+      <a href="#contact">Evaluation</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="ko/gnc.html" class="lang-btn" title="한국어 페이지로 전환">KR</a>
+      <a href="mailto:k.jung@corescalar.com?subject=Encrypted%20Evaluation%20SDK%20Inquiry%20%E2%80%93%20CoreScalar%20Inc." class="cta-sm">Request PoC</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Overview</a> <span>/</span> <span>Satellite Unified GNC Suite</span></div>
+      <span class="eyebrow">02 &middot; LEO &amp; SmallSat Onboard Flight Software</span>
+      <h1>CoreScalar Unified GNC Suite (v1.1.1)</h1>
+      <p class="lead">
+        Three frozen pure ISO C99 onboard flight engines—<strong>LEO RTOD v1.1.0</strong> (<code>libcs_leo</code>),
+        <strong>OISL v1.0.0</strong> (<code>libcs_oisl</code>), and <strong>ADCS v1.1.0</strong> (<code>libcs_adcs</code>)—coupled
+        via the header-only bridge <code>cs_adcs_gnc_bridge.h</code> with zero dynamic heap allocation,
+        <strong>27/27 SHA-256 core immutability</strong>, and three-regime GFZ GRACE-FO L1B flight replay verification.
+      </p>
+
+      <div class="spec-strip">
+        <div class="spec-chip"><span>3-Engine Heap</span> 0 Calls (Audited)</div>
+        <div class="spec-chip"><span>Total Static SRAM</span> 144.59 KB Pro / 51.71 KB Lite</div>
+        <div class="spec-chip"><span>ADCS Max Stack</span> 976 B (Budget 1,024 B)</div>
+        <div class="spec-chip"><span>Core Audit</span> 27/27 SHA-256 MATCH</div>
+        <div class="spec-chip"><span>Validation Gates</span> A / B / C ALL PASS</div>
+      </div>
+
+      <div class="hero-btns" style="margin-bottom:0;">
+        <a href="#three-regime" class="btn-primary">View 3-Regime Flight Cross-Validation</a>
+        <a href="#contact" class="btn-secondary">Request Flight-SW Evaluation SDK</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio & Resource Summary -->
+  <section>
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">Engine Portfolio &amp; Resource Budget</div>
+          <h2>Three Frozen Flight Kernels, Single Static Memory Budget</h2>
+          <p class="sec-desc">
+            Designed for resource-constrained LEO CubeSat and SmallSat OBCs running fixed-rate RTOS loops (10 Hz ADCS / 0.1 Hz RTOD).
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>ABI Version</th>
+              <th>Static SRAM (Pro / Lite)</th>
+              <th>Max Stack</th>
+              <th>Nominal Timing (Avg / P99)</th>
+              <th>Dynamic Heap</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>LEO RTOD v1.1.0</strong> (<code>libcs_leo</code>)</td>
+              <td><code>0x00010100</code></td>
+              <td><strong>139,712 B</strong> (136.44 KB) / <strong>48,256 B</strong> (47.12 KB)</td>
+              <td>Bounded</td>
+              <td>1,278.2 / 1,464.2 &mu;s (Pro 24h)</td>
+              <td class="good-cell">0</td>
+            </tr>
+            <tr>
+              <td><strong>OISL v1.0.0</strong> (<code>libcs_oisl</code>)</td>
+              <td><code>0x00010000</code></td>
+              <td><strong>22,440 B</strong> stripped binary (5 symbols)</td>
+              <td>Bounded</td>
+              <td>14.19 / 16.68 &mu;s (2-Way, 4 calls)</td>
+              <td class="good-cell">0</td>
+            </tr>
+            <tr>
+              <td><strong>ADCS v1.1.0</strong> (<code>libcs_adcs</code>)</td>
+              <td><code>0x00010100</code></td>
+              <td><strong>8,256 B</strong> / <strong>4,608 B</strong></td>
+              <td class="good-cell">976 B (&le; 1 KB)</td>
+              <td>2.785 / 5.605 &mu;s (Real_A 3-orb)</td>
+              <td class="good-cell">0</td>
+            </tr>
+            <tr class="summary-row">
+              <td>Unified Suite v1.1.1 (3-Engine)</td>
+              <td>Integrated</td>
+              <td class="highlight-cell">148,056 B (144.59 KB) / 52,952 B (51.71 KB)</td>
+              <td>Bounded</td>
+              <td>Real-time 10 Hz ADCS / 0.1 Hz RTOD</td>
+              <td class="good-cell">0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub-note">
+        Reported SRAM figures reflect the 3 frozen flight-engine static arenas excluding host test-harness file-I/O buffers.
+      </p>
+    </div>
+  </section>
+
+  <!-- Standalone Engine Benchmarks -->
+  <section class="section-alt">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">Standalone Flight-Replay Verification</div>
+          <h2>LEO RTOD, OISL &amp; ADCS Standalone Benchmarks (GRACE-FO L1B)</h2>
+          <p class="sec-desc">
+            Evaluated on real GFZ ISDC GRACE-FO C/D Level-1B telemetry (2023-06-30, 8,563 observed / 8,640 nominal epochs).
+          </p>
+        </div>
+      </div>
+
+      <!-- 2.1 LEO RTOD -->
+      <div class="sub-heading">1. LEO RTOD v1.1.0 — 24-Hour Continuous Real-Flight &amp; Live IGS-RTS Benchmark (GRACE-FO C)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Scenario</th>
+              <th>3D RMS</th>
+              <th>R / T / N RMS</th>
+              <th>P95 3D</th>
+              <th>Convergence</th>
+              <th>Avg / P99 Latency</th>
+              <th>Static SRAM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>R1 Pro 60&times;60 IGS Final + ANTEX</strong></td>
+              <td class="highlight-cell">0.0513 m</td>
+              <td>0.0291 / 0.0347 / 0.0241 m</td>
+              <td>0.0864 m</td>
+              <td>90.0 s</td>
+              <td>1,278.2 / 1,464.2 &mu;s</td>
+              <td>139,712 B</td>
+            </tr>
+            <tr>
+              <td><strong>R2 Pro 60&times;60 CNES Live IGS-RTS</strong></td>
+              <td class="highlight-cell">0.0894 m</td>
+              <td>0.0591 / 0.0583 / 0.0331 m</td>
+              <td>0.1534 m</td>
+              <td>40.0 s</td>
+              <td>1,264.5 / 1,429.3 &mu;s</td>
+              <td>139,712 B</td>
+            </tr>
+            <tr>
+              <td><strong>R3 Pro 60&times;60 GPS BRDC Autonomous</strong></td>
+              <td><strong>0.8897 m</strong></td>
+              <td>0.4905 / 0.7178 / 0.1891 m</td>
+              <td>1.7230 m</td>
+              <td>140.0 s</td>
+              <td>357.4 / 414.9 &mu;s</td>
+              <td>139,712 B</td>
+            </tr>
+            <tr>
+              <td><strong>R4 Lite 10&times;10 CNES Live IGS-RTS</strong></td>
+              <td><strong>0.8347 m</strong></td>
+              <td>0.5964 / 0.4445 / 0.3787 m</td>
+              <td>1.4316 m</td>
+              <td>2,980.0 s</td>
+              <td>131.9 / 156.7 &mu;s</td>
+              <td>48,256 B</td>
+            </tr>
+            <tr>
+              <td><strong>R5 Lite 10&times;10 GPS BRDC Autonomous</strong></td>
+              <td><strong>2.2525 m</strong></td>
+              <td>1.3200 / 1.3607 / 1.2165 m</td>
+              <td>3.7891 m</td>
+              <td>Bounded</td>
+              <td class="good-cell">76.8 / 93.8 &mu;s</td>
+              <td>48,256 B</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub-note">
+        Physics ablation (6h GRACE-FO C): 3D RMS reduced <strong>-87.35%</strong> (0.3946 m &rarr; 0.0499 m). Synthetic fault-tolerance stress (7/7 PASS): 300 s GNSS outage clock coasting reduces drift <strong>35.5&times;</strong> (0.02 m ON vs. 0.71 m OFF); 5 m/s impulsive burn recovers in <strong>5.0 s</strong> (0.0073 m post-burn 3D RMS).
+      </p>
+
+      <!-- 2.2 OISL & 2.3 ADCS -->
+      <div class="grid-2" style="margin-top:28px;">
+        <div class="card">
+          <span class="pill pill-blue">OISL v1.0.0 &middot; 1064.5 nm / 281.63 THz</span>
+          <h3 style="margin-top:8px;">6-Hour GRACE-FO LRI1B Real-Flight &amp; Sync</h3>
+          <ul>
+            <li><strong>Baseline Range:</strong> 170.9294 km mean (10,801 epochs @ 0.5 Hz)</li>
+            <li><strong>Earth Shapiro Delay:</strong> 0.2208 mm mean (2-Way link)</li>
+            <li><strong>Point-Ahead Angle:</strong> 1.2647 &mu;rad mean / 1.2707 &mu;rad max</li>
+            <li><strong>2-Way Range-Rate Residual:</strong> <strong>4.2889 &mu;m/s RMS</strong> (P95 7.98 &mu;m/s)</li>
+            <li><strong>1-Way Residual (ON vs. OFF):</strong> 4.2753 vs. 7.5592 &mu;m/s (<strong>-43.44%</strong>)</li>
+            <li><strong>Two-Way Sync:</strong> <strong>0.0 ps</strong> deterministic error / <strong>0.691 ps RMS</strong> Monte Carlo (1,000 trials)</li>
+            <li><strong>CPU Timing:</strong> 14.19 &mu;s avg / 16.68 &mu;s P95 (2-Way, 4 calls, 0 heap)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="pill">ADCS v1.1.0 &middot; 6D/9D MEKF + DOB</span>
+          <h3 style="margin-top:8px;">GRACE-FO Flight Replay &amp; Low-Rate Gyro FDIR</h3>
+          <ul>
+            <li><strong>Real_A (3-orb / 24h, 10 s ST holdout):</strong> <strong>1.2566&Prime;</strong> / <strong>2.2446&Prime;</strong> overall RMS (2.78 &mu;s avg)</li>
+            <li><strong>Real_A (3-orb, 1 Hz ST ref):</strong> <strong>0.6636&Prime;</strong> RMS (3.87 &mu;s avg, 0 rejects)</li>
+            <li><strong>Real_B 9D Gyroless FDIR (1 Hz ST):</strong> <strong>0.2912&Prime;</strong> post-9D RMS (2.0 s switch)</li>
+            <li><strong>Real_B Low-Rate ST FDIR (5 s stride):</strong> <strong>0.6391&Prime;</strong> on-tick / <strong>0.6394&Prime;</strong> off-tick post-9D RMS</li>
+            <li><strong>Automated Regression:</strong> SIL Phase-3 12/12 PASS &amp; Core Unit 8/8 PASS (Pro &amp; Lite)</li>
+            <li><strong>Footprint:</strong> 8,256 B Pro / 4,608 B Lite SRAM &middot; 976 B max stack</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Regime Cross-Validation -->
+  <section id="three-regime">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">Unified GNC Suite v1.1.1 Cross-Validation</div>
+          <h2>Three-Regime GRACE-FO Verification (Quiet, G5 Storm &amp; KBR Slew)</h2>
+          <p class="sec-desc">
+            End-to-end coupled verification across benign geomagnetic conditions, the May 2024 G5 geomagnetic storm
+            (<code>Ap=271</code>), and an active KBR calibration slew maneuver (<code>3.83&deg;</code> dynamic attitude deviation).
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Suite Verification Metric</th>
+              <th>2023-06-30 Quiet (Ap=6)</th>
+              <th>2024-05-11 G5 Storm (Ap=271)</th>
+              <th>2020-09-17 KBR Slew (Ap=2)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Suite-1A Pro Sat C / D 3D RMS</strong></td>
+              <td class="highlight-cell">0.0513 m / 0.0550 m</td>
+              <td class="highlight-cell">0.0547 m / 0.0585 m</td>
+              <td class="highlight-cell">0.0621 m / 0.0688 m</td>
+            </tr>
+            <tr>
+              <td><strong>Suite-1B Coupled Delta vs. 1A (C / D)</strong></td>
+              <td>-0.0012 / +0.0012 mm</td>
+              <td class="good-cell">+0.0000 / +0.0000 mm</td>
+              <td class="good-cell">+0.0000 / +0.0000 mm</td>
+            </tr>
+            <tr>
+              <td><strong>Suite-1A No-Attitude Ablation (Sat C)</strong></td>
+              <td>N/A</td>
+              <td>N/A</td>
+              <td>0.5232 m (<strong>8.4&times; worse</strong>)</td>
+            </tr>
+            <tr>
+              <td><strong>Suite-2 CNES Live RTS (Sat C / D)</strong></td>
+              <td>0.0894 / 0.0887 m</td>
+              <td>0.1031 / 0.1014 m</td>
+              <td>0.0823 / 0.0844 m</td>
+            </tr>
+            <tr>
+              <td><strong>Suite-5 Lite GRAPHIC (Sat C / D)</strong></td>
+              <td>0.8347 / 1.1961 m</td>
+              <td>0.8695 / 0.8279 m</td>
+              <td>0.6008 / 0.5245 m</td>
+            </tr>
+            <tr>
+              <td><strong>ADCS-Pro 24h RMS (Sat C / D)</strong></td>
+              <td>2.8815&Prime; / 8.03&Prime;</td>
+              <td>1.8647&Prime; / 2.5266&Prime;</td>
+              <td>16.5399&Prime; / 2.2523&Prime;</td>
+            </tr>
+            <tr>
+              <td><strong>Suite-3 FDIR 9D Gyroless RMS</strong></td>
+              <td class="good-cell">2.5967&Prime; (rej=0)</td>
+              <td class="good-cell">5.1606&Prime; (rej=0)</td>
+              <td class="good-cell">6.3843&Prime; (pre-slew, rej=0)</td>
+            </tr>
+            <tr>
+              <td><strong>Suite-4 Co-Sim Boresight / Attitude</strong></td>
+              <td>4.000&Prime; / 2.559&Prime;</td>
+              <td>4.249&Prime; / 2.560&Prime;</td>
+              <td>4.207&Prime; / 2.542&Prime;</td>
+            </tr>
+            <tr>
+              <td><strong>Suite-4 Occ. Torque Spike / Relock</strong></td>
+              <td>0.00275 N&middot;m / 0.10 s</td>
+              <td>0.00363 N&middot;m / 0.10 s</td>
+              <td>0.00369 N&middot;m / 0.10 s</td>
+            </tr>
+            <tr>
+              <td><strong>Suite-4 RTOD 0.5 s Lever-Arm RMS</strong></td>
+              <td>0.00575 mm</td>
+              <td>0.00577 mm</td>
+              <td>0.00576 mm</td>
+            </tr>
+            <tr>
+              <td><strong>OISL LRI1B_Y 2W ON / 1W ON vs. OFF</strong></td>
+              <td>4.66 / 4.67 vs. 8.90 &mu;m/s</td>
+              <td>LRI offline (0 records)</td>
+              <td>3.72 / 3.73 vs. 4.22 &mu;m/s</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub-note">
+        <strong>Transparent Disclosure:</strong> Coupled real-time OISL Doppler shift stays within 1.33–2.99 kHz (well inside MHz-class optical acquisition bandwidths). During active KBR slew mid-maneuver FDIR (18,000–34,980 s), 1 Hz star-tracker stride improves gyroless RMS from 735.96&Prime; (0.2 Hz) to 478.65&Prime; with 2.0 s switchover.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="border-bottom:none;">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h3>Request Satellite GNC Evaluation Binaries or Joint Mission PoC</h3>
+          <p>
+            Available for university CubeSat labs, NewSpace bus/OBC manufacturers, and aerospace R&amp;D consortia.
+            Contact us for AES-256 evaluation binaries (<code>libcs_leo</code>, <code>libcs_adcs</code>, <code>libcs_oisl</code>) or custom mission replay audits.
+          </p>
+          <div class="cta-checklist">
+            <span>1. Modules (RTOD · ADCS · OISL · Unified Suite)</span>
+            <span>2. Target OBC (ARM Cortex-R/M · LEON3/4 · Linux ARM64/x86_64)</span>
+          </div>
+        </div>
+        <div>
+          <a href="mailto:k.jung@corescalar.com?subject=Satellite%20GNC%20Suite%20Evaluation%20Inquiry%20%E2%80%93%20CoreScalar%20Inc." class="btn-primary">
+            Request GNC Evaluation
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <strong>CoreScalar Inc.</strong> &middot; CEO: Kiman Jung<br />
+      454, Namsejong-ro, Sejong-si, Republic of Korea &middot; Email: <a href="mailto:k.jung@corescalar.com">k.jung@corescalar.com</a> &middot; ORCID: <a href="https://orcid.org/0009-0007-7283-2083" target="_blank" rel="noopener noreferrer">0009-0007-7283-2083</a>
+      <div class="footer-links">
+        <a href="index.html">Overview</a> &middot;
+        <a href="gnss.html">GNSS &amp; Anti-Jam</a> &middot;
+        <a href="gnc.html">Satellite GNC</a> &middot;
+        <a href="nav-stack.html">Nav Stack</a> &middot;
+        <a href="dem.html">6-DOF DEM</a> &middot;
+        <a href="https://github.com/jung37824" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <div style="font-size:0.82rem;margin-top:6px;">&copy; 2026 CoreScalar Inc. All rights reserved. Patent pending.</div>
+    </div>
+    <div class="footer-right">
+      <div><a href="ko/gnc.html">한국어 페이지 (Korean Version)</a></div>
+      <span class="inception-badge-box">
+        <img src="assets/nvidia-inception-program-badge-rgb-for-screen.png" alt="NVIDIA Inception Program Member" />
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

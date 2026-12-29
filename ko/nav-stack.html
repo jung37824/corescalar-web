@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>통합 항법·군집 스택 v2.1.0 | 주식회사 코어스칼라</title>
+  <meta name="description" content="결정론적 순수 ISO C99 비등방성 유동장 전역 경로 계획기(Module 1) 및 O(N) 연속시간 비관통 군집 엔진(Module 2) — SIL 14/14 전수 통과 및 6엔진 스위트 공존." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-badge">CS</span>
+      <span>CoreScalar Inc.</span>
+    </a>
+    <nav aria-label="주요 메뉴">
+      <a href="index.html">개요</a>
+      <a href="gnss.html">GNSS &middot; 보정료 0원</a>
+      <a href="gnc.html">위성 GNC</a>
+      <a href="nav-stack.html" class="active">통합 항법 스택</a>
+      <a href="dem.html">6-DOF DEM</a>
+      <a href="#contact">평가판 문의</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="../nav-stack.html" class="lang-btn" title="Switch to English">EN</a>
+      <a href="mailto:k.jung@corescalar.com?subject=%5B%ED%8F%89%EA%B0%80%ED%8C%90%20SDK%20%EB%AC%B8%EC%9D%98%5D%20%EC%A3%BC%EC%8B%9D%ED%9A%8C%EC%82%AC%20%EC%BD%94%EC%96%B4%EC%8A%A4%EC%B9%BC%EB%9D%BC" class="cta-sm">평가판 요청</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">개요</a> <span>/</span> <span>통합 항법 &middot; 군집 스택</span></div>
+      <span class="eyebrow">03 &middot; 자율주행 물류 AMR &middot; 드론 군집 &middot; UTM/GCS</span>
+      <h1>CoreScalar 통합 항법 스택 (v2.1.0)</h1>
+      <p class="lead">
+        공유 정적 AABB-BVH 및 유동장 월드(<code>cs_path_world_*</code>) 위에서 비등방성 유동장 전역 위상 계획기(<strong>Module 1</strong>, <code>cs_gpath_*</code>)와
+        O(N) 연속시간 무충돌 군집 제어기(<strong>Module 2</strong>, <code>cs_swarm_v2_*</code>)를 통합했습니다.
+        단일 네이티브 <strong>24심볼 C99 ABI (<code>0x020100</code>)</strong>로 설계되었습니다.
+      </p>
+
+      <div class="spec-strip">
+        <div class="spec-chip"><span>동적 힙</span> 0 B (전수 감사)</div>
+        <div class="spec-chip"><span>정적 .data/.bss</span> 0 B / 0 B</div>
+        <div class="spec-chip"><span>최대 스택</span> World &le; 480 B / Core &le; 640 B</div>
+        <div class="spec-chip"><span>정적 아레나</span> 189 KB Lite / 1.15 MB Pro</div>
+        <div class="spec-chip"><span>정식 SIL 검증</span> 14/14 PASS (연속 충돌 0건)</div>
+      </div>
+
+      <div class="hero-btns" style="margin-bottom:0;">
+        <a href="#sil" class="btn-primary">SIL-14 및 ORCA 비교 결과 보기</a>
+        <a href="#contact" class="btn-secondary">통합 항법 평가판 요청</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Native v2.1.0 Capabilities -->
+  <section>
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">v2.1.0 네이티브 아키텍처</div>
+          <h2>연속시간 0-관통 및 실전 유도&middot;센서 융합 기능</h2>
+          <p class="sec-desc">
+            해석적 Citardauq 구체&middot;캡슐 CCD, Cauchy-Schwarz 상호 반공간 투영, 거리 연동 단축 조향 가드로
+            고밀도 2D&middot;3D 트래픽 환경에서도 연속시간 충돌 0건을 보장합니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <span class="pill pill-blue">Module 1 &middot; 전역 계획</span>
+          <h3 style="margin-top:8px;">비등방성 위상 경로</h3>
+          <p>비격자 ALT A*, 역방향 Dijkstra 다대일 유동장, 바람&middot;해류 반영 비등방성 경로 탐색 및 <code>world_rev</code> 동적 지도 재구축(~0.045 ms)을 지원합니다.</p>
+        </div>
+        <div class="card">
+          <span class="pill">Stage 8.1 유도</span>
+          <h3 style="margin-top:8px;">이동 표적 시선각(LOS)</h3>
+          <p>이동 표적 추격&middot;다중 UAV 호위(<code>goal_vel[3]</code>, &omega;<sub>los</sub>), 단기 차폐 코스팅 및 고정익 실속&middot;선회율 보호를 내장했습니다.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-blue">센서 강건성</span>
+          <h3 style="margin-top:8px;">5&ndash;10 Hz IGG-III &amp; ESKF</h3>
+          <p>저주기 <code>age_ms</code> 기동 장애물 IGG-III 이상치 차단과 재밍 구간 Smith(1961) 3&times;3 공분산 안전반경 팽창을 지원합니다.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-amber">6엔진 스위트 공존</span>
+          <h3 style="margin-top:8px;">스위트 브리지 기본 제공</h3>
+          <p><code>cs_path_suite_bridge.h</code>로 Stale-Hold 미주입 가드와 주기 불변 진행률 필터(20/50/100 Hz)를 GNSS&middot;ESKF&middot;ADCS와 함께 구동합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIL-01 ~ SIL-14 -->
+  <section id="sil" class="section-alt">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">정식 SIL 검증 (경고 0건 &middot; 10배 서브스텝 감사)</div>
+          <h2>SIL 검증 매트릭스 (SIL-01 ~ SIL-14, Pro &amp; Lite)</h2>
+          <p class="sec-desc">
+            <code>gcc -std=c99 -O3 -fno-fast-math -Wall -Wextra -Werror -pedantic -Wshadow -Wconversion -Wdouble-promotion</code> 환경에서 전수 검증했습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>케이스</th>
+              <th>검증 시나리오</th>
+              <th>Pro 프로파일 (N=2,000)</th>
+              <th>Lite 프로파일 (N=128)</th>
+              <th>결과</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SIL-01</strong></td>
+              <td>2D 좁은 출입구(Doorway-40) 병목</td>
+              <td>40/40 도달, 71.75 s, 평균 회전 1.56&deg;, 관통 0</td>
+              <td>동일</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-02</strong></td>
+              <td>2D Ring-64 &amp; 180&deg; 히스테리시스</td>
+              <td>64/64 도달, 63.90 s, 평균 회전 1.42&deg;, 반전 0</td>
+              <td>동일</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-03</strong></td>
+              <td>물류창고 다중 통로 &amp; 다대일 유동장</td>
+              <td>쿼리 8.12 &mu;s/에이전트, 32/32 통과, 관통 0</td>
+              <td>쿼리 9.48 &mu;s/에이전트, 32/32</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-04</strong></td>
+              <td>개방벽 / 깊은 U-트랩 / 4-룸 미로</td>
+              <td>오경로 0, U-트랩 4/4, 미로 8/8, 관통 0</td>
+              <td>동일</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-05</strong></td>
+              <td>3D 비등방성 유동장 / 축대칭 / 와류장</td>
+              <td>ALT -92.59%, 비등방 +27.74%, 와류 -100%</td>
+              <td>ALT -79.63%, 비등방 +27.74%</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-06</strong></td>
+              <td>3D 고밀도 (N=64) &amp; 대규모 WCET</td>
+              <td class="highlight-cell">2D 449.4 Hz / 3D 436.4 Hz (p99 ~3.1 ms)</td>
+              <td class="highlight-cell">2D 20,888 Hz / 3D 10,439 Hz</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-07</strong></td>
+              <td>이기종 우선순위 양보 (m=4 vs m=1)</td>
+              <td>m=4 11.45 s vs m=1 11.60 s, 대칭 오차 0.0</td>
+              <td>동일</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-08</strong></td>
+              <td>3D 고정익 편대비행 (N=16)</td>
+              <td>최소 대기속도 15.00 m/s, 최대 옆미끄럼각 0.000&deg;</td>
+              <td>동일</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-09</strong></td>
+              <td>ESKF 재밍 P<sub>rr</sub> 연동 (Smith 1961)</td>
+              <td>3&times;3 고유값 정확 일치, r<sub>eff</sub> 6.06 &rarr; 1.28 m</td>
+              <td>동일</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-10</strong></td>
+              <td>동적 지도 <code>world_rev</code> &amp; IGG-III 스파이크</td>
+              <td>1틱 감지, 재구축 0.045 ms, 스파이크 차단 10/10</td>
+              <td>재구축 0.038 ms, 8/8, 10/10</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-11</strong></td>
+              <td>v2.1.0 ABI (<code>0x020100</code>) &amp; 6엔진 공존</td>
+              <td>ABI 버전 가드, 3프리셋, Stale-Hold 차단</td>
+              <td>동일</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-12</strong></td>
+              <td>정적 안전성, 0-힙 &amp; SRAM 감사</td>
+              <td>힙 0, NaN 0, 아레나 1,154.5 KB (VmHWM 5.64 MB)</td>
+              <td>아레나 189.0 KB (VmHWM 5.44 MB)</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-13</strong></td>
+              <td>이동 표적 추격 &amp; 호위 (v2.1.0)</td>
+              <td>2D 0.127 m, 3D Hermite 0.160 m, 5기 호위 0.118 m</td>
+              <td>동일</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-14</strong></td>
+              <td>5&ndash;10 Hz <code>age_ms</code> IGG-III &amp; 주기 불변성</td>
+              <td>오기각 0.0%, 스파이크 차단 100%, LPF 차 1.87e-16</td>
+              <td>동일</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Continuous-Time Swept-Collision Benchmark vs ORCA -->
+      <div class="sub-heading">ORCA 대비 연속시간 충돌 감사 벤치마크 (14종 시나리오)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>시나리오</th>
+              <th>도달률 (v2.1 / ORCA)</th>
+              <th>연속 충돌 (v2.1 / ORCA)</th>
+              <th>동작 주파수 (vs ORCA)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>2D Ring-64 (와류)</strong></td>
+              <td>100.0% / 100.0%</td>
+              <td><span class="good-cell">0</span> / <span class="bad-cell">919</span></td>
+              <td class="highlight-cell">8,618 Hz (1.10&times;)</td>
+            </tr>
+            <tr>
+              <td><strong>3D Sph-128 (3D 와류)</strong></td>
+              <td>100.0% / 100.0%</td>
+              <td><span class="good-cell">0</span> / <span class="bad-cell">1,266</span></td>
+              <td class="highlight-cell">2,579 Hz (1.45&times;)</td>
+            </tr>
+            <tr>
+              <td><strong>2D Doorway N=40 (M1+M2)</strong></td>
+              <td><span class="good-cell">100.0%</span> / <span class="bad-cell">57.5%</span></td>
+              <td><span class="good-cell">0</span> / <span class="bad-cell">51</span></td>
+              <td class="highlight-cell">11,551 Hz (1.09&times;)</td>
+            </tr>
+            <tr>
+              <td><strong>2D Warehouse N=80 (M1+M2)</strong></td>
+              <td>100.0% / 100.0%</td>
+              <td><span class="good-cell">0</span> / <span class="bad-cell">382</span></td>
+              <td>5,335 Hz (0.87&times;)</td>
+            </tr>
+            <tr>
+              <td><strong>3D Beams+Sph N=64 (혼합)</strong></td>
+              <td>100.0% / 100.0%</td>
+              <td><span class="good-cell">0</span> / <span class="bad-cell">4</span></td>
+              <td class="highlight-cell">8,612 Hz (1.93&times;)</td>
+            </tr>
+            <tr>
+              <td><strong>2D 대규모 N=200&ndash;2,000</strong></td>
+              <td class="good-cell">전 구간 100.0%</td>
+              <td><span class="good-cell">0</span> / <span class="bad-cell">81..6,867</span></td>
+              <td class="highlight-cell">N=500&ndash;2,000: 1.05&times;&ndash;1.40&times;</td>
+            </tr>
+            <tr>
+              <td><strong>3D 대규모 N=200&ndash;2,000</strong></td>
+              <td class="good-cell">전 구간 100.0%</td>
+              <td><span class="good-cell">0</span> / <span class="bad-cell">0..7</span></td>
+              <td>153&ndash;2,723 Hz</td>
+            </tr>
+            <tr>
+              <td><strong>S14 깊은 U-트랩 N=8 (M1+M2)</strong></td>
+              <td class="good-cell">100.0% (로컬 0.0%)</td>
+              <td class="good-cell">0</td>
+              <td class="highlight-cell">106,519 Hz</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Commercial Examples -->
+  <section>
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">검증된 상용 연동 예제</div>
+          <h2>즉시 빌드 가능한 레퍼런스 하네스 (<code>examples/</code>)</h2>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="pill pill-blue">ex01_amr_warehouse_2d.c</span>
+          <h3 style="margin-top:8px;">2D 물류 AMR 군집 &amp; 동적 통로 폐쇄</h3>
+          <p>16대 창고 AMR의 <code>MANY_TO_ONE_FLOW</code> 주행 중 25틱 통로 폐쇄 및 <code>K=4</code>/틱 분산 재계획: <strong>16/16 도달</strong>, 지도 재구축 <strong>0.115 ms</strong>, 최대 틱 <strong>100.7 &mu;s</strong>, 충돌 0건.</p>
+        </div>
+        <div class="card">
+          <span class="pill">ex02_drone_eskf_bridge.c</span>
+          <h3 style="margin-top:8px;">3D 멀티로터 + ESKF 재밍 브리지</h3>
+          <p>ESKF <code>COASTING</code>(<code>jam_state=3</code>) 및 5 Hz <code>age_ms</code> 장애물 환경에서 <code>cs_path_suite_bridge.h</code> 연동: 노후 Nav 차단 <strong>20/20</strong>, 공분산 안전 팽창, 충돌 0건.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-amber">ex03_moving_target_v21.c</span>
+          <h3 style="margin-top:8px;">4기 UAV 호위 &amp; 고정익 와류 편대</h3>
+          <p>Stage 8.1 3D 멀티로터 호위(추종 오차 <strong>0.009 m</strong>)와 와류 유동장 내 4기 고정익 편대(최소 대기속도 <strong>15.00 m/s</strong>, 옆미끄럼각 <strong>0.000&deg;</strong>, 충돌 0건)를 시연합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="border-bottom:none;">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h3>CoreScalar 통합 항법 스택 v2.1.0 평가판 문의</h3>
+          <p>
+            물류 AMR 관제, UTM/GCS 공역 충돌 회피, 다중 드론 자율비행 적용을 위한 AES-256 암호화 평가판 바이너리(Pro / Lite)를 제공합니다.
+          </p>
+          <div class="cta-checklist">
+            <span>1. 프로파일 (Pro N=2,000 &middot; Lite N=128)</span>
+            <span>2. 대상 플랫폼 (Linux x86_64 &middot; ARM64/Jetson &middot; 임베디드 RTOS)</span>
+          </div>
+        </div>
+        <div>
+          <a href="mailto:k.jung@corescalar.com?subject=%5B%ED%86%B5%ED%95%A9%20%ED%95%AD%EB%B2%95%20%EC%8A%A4%ED%83%9D%20v2.1.0%20PoC%20%EB%AC%B8%EC%9D%98%5D%20%EC%BD%94%EC%96%B4%EC%8A%A4%EC%B9%BC%EB%9D%BC" class="btn-primary">
+            항법 스택 평가판 요청
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <strong>주식회사 코어스칼라 (CoreScalar Inc.)</strong> &middot; 대표이사: 정기만<br />
+      세종특별자치시 남세종로 454 &middot; 이메일: <a href="mailto:k.jung@corescalar.com">k.jung@corescalar.com</a> &middot; ORCID: <a href="https://orcid.org/0009-0007-7283-2083" target="_blank" rel="noopener noreferrer">0009-0007-7283-2083</a>
+      <div class="footer-links">
+        <a href="index.html">개요</a> &middot;
+        <a href="gnss.html">GNSS &middot; 보정료 0원</a> &middot;
+        <a href="gnc.html">위성 GNC</a> &middot;
+        <a href="nav-stack.html">통합 항법 스택</a> &middot;
+        <a href="dem.html">6-DOF DEM</a> &middot;
+        <a href="https://github.com/jung37824" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <div style="font-size:0.82rem;margin-top:6px;">&copy; 2026 CoreScalar Inc. All rights reserved. Patent pending.</div>
+    </div>
+    <div class="footer-right">
+      <div><a href="../nav-stack.html">English Version (영문 페이지)</a></div>
+      <span class="inception-badge-box">
+        <img src="../assets/nvidia-inception-program-badge-rgb-for-screen.png" alt="NVIDIA Inception Program Member" />
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

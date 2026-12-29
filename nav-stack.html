@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Integrated Navigation Stack v2.1.0 | CoreScalar Inc.</title>
+  <meta name="description" content="Deterministic pure ISO C99 anisotropic flow-field global path planner (Module 1) and O(N) continuous-time zero-penetration swarm engine (Module 2) with 14/14 SIL verification and 6-engine suite coexistence." />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-badge">CS</span>
+      <span>CoreScalar Inc.</span>
+    </a>
+    <nav aria-label="Primary Navigation">
+      <a href="index.html">Overview</a>
+      <a href="gnss.html">GNSS &amp; Zero-Sub</a>
+      <a href="gnc.html">Satellite GNC</a>
+      <a href="nav-stack.html" class="active">Nav Stack</a>
+      <a href="dem.html">6-DOF DEM</a>
+      <a href="#contact">Evaluation</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="ko/nav-stack.html" class="lang-btn" title="한국어 페이지로 전환">KR</a>
+      <a href="mailto:k.jung@corescalar.com?subject=Encrypted%20Evaluation%20SDK%20Inquiry%20%E2%80%93%20CoreScalar%20Inc." class="cta-sm">Request PoC</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Overview</a> <span>/</span> <span>Integrated Navigation Stack</span></div>
+      <span class="eyebrow">03 &middot; Autonomous Mobility, AMR Fleets &amp; UAV Swarms</span>
+      <h1>CoreScalar Integrated Navigation Stack (v2.1.0)</h1>
+      <p class="lead">
+        Unifies an anisotropic flow-field global topological planner (<strong>Module 1</strong>, <code>cs_gpath_*</code>)
+        and an O(N) continuous-time collision-free swarm controller (<strong>Module 2</strong>, <code>cs_swarm_v2_*</code>)
+        over a shared static AABB-BVH &amp; vector flow-field world (<code>cs_path_world_*</code>).
+        Engineered around a clean, single native <strong>24-symbol C99 ABI (<code>0x020100</code>)</strong>.
+      </p>
+
+      <div class="spec-strip">
+        <div class="spec-chip"><span>Dynamic Heap</span> 0 B (Audited)</div>
+        <div class="spec-chip"><span>Static .data/.bss</span> 0 B / 0 B</div>
+        <div class="spec-chip"><span>Max Stack</span> World &le; 480 B / Core &le; 640 B</div>
+        <div class="spec-chip"><span>Static Arena</span> 189 KB Lite / 1.15 MB Pro</div>
+        <div class="spec-chip"><span>SIL Gate</span> 14/14 PASS (0 Swept Cols)</div>
+      </div>
+
+      <div class="hero-btns" style="margin-bottom:0;">
+        <a href="#sil" class="btn-primary">View SIL-14 &amp; ORCA Benchmarks</a>
+        <a href="#contact" class="btn-secondary">Request Navigation Stack PoC</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Native v2.1.0 Capabilities -->
+  <section>
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">v2.1.0 Native Architecture</div>
+          <h2>Continuous-Time 0-Penetration &amp; Real-World Guidance Upgrades</h2>
+          <p class="sec-desc">
+            Analytical Citardauq sphere/capsule CCD, Cauchy-Schwarz mutual half-space projection, and distance-coupled
+            uniaxial steering guards guarantee zero swept collisions across dense 2D and 3D traffic.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <span class="pill pill-blue">Module 1 &middot; Global</span>
+          <h3 style="margin-top:8px;">Anisotropic Topology</h3>
+          <p>Meshless ALT A*, reverse Dijkstra many-to-one flow fields, and wind/current-aware anisotropic routing with <code>world_rev</code> dynamic map rebuilds (~0.045 ms).</p>
+        </div>
+        <div class="card">
+          <span class="pill">Stage 8.1 Guidance</span>
+          <h3 style="margin-top:8px;">Moving-Target LOS</h3>
+          <p>Native pursuit and multi-UAV escort (<code>goal_vel[3]</code>, &omega;<sub>los</sub>) with short-term occlusion coasting and fixed-wing stall/turn-rate protection.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-blue">Sensor Resilience</span>
+          <h3 style="margin-top:8px;">5&ndash;10 Hz IGG-III &amp; ESKF</h3>
+          <p>Low-rate <code>age_ms</code> maneuvering obstacle IGG-III with fail-safe expiry, plus Smith (1961) closed-form 3&times;3 covariance radius inflation under jamming.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-amber">6-Engine Coexistence</span>
+          <h3 style="margin-top:8px;">Suite Bridge Ready</h3>
+          <p><code>cs_path_suite_bridge.h</code> provides Stale-Hold non-injection and rate-invariant progress filtering (20 / 50 / 100 Hz) alongside GNSS/ESKF/ADCS.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIL-01 ~ SIL-14 -->
+  <section id="sil" class="section-alt">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">Formal Verification (0 Warnings, 10&times; Sub-Stepped Audit)</div>
+          <h2>SIL Verification Matrix (SIL-01 to SIL-14, Pro &amp; Lite)</h2>
+          <p class="sec-desc">
+            Compiled with <code>gcc -std=c99 -O3 -fno-fast-math -Wall -Wextra -Werror -pedantic -Wshadow -Wconversion -Wdouble-promotion</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Case</th>
+              <th>Verification Scenario</th>
+              <th>Pro Profile (N=2,000)</th>
+              <th>Lite Profile (N=128)</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SIL-01</strong></td>
+              <td>2D Doorway-40 Bottleneck</td>
+              <td>40/40, 71.75 s, mean turn 1.56&deg;, pen 0</td>
+              <td>Same</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-02</strong></td>
+              <td>2D Ring-64 &amp; 180&deg; Hysteresis</td>
+              <td>64/64, 63.90 s, mean turn 1.42&deg;, flips 0</td>
+              <td>Same</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-03</strong></td>
+              <td>Warehouse Multi-Aisle &amp; Many-to-One Flow</td>
+              <td>Query 8.12 &mu;s/agent, 32/32 transit, pen 0</td>
+              <td>Query 9.48 &mu;s/agent, 32/32</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-04</strong></td>
+              <td>Open-Wall / Deep U-Trap / 4-Room Maze</td>
+              <td>Spurious 0, U-Trap 4/4, Maze 8/8, pen 0</td>
+              <td>Same</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-05</strong></td>
+              <td>3D Anisotropic Flow / Axisymmetric / Swirl Field</td>
+              <td>ALT -92.59%, Aniso +27.74%, Swirl -100%</td>
+              <td>ALT -79.63%, Aniso +27.74%</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-06</strong></td>
+              <td>3D Dense (N=64) &amp; Large-Scale WCET</td>
+              <td class="highlight-cell">2D 449.4 Hz / 3D 436.4 Hz (p99 ~3.1 ms)</td>
+              <td class="highlight-cell">2D 20,888 Hz / 3D 10,439 Hz</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-07</strong></td>
+              <td>Heterogeneous Priority Yielding (m=4 vs m=1)</td>
+              <td>m=4 11.45 s vs m=1 11.60 s, sym err 0.0</td>
+              <td>Same</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-08</strong></td>
+              <td>3D Fixed-Wing Formation (N=16)</td>
+              <td>min v<sub>air</sub> 15.00 m/s, max &beta; 0.000&deg;, viol 0</td>
+              <td>Same</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-09</strong></td>
+              <td>ESKF Jamming P<sub>rr</sub> Coupling (Smith 1961)</td>
+              <td>Exact 3&times;3 eig OK, r<sub>eff</sub> 6.06 &rarr; 1.28 m, pen 0</td>
+              <td>Same</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-10</strong></td>
+              <td>Dynamic Map <code>world_rev</code> &amp; IGG-III Spikes</td>
+              <td>1-tick stale, rebuild 0.045 ms, spikes 10/10</td>
+              <td>Rebuild 0.038 ms, 8/8, 10/10</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-11</strong></td>
+              <td>v2.1.0 ABI (<code>0x020100</code>) &amp; 6-Engine Coexistence</td>
+              <td>ABI guard active, 3 presets, Stale-Hold blocked</td>
+              <td>Same</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-12</strong></td>
+              <td>Static Safety, 0-Heap &amp; SRAM Audit</td>
+              <td>Heap 0, NaN 0, Arena 1,154.5 KB (VmHWM 5.64 MB)</td>
+              <td>Arena 189.0 KB (VmHWM 5.44 MB)</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-13</strong></td>
+              <td>Moving-Target Pursuit &amp; Escort (v2.1.0)</td>
+              <td>2D 0.127 m, 3D Hermite 0.160 m, Escort5 0.118 m</td>
+              <td>Same</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+            <tr>
+              <td><strong>SIL-14</strong></td>
+              <td>5&ndash;10 Hz <code>age_ms</code> IGG-III &amp; 20/50/100 Hz Invariance</td>
+              <td>False rej 0.0%, spike rej 100%, LPF diff 1.87e-16</td>
+              <td>Same</td>
+              <td class="good-cell">PASS</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Continuous-Time Swept-Collision Benchmark vs ORCA -->
+      <div class="sub-heading">Continuous-Time Swept-Collision Benchmark vs. ORCA (14 Scenarios)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Scenario</th>
+              <th>Reach % (v2.1 / ORCA)</th>
+              <th>Swept Cols (v2.1 / ORCA)</th>
+              <th>Active Hz (vs. ORCA)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>2D Ring-64 (Vortex)</strong></td>
+              <td>100.0% / 100.0%</td>
+              <td><span class="good-cell">0</span> / <span class="bad-cell">919</span></td>
+              <td class="highlight-cell">8,618 Hz (1.10&times;)</td>
+            </tr>
+            <tr>
+              <td><strong>3D Sph-128 (3D Vortex)</strong></td>
+              <td>100.0% / 100.0%</td>
+              <td><span class="good-cell">0</span> / <span class="bad-cell">1,266</span></td>
+              <td class="highlight-cell">2,579 Hz (1.45&times;)</td>
+            </tr>
+            <tr>
+              <td><strong>2D Doorway N=40 (M1+M2)</strong></td>
+              <td><span class="good-cell">100.0%</span> / <span class="bad-cell">57.5%</span></td>
+              <td><span class="good-cell">0</span> / <span class="bad-cell">51</span></td>
+              <td class="highlight-cell">11,551 Hz (1.09&times;)</td>
+            </tr>
+            <tr>
+              <td><strong>2D Warehouse N=80 (M1+M2)</strong></td>
+              <td>100.0% / 100.0%</td>
+              <td><span class="good-cell">0</span> / <span class="bad-cell">382</span></td>
+              <td>5,335 Hz (0.87&times;)</td>
+            </tr>
+            <tr>
+              <td><strong>3D Beams+Sph N=64 (Mix)</strong></td>
+              <td>100.0% / 100.0%</td>
+              <td><span class="good-cell">0</span> / <span class="bad-cell">4</span></td>
+              <td class="highlight-cell">8,612 Hz (1.93&times;)</td>
+            </tr>
+            <tr>
+              <td><strong>2D Scale N=200&ndash;2,000</strong></td>
+              <td class="good-cell">100.0% all</td>
+              <td><span class="good-cell">0</span> / <span class="bad-cell">81..6,867</span></td>
+              <td class="highlight-cell">N=500&ndash;2,000: 1.05&times;&ndash;1.40&times;</td>
+            </tr>
+            <tr>
+              <td><strong>3D Scale N=200&ndash;2,000</strong></td>
+              <td class="good-cell">100.0% all</td>
+              <td><span class="good-cell">0</span> / <span class="bad-cell">0..7</span></td>
+              <td>153&ndash;2,723 Hz</td>
+            </tr>
+            <tr>
+              <td><strong>S14 Deep U-Trap N=8 (M1+M2)</strong></td>
+              <td class="good-cell">100.0% (Local 0.0%)</td>
+              <td class="good-cell">0</td>
+              <td class="highlight-cell">106,519 Hz</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Commercial Examples -->
+  <section>
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">Verified Commercial Integration Examples</div>
+          <h2>Ready-to-Build Reference Harnesses (<code>examples/</code>)</h2>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="pill pill-blue">ex01_amr_warehouse_2d.c</span>
+          <h3 style="margin-top:8px;">2D AMR Fleet &amp; Dynamic Map Block</h3>
+          <p>16-robot warehouse fleet using <code>MANY_TO_ONE_FLOW</code> with mid-run aisle block at tick 25 and <code>K=4</code>/tick staggered replanning: <strong>16/16 reached</strong>, rebuild <strong>0.115 ms</strong>, max tick <strong>100.7 &mu;s</strong>, 0 collisions.</p>
+        </div>
+        <div class="card">
+          <span class="pill">ex02_drone_eskf_bridge.c</span>
+          <h3 style="margin-top:8px;">3D Multirotor + ESKF Jamming Bridge</h3>
+          <p>Couples <code>cs_path_suite_bridge.h</code> under ESKF <code>COASTING</code> (<code>jam_state=3</code>) with 5 Hz <code>age_ms</code> obstacles: Stale Nav blocked <strong>20/20</strong>, covariance P<sub>00</sub> inflated safely, 0 collisions.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-amber">ex03_moving_target_v21.c</span>
+          <h3 style="margin-top:8px;">4-UAV Escort &amp; Fixed-Wing Swirl</h3>
+          <p>Demonstrates Stage 8.1 3D multirotor escort (<strong>0.009 m</strong> tracking error) and 4-ship fixed-wing formation in swirl flow (<strong>min v<sub>air</sub> 15.00 m/s</strong>, <strong>0.000&deg;</strong> sideslip, 0 collisions).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="border-bottom:none;">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h3>Evaluate CoreScalar Integrated Navigation Stack v2.1.0</h3>
+          <p>
+            Request an AES-256 encrypted evaluation binary (Pro or Lite) for AMR fleet management, UTM/GCS airspace deconfliction, or multi-UAV autonomy.
+          </p>
+          <div class="cta-checklist">
+            <span>1. Profile (Pro N=2,000 &middot; Lite N=128)</span>
+            <span>2. Platform (Linux x86_64 &middot; ARM64/Jetson &middot; Embedded RTOS)</span>
+          </div>
+        </div>
+        <div>
+          <a href="mailto:k.jung@corescalar.com?subject=Navigation%20Stack%20v2.1.0%20Evaluation%20Inquiry%20%E2%80%93%20CoreScalar%20Inc." class="btn-primary">
+            Request Nav Stack PoC
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <strong>CoreScalar Inc.</strong> &middot; CEO: Kiman Jung<br />
+      454, Namsejong-ro, Sejong-si, Republic of Korea &middot; Email: <a href="mailto:k.jung@corescalar.com">k.jung@corescalar.com</a> &middot; ORCID: <a href="https://orcid.org/0009-0007-7283-2083" target="_blank" rel="noopener noreferrer">0009-0007-7283-2083</a>
+      <div class="footer-links">
+        <a href="index.html">Overview</a> &middot;
+        <a href="gnss.html">GNSS &amp; Zero-Sub</a> &middot;
+        <a href="gnc.html">Satellite GNC</a> &middot;
+        <a href="nav-stack.html">Nav Stack</a> &middot;
+        <a href="dem.html">6-DOF DEM</a> &middot;
+        <a href="https://github.com/jung37824" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <div style="font-size:0.82rem;margin-top:6px;">&copy; 2026 CoreScalar Inc. All rights reserved. Patent pending.</div>
+    </div>
+    <div class="footer-right">
+      <div><a href="ko/nav-stack.html">한국어 페이지 (Korean Version)</a></div>
+      <span class="inception-badge-box">
+        <img src="assets/nvidia-inception-program-badge-rgb-for-screen.png" alt="NVIDIA Inception Program Member" />
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

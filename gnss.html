@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Subscription GNSS Positioning, Animal-Tag &amp; Anti-Jamming Suite | CoreScalar Inc.</title>
+  <meta name="description" content="Eliminate recurring GNSS correction fees and RTK cellular costs with CoreScalar zero-heap pure C99 engines (Nav v1.4.8 Pro &amp; L1-Lite, ESKF v1.1.2, I/O Add-On v1.0.0), free satellite augmentation (Galileo HAS, QZSS MADOCA, KASS, SouthPAN), and ultra-low-power wildlife/livestock virtual-fence benchmarks." />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-badge">CS</span>
+      <span>CoreScalar Inc.</span>
+    </a>
+    <nav aria-label="Primary Navigation">
+      <a href="index.html">Overview</a>
+      <a href="gnss.html" class="active">GNSS &amp; Zero-Sub</a>
+      <a href="gnc.html">Satellite GNC</a>
+      <a href="nav-stack.html">Nav Stack</a>
+      <a href="dem.html">6-DOF DEM</a>
+      <a href="#contact">Evaluation</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="ko/gnss.html" class="lang-btn" title="한국어 페이지로 전환">KR</a>
+      <a href="mailto:k.jung@corescalar.com?subject=Zero-Subscription%20GNSS%20Evaluation%20SDK%20Inquiry" class="cta-sm">Request PoC</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a> <span>/</span> <span>Zero-Subscription GNSS &amp; Anti-Jamming Suite</span>
+      </div>
+      <span class="eyebrow">Zero-Subscription ($0) PNT &middot; Nav v1.4.8 (Pro &amp; L1-Lite) &middot; ESKF v1.1.2 &middot; I/O &amp; Dual-Antenna Add-On v1.0.0</span>
+      <h1>Zero-Subscription GNSS Positioning, Animal-Tag &amp; Anti-Jamming Suite</h1>
+      <p class="lead">
+        Eliminate recurring correction subscriptions (paid DGNSS / commercial PPP) and RTK cellular data costs by combining
+        <strong>free-to-air satellite augmentation (Galileo HAS, QZSS MADOCA-PPP/CLAS, KASS, SouthPAN)</strong> with
+        <strong>pure ISO C99, zero-heap on-device engines</strong>. Embed directly onto existing vehicle, drone, robot, or
+        ultra-low-power wildlife/livestock tag MCUs&mdash;no extra Linux OBC required&mdash;while delivering 100% urban availability,
+        0.00% virtual-fence false shocks, deterministic anti-jamming, and dual-antenna spoofing rejection.
+      </p>
+
+      <div class="spec-strip">
+        <div class="spec-chip"><span>Subscription Fee</span> $0 (Satellite SSR / SBAS)</div>
+        <div class="spec-chip"><span>Open-Sky / Urban</span> 15&ndash;30 cm / 100% Avail.</div>
+        <div class="spec-chip"><span>Static SRAM</span> 32.4&ndash;431 KB (0 B Heap)</div>
+        <div class="spec-chip"><span>L1-Lite Animal Tag</span> 50.6 KB &middot; 0.00% False Shock</div>
+        <div class="spec-chip"><span>Anti-Jam / Spoof</span> 60/60 C3 &middot; -8 Baseline Gate</div>
+      </div>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="#zero-sub-bench" class="btn-primary">View Paid vs. $0 Benchmarks</a>
+        <a href="#animal-tag" class="btn-secondary">Animal Tag &amp; V-Fence (50.6 KB)</a>
+        <a href="#convergence" class="btn-secondary">0&ndash;5 Min Convergence Guide</a>
+        <a href="https://github.com/jung37824" target="_blank" rel="noopener noreferrer" class="gh-btn"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub &middot; Benchmarks &amp; ABI</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zero-Subscription Architecture & Regional Free Augmentation -->
+  <section>
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">Zero-Subscription Architecture &amp; Modular Tiers</div>
+          <h2>Four On-Device C99 Stacks for Existing &amp; Next-Gen Terminals</h2>
+          <p class="sec-desc">
+            Byte-identical <code>168 B</code> observation and <code>48 B</code> epoch structures couple via header-only
+            zero-copy bridges with <strong>0 B heap</strong>, <strong>0 B global <code>.data/.bss</code></strong>, and
+            <strong>&le; 784 B max function stack</strong>. Eliminates silicon vendor lock-in across u-blox, Septentrio, and other all-band receivers.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card card-highlight">
+          <span class="pill pill-blue">Tier 1 &middot; Zero-Sub Standard</span>
+          <h3 style="margin-top:8px;">Add-On + Nav Pro</h3>
+          <p><strong>~330 KB</strong> rec. (~257 KB act.) static SRAM &middot; <code>96&ndash;137 &mu;s/ep</code>. IMU-less minimal BOM stack that beats paid DGNSS &amp; commercial PPP on <strong>6/6 urban tracks</strong> with 100% availability.</p>
+        </div>
+        <div class="card card-highlight">
+          <span class="pill pill-amber">Tier 2 &middot; Resilient Flagship</span>
+          <h3 style="margin-top:8px;">3-Engine Full Suite</h3>
+          <p><strong>~431 KB</strong> rec. (~358 KB act.) static SRAM &middot; <code>110&ndash;208 &mu;s/ep</code>. Adds 6-axis IMU + 4-gate ESKF arbitration to suppress overpass spikes (160 m &rarr; 9.45 m) &amp; block C3 jamming <strong>60/60 (10/10 per track)</strong>.</p>
+        </div>
+        <div class="card">
+          <span class="pill">Light Anti-Jam / SBAS</span>
+          <h3 style="margin-top:8px;">Add-On + ESKF</h3>
+          <p><strong>~106 KB</strong> (Lite 17D) / <strong>~175 KB</strong> (Full 49D) &middot; <code>19.9&ndash;29.6 &mu;s/ep</code>. L2&rarr;L5 jam failover, KASS/WAAS/EGNOS stabilization, and dual-antenna baseline spoofing gate (<code>-8</code>).</p>
+        </div>
+        <div class="card card-highlight">
+          <span class="pill pill-blue">Ultra-Low-Power Tag</span>
+          <h3 style="margin-top:8px;"><a href="#animal-tag" style="color:inherit;text-decoration:none;">Nav L1-Lite &rarr;</a></h3>
+          <p><strong>50.62 KB</strong> actual (64 KB rec.) &middot; <code>25.15 &mu;s/ep</code>. Engineered for wildlife collars &amp; livestock virtual fencing: <strong>0.00% false shock</strong>, <strong>-90% TX energy</strong>, and <strong>3.2&ndash;8.1&times;</strong> modeled battery extension.</p>
+        </div>
+      </div>
+
+      <div class="sub-heading">Global Free-to-Air Satellite Augmentation Coverage ($0 Subscription &middot; 0 Cellular Required)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Region / Market</th>
+              <th>Free Satellite SSR / PPP (Decimeter&ndash;cm)</th>
+              <th>Free Satellite SBAS (L1 / L5)</th>
+              <th>Recommended Zero-Sub Strategy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>North America</strong> (USA &middot; Canada)</td>
+              <td class="highlight-cell">Galileo HAS (E6-B, 15&ndash;30 cm)</td>
+              <td>WAAS (1.0&ndash;1.5 m)</td>
+              <td>Single all-band SKU (<code>u-blox ZED-X20P</code> / <code>Septentrio mosaic-G5 P3/P3H</code>) + CoreScalar for uniform nationwide $0 coverage</td>
+            </tr>
+            <tr>
+              <td><strong>Europe</strong> (EU &middot; UK &middot; Nordics)</td>
+              <td class="highlight-cell">Galileo HAS (E6-B, 15&ndash;30 cm)</td>
+              <td>EGNOS Open Service (1.0&ndash;1.5 m)</td>
+              <td>Pan-European zero-sub baseline with zero telecom/RTK contracts; optional open NTRIP (Centipede/SAPOS) hybrid</td>
+            </tr>
+            <tr>
+              <td><strong>Japan &amp; East Asia</strong></td>
+              <td class="highlight-cell">QZSS CLAS (L6D, cm in JP) &middot; MADOCA-PPP (L6E, 15&ndash;30 cm)</td>
+              <td>MSAS (L1)</td>
+              <td>Zero-cellular cm/dm positioning in Japan + unified export SKU using Galileo HAS in US/EU</td>
+            </tr>
+            <tr>
+              <td><strong>South Korea</strong></td>
+              <td class="highlight-cell">QZSS MADOCA-PPP (L6E) &middot; Galileo HAS (E6-B)</td>
+              <td>KASS (L1, 1.0&ndash;1.6 m live nationwide)</td>
+              <td>Immediate $0 migration on legacy L1 (KASS) or LTE fleets (free NGII NTRIP); cellular-free E6/L6 for next-gen</td>
+            </tr>
+            <tr>
+              <td><strong>Australia &amp; New Zealand</strong></td>
+              <td class="highlight-cell">SouthPAN PVS (10&ndash;30 cm) &middot; QZSS MADOCA-PPP</td>
+              <td>SouthPAN Open Service (L1 + DFMC L5)</td>
+              <td>Seamless zero-cellular coverage across vast outback, ports, agriculture, and maritime EEZs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub-note">
+        <strong>Compatible All-Band (E6/L6) Modules:</strong> NDAA-compliant non-Chinese modules such as <code>u-blox ZED-X20P</code> (17&times;22 mm, 55 mA) and <code>Septentrio mosaic-X5 / mosaic-G5 P3 &middot; P3H</code> (native SBF), as well as BOM-optimized commercial modules. Built-in v1.0.0 protocols: UBX, SBF, RTCM 10403.3 (hybrid RTK compatible), NMEA. Target satellite SSR decoders are integrated as a fixed-scope NRE upon chipset selection.
+      </p>
+    </div>
+  </section>
+
+  <!-- Benchmark 1: Paid vs Zero-Subscription -->
+  <section id="zero-sub-bench" class="section-alt">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">Verified Benchmark 01 &middot; Paid Corrections vs. Zero-Subscription ($0)</div>
+          <h2>Tokyo &amp; Nagoya 6-Track Real-World Urban Driving Results (PPC-Dataset)</h2>
+          <p class="sec-desc">
+            Evaluated on public real-world urban canyon driving logs (<strong>PPC-Dataset, 6 tracks</strong> across Tokyo &amp; Nagoya, 1 Hz Clean)
+            comparing paid reference baselines against CoreScalar $0 satellite-SSR-equivalent stacks (zero base station, zero cellular, 0 B heap).
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model (6 Tracks, 1 Hz Clean)</th>
+              <th>Fee / Cellular</th>
+              <th>Output Avail.</th>
+              <th>1 Hz P50 Range</th>
+              <th>1 Hz 2D RMS Range</th>
+              <th>Max Spike (Tokyo run1 / run2)</th>
+              <th>Key Takeaway</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Paid Basic DGNSS</strong> (RTKLIB DGNSS, Base Station)</td>
+              <td class="bad-cell">Paid</td>
+              <td>98.4&ndash;100%</td>
+              <td>1.42&ndash;6.23 m</td>
+              <td>6.86&ndash;36.88 m</td>
+              <td class="bad-cell">593.6 m / 39.8 m</td>
+              <td>Typical paid code-differential terminal</td>
+            </tr>
+            <tr>
+              <td><strong>Paid Commercial PPP</strong> (RTKLIB Final PPP, Zero-Noise Orbit)</td>
+              <td class="bad-cell">Paid</td>
+              <td>65.0&ndash;94.8%</td>
+              <td>1.14&ndash;1.96 m</td>
+              <td>2.38&ndash;12.38 m</td>
+              <td class="bad-cell">152.2 m / 199.5 m</td>
+              <td>Typical paid global PPP/SSR standalone terminal</td>
+            </tr>
+            <tr>
+              <td><strong>Paid RTK Standalone Ref.</strong> (2E_IO_NAV, Base Station)</td>
+              <td class="bad-cell">Paid</td>
+              <td>Fix 5.2&ndash;38.5%</td>
+              <td>0.27&ndash;1.13 m</td>
+              <td>3.58&ndash;27.61 m</td>
+              <td>&mdash;</td>
+              <td>Urban dropout reference <em>(1&ndash;5 cm survey RTK excluded)</em></td>
+            </tr>
+            <tr class="summary-row">
+              <td>CoreScalar Zero-Sub Standard (Add-On + Nav Pro, IMU-less)</td>
+              <td class="good-cell">$0</td>
+              <td class="good-cell">100.0%</td>
+              <td class="highlight-cell">0.53&ndash;1.31 m (avg 0.93 m)</td>
+              <td class="highlight-cell">1.50&ndash;8.73 m (avg 4.60 m)</td>
+              <td>160.0 m / 42.8 m</td>
+              <td><strong>Beats Paid DGNSS &amp; Paid PPP on 6/6 tracks</strong></td>
+            </tr>
+            <tr class="summary-row">
+              <td>CoreScalar Zero-Sub Resilient (3-Engine Suite, 6-Axis IMU)</td>
+              <td class="good-cell">$0</td>
+              <td class="good-cell">100.0%</td>
+              <td>0.61&ndash;12.95 m (Tokyo 0.61&ndash;1.56 m)</td>
+              <td>Tokyo <strong>1.58&ndash;5.12 m</strong></td>
+              <td class="good-cell">9.45 m / 11.87 m</td>
+              <td><strong>Best overpass spike suppression &middot; 60/60 (10/10 per track) C3 jam block</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub-note">
+        <strong>Engineering Fairness &amp; Transparency:</strong> Targets replacement of sub-meter DGNSS and decimeter commercial PPP/SSR subscriptions; explicitly excludes 1&ndash;5 cm open-sky survey-grade RTK (where existing <code>RTCM3</code> base/NTRIP remains natively supported in hybrid mode). The paid PPP baseline received zero-noise post-processed Final orbits/clocks, whereas CoreScalar Zero-Sub intentionally received degraded real-time SISRE correlated noise (5 cm orbit, 8 cm clock, &tau;=300 s) simulating live Galileo HAS / QZSS MADOCA-PPP broadcast accuracy.
+      </p>
+    </div>
+  </section>
+
+  <!-- Initial Convergence Behavior (0-5 Min) -->
+  <section id="convergence">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">Field Deployment Transparency</div>
+          <h2>Initial Convergence Behavior (0&ndash;5 Minutes) &amp; Measured Evidence</h2>
+          <p class="sec-desc">
+            Stating &ldquo;2&ndash;5 minutes initial convergence&rdquo; does <strong>not</strong> mean a 2-minute positioning blackout
+            or 10 m standalone GPS instability. CoreScalar outputs continuous positions immediately from power-on and tightens accuracy progressively.
+          </p>
+        </div>
+      </div>
+
+      <div class="sub-heading">1. Staged Horizontal Accuracy from Cold Start (0&ndash;5 Minutes)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Elapsed Time (Cold Start)</th>
+              <th>Operating State</th>
+              <th>Expected Open-Sky</th>
+              <th>Expected Urban (IMU Coupled)</th>
+              <th>Operational Readiness</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>0 &ndash; 30 s</strong> (Awaiting SSR)</td>
+              <td>Dual-freq broadcast code/Doppler standalone (or SBAS-aided)</td>
+              <td>1.0 &ndash; 2.0 m (1.0&ndash;1.5 m SBAS)</td>
+              <td>2.0 &ndash; 4.5 m</td>
+              <td>Immediate continuous output; already far more stable than standard GPS (3&ndash;5 m open / 10&ndash;30 m urban)</td>
+            </tr>
+            <tr>
+              <td><strong>30 s &ndash; 1 min</strong> (SSR Starts)</td>
+              <td>First satellite SSR frame received (HAS E6-B / MADOCA L6E); PPP Float</td>
+              <td class="highlight-cell">0.5 &ndash; 1.2 m</td>
+              <td>1.0 &ndash; 2.5 m</td>
+              <td>Reaches paid DGNSS level; ready for general navigation &amp; fleet tracking</td>
+            </tr>
+            <tr>
+              <td><strong>1 &ndash; 2 min</strong> (Converging)</td>
+              <td>Dual-frequency carrier-phase ambiguity stabilization</td>
+              <td class="highlight-cell">0.3 &ndash; 0.6 m</td>
+              <td>0.6 &ndash; 1.8 m</td>
+              <td>Sub-meter stabilization (&lt; 1 m); enters sidewalk/roadway &amp; lane-level separation</td>
+            </tr>
+            <tr class="summary-row">
+              <td>2 &ndash; 5 min &amp; Beyond</td>
+              <td>Steady-state satellite SSR-PPP convergence</td>
+              <td class="good-cell">0.15 &ndash; 0.30 m</td>
+              <td class="good-cell">0.5 &ndash; 1.5 m (100% Avail.)</td>
+              <td>Target decimeter accuracy achieved; IMU coasting prevents re-convergence resets under overpasses</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub-note">
+        Over-the-air reception of an initial complete SSR message takes ~10&ndash;30 s for Galileo HAS (E6-B) and ~30&ndash;60 s for QZSS MADOCA-PPP (L6E).
+      </p>
+
+      <div class="grid-3" style="margin-top:24px;">
+        <div class="card card-highlight">
+          <span class="pill pill-blue">Measured Warm Start (tokyo/run2)</span>
+          <h3 style="margin-top:8px;">0&ndash;108 s Real Convergence Curve</h3>
+          <ul>
+            <li><strong>0 &rarr; 10 s:</strong> <code>0.79 m &rarr; 0.50 m</code> (vs. Paid PPP <code>1.73 &rarr; 1.61 m</code>)</li>
+            <li><strong>10 &ndash; 60 s:</strong> <code>0.30 &ndash; 0.57 m</code> (hits <strong>0.30 m</strong> at t=56 s)</li>
+            <li><strong>60 &ndash; 108 s:</strong> <code>0.18 &ndash; 0.45 m</code> (20&ndash;40 cm settled within 1&ndash;2 min)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="pill">Hot / Warm Start in Standby</span>
+          <h3 style="margin-top:8px;">Zero Wait at Mission Departure</h3>
+          <p>Fleets that keep low-power GNSS tracking and cached SSR frames during standby (shared PM, delivery/patrol robots, docked UAVs/mowers) bypass the 0&ndash;30 s wait and depart immediately at <strong>0.3&ndash;0.8 m</strong> accuracy.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-amber">Post-Overpass Continuity</span>
+          <h3 style="margin-top:8px;">No Full 1&ndash;3 Min Reset</h3>
+          <p>Chipset-internal PPP typically restarts convergence from scratch after an urban overpass outage. CoreScalar 3-Engine Suite bridges lockouts via <strong>ESKF IMU coasting</strong>, minimizing re-convergence lag.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benchmark 2: Anti-Jamming, Raw UBX & Dual-Antenna Defense -->
+  <section id="antijam" class="section-alt">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">Verified Benchmark 02 &middot; Anti-Jamming, Raw Parsing &amp; Dual-Antenna Defense</div>
+          <h2>ZED-F9P Raw Ingestion, E2E Nav &amp; Signal-Layer Integrity</h2>
+          <p class="sec-desc">
+            All runs executed from frozen pure-C99 libraries on real u-blox ZED-F9P (Zenodo JammerTest 2024) and
+            Septentrio mosaic-X5 logs with <strong>0 B heap</strong> and <strong>0 NaN/Inf</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="sub-heading">1. Real u-blox ZED-F9P Raw <code>.ubx</code> Direct Ingestion (84.55 MB Zenodo JammerTest Archive)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Raw <code>.ubx</code> Log (Scenario)</th>
+              <th>Size [MB]</th>
+              <th>UBX Frames</th>
+              <th>RXM-RAWX Epochs</th>
+              <th>Live SFRBX Eph.</th>
+              <th>MON-RF Alerts</th>
+              <th>L2&rarr;L5 Failovers</th>
+              <th>Half-Cycle Masks</th>
+              <th>Avg Speed [&mu;s/ep]</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1.6.4</strong> Jamming</td>
+              <td>19.13</td>
+              <td>23,294</td>
+              <td>6,627</td>
+              <td>37</td>
+              <td>1</td>
+              <td class="highlight-cell">4,638</td>
+              <td><strong>779</strong></td>
+              <td class="good-cell">9.55</td>
+            </tr>
+            <tr>
+              <td><strong>2.1.3 / 2.1.2</strong> Spoof Jump</td>
+              <td>42.96</td>
+              <td>60,023</td>
+              <td>18,355</td>
+              <td>45</td>
+              <td>214</td>
+              <td class="highlight-cell">28,406</td>
+              <td><strong>481</strong></td>
+              <td class="good-cell">6.08</td>
+            </tr>
+            <tr>
+              <td><strong>3.1.1 / 3.1.2</strong> Meaconing</td>
+              <td>22.46</td>
+              <td>28,179</td>
+              <td>8,165</td>
+              <td>55</td>
+              <td>17</td>
+              <td class="highlight-cell">6,700</td>
+              <td><strong>2,145</strong></td>
+              <td class="good-cell">10.28</td>
+            </tr>
+            <tr class="summary-row">
+              <td>Total (0 B Heap &middot; 0 NaN)</td>
+              <td>84.55</td>
+              <td>111,496</td>
+              <td>33,147</td>
+              <td>137</td>
+              <td>232</td>
+              <td class="highlight-cell">39,744</td>
+              <td>3,405</td>
+              <td class="good-cell">6.08&ndash;10.28</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-heading">2. End-to-End <code>CoreScalar Nav v1.4.8</code> Hybrid RTK/PPP Verification (0 False-Fix)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dataset / Scenario</th>
+              <th>Nav Engine Mode</th>
+              <th>Valid Epochs</th>
+              <th>Fixed Rate</th>
+              <th>False-Fix</th>
+              <th>2D RMS [m]</th>
+              <th>Avg Latency [&mu;s/ep]</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>sample_urban_drive</strong> (Rover+Base)</td>
+              <td><strong>Pro</strong> <code>GROUND_RTK</code> / <code>HYBRID</code></td>
+              <td>120 / 120</td>
+              <td class="highlight-cell">100.0%</td>
+              <td class="good-cell">0</td>
+              <td class="highlight-cell">0.0022 (2.2 mm)</td>
+              <td>61.19 / 62.07</td>
+            </tr>
+            <tr>
+              <td><strong>sample_urban_drive</strong> (Rover+Base)</td>
+              <td><strong>L1-Lite</strong> <code>GROUND_RTK</code></td>
+              <td>120 / 120</td>
+              <td class="highlight-cell">98.3%</td>
+              <td class="good-cell">0</td>
+              <td class="highlight-cell">0.0445 (4.45 cm)</td>
+              <td>25.15</td>
+            </tr>
+            <tr>
+              <td><strong>JT0_clean</strong> (No Base Station)</td>
+              <td><strong>Pro</strong> <code>GROUND_PPP</code> / <code>HYBRID</code></td>
+              <td>421 / 421</td>
+              <td>&mdash;</td>
+              <td class="good-cell">0</td>
+              <td><strong>0.4165</strong></td>
+              <td>114.37 / 111.17</td>
+            </tr>
+            <tr>
+              <td><strong>JT1_jamming</strong> (Post-Jam Recovery)</td>
+              <td><strong>Pro</strong> <code>GROUND_PPP</code> / <code>HYBRID</code></td>
+              <td>891 / 1,061</td>
+              <td>&mdash;</td>
+              <td class="good-cell">0</td>
+              <td><strong>0.6546</strong> (0.39 m clean)</td>
+              <td>98.84 / 95.77</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-3" style="margin-top:24px;">
+        <div class="card">
+          <span class="pill">Dual-Antenna Gate</span>
+          <h3 style="margin-top:8px;">Baseline Integrity Spoof Shield</h3>
+          <p>Arbitrates <code>UBX RELPOSNED</code>, <code>SBF AttEuler</code>, external NED vectors, and <code>$xxHDT</code>. Spoofed baseline collapse (<code>0.30 m</code>) or stretch (<code>2.40 m</code> vs. <code>1.00 &plusmn; 0.15 m</code>) immediately triggers <code>CS_IO_ERR_REJECTED (-8)</code> with zero stale heading reuse.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-blue">5-Constellation Framer</span>
+          <h3 style="margin-top:8px;">UBX &middot; SBF &middot; RTCM3 &middot; NMEA</h3>
+          <p>Auto-detecting 3-channel (Rover/Base/Aux) framer handles 1-byte fragmentation and corrupted CRCs in C99 (<code>736 B</code> max stack) with automatic L2&rarr;L5 jam failover and half-cycle carrier masking.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-amber">System Boundary</span>
+          <h3 style="margin-top:8px;">Post-Receiver Safety Layer</h3>
+          <p>Operates deterministically on receiver measurement outputs (<code>0 B heap</code>) to complement&mdash;rather than physically replace&mdash;RF front-end notch filters or military CRPA antenna nulling hardware.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benchmark 3: Ultra-Low-Power Wildlife Animal Tag & Livestock Virtual Fence -->
+  <section id="animal-tag">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">Verified Benchmark 03 &middot; Ultra-Low-Power Wildlife &amp; Livestock Tags (Nav v1.4.8 L1-Lite)</div>
+          <h2>Wildlife Telemetry &amp; Livestock Virtual Fence Benchmarks (50.62 KB SRAM)</h2>
+          <p class="sec-desc">
+            Designed for intermittent-burst L1-only wildlife collars and livestock virtual-fence tags on Cortex-M4F MCUs
+            (<code>51,840 B</code> / <code>50.62 KB</code> static SRAM, <strong>0 B heap</strong>, <code>ABI 0x010402</code>, 7 exported symbols).
+            Combines quality-gated early RF cutoff, zero false boundary shocks, and onboard 10-fix batching.
+          </p>
+        </div>
+      </div>
+
+      <div class="sub-heading">1. Real RINEX Burst Cutoff (T1, 392 Bursts) &amp; Canopy / Virtual-Fence Stress (T2)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Solver (<code>Nav v1.4.8 L1-Lite</code>)</th>
+              <th>T1 Real RINEX P50 / P95 @ 5s</th>
+              <th>T1 &lt;10 m @ 5s</th>
+              <th>T1 Mean RF On-Time / Retry</th>
+              <th>T1 &gt;20 m Spike at Cutoff</th>
+              <th>T2 Canopy P50 / &lt;10 m (5s)</th>
+              <th>T2 V-Fence False Shock (&gt;5 m)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="summary-row">
+              <td><strong>CS Burst-PPP</strong> (Recommended for V-Fence)</td>
+              <td class="highlight-cell">1.67 m / 17.34 m</td>
+              <td class="good-cell">91.3%</td>
+              <td class="good-cell">1.26 s / 0.5%</td>
+              <td class="good-cell">4.3%</td>
+              <td class="highlight-cell">2.53 m / 95.5%</td>
+              <td class="good-cell"><strong>0.00%</strong> (Max 3.33 m, NLOS 0.00%)</td>
+            </tr>
+            <tr>
+              <td><strong>CS WLS (Full)</strong></td>
+              <td class="highlight-cell">1.65 m / 15.09 m</td>
+              <td class="good-cell">92.7%</td>
+              <td>1.36 s / 0.8%</td>
+              <td class="good-cell">4.3%</td>
+              <td class="highlight-cell">2.40 m / 96.0%</td>
+              <td>0.78% (Max 6.82 m, NLOS 1.67%)</td>
+            </tr>
+            <tr>
+              <td>CS WLS (no IGG-III)</td>
+              <td>1.83 m / 21.77 m</td>
+              <td>84.8%</td>
+              <td>5.76 s / 16.6%</td>
+              <td>6.2%</td>
+              <td>3.62 m / 93.5%</td>
+              <td>0.67% (Max 5.79 m, NLOS 1.67%)</td>
+            </tr>
+            <tr>
+              <td>RTKLIB L1 Single (No Quality Gate)</td>
+              <td class="bad-cell">4.56 m / 43.34 m</td>
+              <td class="bad-cell">69.0%</td>
+              <td>1.00 s* / 0.0%</td>
+              <td class="bad-cell">15.1%</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub-note">
+        *T1 evaluated across 392 intermittent bursts on 6 real PPC-Dataset tracks; RTKLIB <code>.xyz</code> omits PDOP/RMS, so only a <code>sats_used &ge; 5</code> proxy is available (yielding 1.00 s cutoff but 15.1% &gt;20 m spikes and 45.3 m cutoff P95). T2 V-Fence evaluates 1,800 s grazing 3 m inside a virtual boundary with periodic 10 s +25 m NLOS multipath injection.
+      </p>
+
+      <div class="sub-heading">2. Hardware-Modeled Tag Battery Life (T3, 3.77 s Eff. Hot-Start RF &middot; 10-Year Li-SOCl<sub>2</sub> Shelf-Life Cap)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Commercial Tag Class (80% Usable Cap.)</th>
+              <th>Fixes / Day</th>
+              <th>CS 12 mA Drain [mAh/d]</th>
+              <th>CoreScalar 12 mA Life</th>
+              <th>Legacy 20 s (12 mA)</th>
+              <th>Legacy 20 s (22 mA)</th>
+              <th>Max Fixes/d (3-yr Target)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ATS W500 Class</strong> (1&times; AA, 2,000 mAh)</td>
+              <td>3</td>
+              <td>2.3977</td>
+              <td class="highlight-cell">2.28 yr</td>
+              <td>2.14 yr</td>
+              <td>2.01 yr</td>
+              <td>N/A (VHF 8 h/d cap)</td>
+            </tr>
+            <tr>
+              <td><strong>Lotek LiteTrack 330</strong> (1C, 6,000 mAh)</td>
+              <td>24</td>
+              <td>1.2947</td>
+              <td class="good-cell"><strong>&gt;10 yr</strong> (calc. 12.69 yr)</td>
+              <td>6.34 yr</td>
+              <td>4.19 yr</td>
+              <td class="highlight-cell"><strong>254</strong> (vs. 36)</td>
+            </tr>
+            <tr class="summary-row">
+              <td><strong>Lotek LiteTrack 330</strong> (1C, 6,000 mAh)</td>
+              <td>144</td>
+              <td>3.4683</td>
+              <td class="good-cell"><strong>4.74 yr</strong> (3.2&ndash;5.6&times;)</td>
+              <td>1.46 yr</td>
+              <td class="bad-cell">0.85 yr</td>
+              <td class="highlight-cell"><strong>254</strong> (vs. 36)</td>
+            </tr>
+            <tr>
+              <td><strong>G5M-D / VERTEX Class</strong> (1D, 13,600 mAh)</td>
+              <td>72</td>
+              <td>2.6641</td>
+              <td class="good-cell"><strong>&gt;10 yr</strong> (calc. 13.98 yr)</td>
+              <td>5.68 yr</td>
+              <td>3.53 yr</td>
+              <td class="highlight-cell"><strong>610</strong> (vs. 86)</td>
+            </tr>
+            <tr class="summary-row">
+              <td><strong>Livestock V-Fence</strong> (1,800 mAh)</td>
+              <td>288</td>
+              <td>4.4566</td>
+              <td class="good-cell"><strong>1.11 yr</strong> (4.5&ndash;8.1&times;)</td>
+              <td class="bad-cell">0.25 yr</td>
+              <td class="bad-cell">0.14 yr</td>
+              <td class="highlight-cell"><strong>90</strong> (vs. 10)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub-note">
+        <strong>Transparency &amp; Modeling Assumptions:</strong> Battery life is a datasheet-current-coupled SIL model (Hardware-Modeled Energy) using CoreScalar effective RF on-time <code>3.766 s</code> (2.5 s Hot-Start hardware lock-in + 1.26 s solve &times; 1.0051 retry) vs. legacy fixed <code>20.0 s</code>, Cortex-M4F <code>0.0663 mAs/fix</code>, sleep <code>15 &mu;A</code>, and VHF <code>0.25 mA</code>. Warm/Hot Start assumes cached/predicted ephemeris on-device (true Cold Start requires ~30 s broadcast ephemeris acquisition). Battery lives exceeding 10 years are capped at the <strong>10-year Li-SOCl<sub>2</sub> practical shelf-life limit</strong> (theoretical charge-budget values in parentheses).
+      </p>
+
+      <div class="grid-3" style="margin-top:24px;">
+        <div class="card card-highlight">
+          <span class="pill pill-blue">T4 &middot; Onboard vs. Cloud TX</span>
+          <h3 style="margin-top:8px;">-90.0% Uplink TX Energy</h3>
+          <p>Solving on-device compacts payloads from <code>120 B</code> raw cloud snapshots to <code>10 B</code> fixes batched 10&times; (<code>2.4</code> vs. <code>24 TX/day</code>, <code>480</code> vs. <code>4,800 mAs/d</code>), extending 1C life from <code>8.16 yr</code> to <strong>&gt;10 yr</strong> (calc. 20.19 yr, <code>2.47&times;</code> budget).</p>
+        </div>
+        <div class="card card-highlight">
+          <span class="pill pill-blue">T5 &middot; RF:CPU Energy Audit</span>
+          <h3 style="margin-top:8px;">681:1 RF-to-CPU Ratio</h3>
+          <p>Cortex-M4F compute energy (<code>0.0663 mAs/burst</code>) is only <strong>0.15%</strong> of 3.77 s RF burst energy (<code>45.2 mAs</code>) and <code>0.44%</code> of the 1.26 s solve window&mdash;passing the strict <code>&lt; 0.5%</code> compute overhead gate.</p>
+        </div>
+        <div class="card">
+          <span class="pill">T5 &middot; Embedded ABI Audit</span>
+          <h3 style="margin-top:8px;">50.62 KB SRAM &middot; 0 B Heap</h3>
+          <p>Frozen <code>ABI 0x010402</code> exports strictly <strong>7 C99 symbols</strong>, links only <code>libc</code>/<code>libm</code> (zero <code>libstdc++</code>), and fits inside <code>51,840 B</code> caller-owned static SRAM with zero dynamic allocation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Target Verticals & Industry Matching -->
+  <section class="section-alt">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">OEM Industry Deployment Matrix</div>
+          <h2>Recommended Zero-Subscription Configurations by Vertical</h2>
+          <p class="sec-desc">
+            Tailored hardware-software pairings across high-volume mobility, autonomous robotics, drones, maritime USVs, ports, and ultra-low-power tags.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Target Vertical</th>
+              <th>Primary Cost / Technical Pain Point</th>
+              <th>Recommended CoreScalar Stack</th>
+              <th>Expected Zero-Sub Benefit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Shared Micromobility (PM)</strong></td>
+              <td>City parking/geofencing (1&ndash;2 m) fines vs. prohibitive fleet SSR fees</td>
+              <td><code>3-Engine Suite</code> (431 KB) or <code>Add-On + ESKF</code> (106&ndash;175 KB) + wheel odo</td>
+              <td>$0 correction OPEX &middot; 0.5&ndash;1.5 m urban P50 &middot; 100% canyon availability</td>
+            </tr>
+            <tr>
+              <td><strong>Wire-Free Robotic Mowers</strong></td>
+              <td>$300&ndash;$900 RTK base stations or lifetime cloud NetRTK/4G OPEX</td>
+              <td><code>3-Engine Suite</code> + Galileo HAS / MADOCA + AI Vision / LiDAR anchor</td>
+              <td>$0 base station &middot; $0 cloud OPEX &middot; offline canopy continuity (0.4&ndash;1.2 m)</td>
+            </tr>
+            <tr>
+              <td><strong>Sidewalk Delivery &amp; Patrol Robots</strong></td>
+              <td>Visual SLAM drift in snow, night &amp; canyons causing teleop OPEX spikes</td>
+              <td><code>3-Engine Suite</code> (431 KB) + Ground ZUPT/NHC/wheel preset</td>
+              <td>15&ndash;30 cm open / 0.5&ndash;1.5 m urban global anchor &middot; lower teleop intervention</td>
+            </tr>
+            <tr>
+              <td><strong>Commercial &amp; Defense UAVs</strong></td>
+              <td>Paid NTRIP ($400&ndash;$2,500/yr), 5G dead zones &amp; EW jamming/spoofing</td>
+              <td><code>3-Engine Suite</code> + UAV 6-DOF preset (NDAA <code>ZED-X20P</code> / <code>mosaic-G5</code>)</td>
+              <td>Direct FC MCU embed &middot; 15&ndash;30 cm $0 &middot; 60/60 C3 jam block &middot; 0-Heap determinism</td>
+            </tr>
+            <tr>
+              <td><strong>Maritime USVs &amp; Vessels</strong></td>
+              <td>$3k&ndash;$15k/yr L-Band subscriptions, Starlink outages &amp; maritime spoofing</td>
+              <td><code>3-Engine Suite</code> + Dual-Antenna <code>-8</code> Spoof Gate (<code>mosaic-G5 P3H</code>)</td>
+              <td>15&ndash;30 cm open-ocean $0 &middot; zero satcom bandwidth &middot; baseline spoof shield</td>
+            </tr>
+            <tr>
+              <td><strong>Automated Port Logistics</strong></td>
+              <td>Terminal RTK base construction, RF licensing &amp; 1-over-6 steel canyons</td>
+              <td><code>3-Engine Suite</code> + Dual-Antenna Gate + <code>RTCM3</code> hybrid (Failsafe PLC)</td>
+              <td>Zero-base brownfield Auto-TOS retrofit (15&ndash;30 cm) + port anti-spoofing</td>
+            </tr>
+            <tr>
+              <td><strong>Golf Carts &amp; Outdoor Utility Fleets</strong></td>
+              <td>False cart-locking under tree canopy vs. costly on-site RTK base stations</td>
+              <td><code>3-Engine Suite</code> + CAN wheel speed &amp; IMU (<code>ZED-X20P</code>)</td>
+              <td>$0 on-site base station &middot; 15&ndash;30 cm fairway / 0.4&ndash;1.2 m canopy geofencing</td>
+            </tr>
+            <tr>
+              <td><strong>Wildlife &amp; Livestock Tags</strong></td>
+              <td>Extreme SRAM/battery limits, cloud uplink drain &amp; false virtual-fence shocks</td>
+              <td><code>Nav L1-Lite</code> (50.62 KB actual, 64 KB rec., <code>CS Burst-PPP</code>)</td>
+              <td><strong>0.00% false shock</strong> &middot; <strong>-90% TX energy</strong> &middot; <strong>3.2&ndash;8.1&times;</strong> battery extension</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="border-bottom:none;">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h3>Verify Zero-Subscription ($0) &amp; L1-Lite Performance on Your Own Logs</h3>
+          <p>
+            Share 1&ndash;2 anonymized raw GNSS + IMU logs (UBX/SBF/RTCM3/RINEX) for a free 1-week offline replay comparison
+            against your current GPS or paid correction baseline, or request a serialized AES-256 evaluation SDK.
+          </p>
+          <div class="cta-checklist">
+            <span>1. Target Tier (Zero-Sub Standard 330 KB &middot; 3-Engine 431 KB &middot; L1-Lite Animal Tag 50.6 KB)</span>
+            <span>2. Target MCU / OS (Cortex-M4F/M7/R &middot; RTOS &middot; ARM64 &middot; Linux x86_64)</span>
+          </div>
+        </div>
+        <div>
+          <a href="mailto:k.jung@corescalar.com?subject=Zero-Subscription%20GNSS%20Evaluation%20SDK%20Inquiry" class="btn-primary">
+            Contact k.jung@corescalar.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <strong>CoreScalar Inc.</strong> &middot; CEO: Kiman Jung<br />
+      454, Namsejong-ro, Sejong-si, Republic of Korea &middot; Email: <a href="mailto:k.jung@corescalar.com">k.jung@corescalar.com</a> &middot; ORCID: <a href="https://orcid.org/0009-0007-7283-2083" target="_blank" rel="noopener noreferrer">0009-0007-7283-2083</a>
+      <div class="footer-links">
+        <a href="index.html">Overview</a> &middot;
+        <a href="gnss.html">GNSS &amp; Zero-Sub</a> &middot;
+        <a href="#animal-tag">Animal Tag</a> &middot;
+        <a href="gnc.html">Satellite GNC</a> &middot;
+        <a href="nav-stack.html">Nav Stack</a> &middot;
+        <a href="dem.html">6-DOF DEM</a> &middot;
+        <a href="https://github.com/jung37824" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <div style="font-size:0.82rem;margin-top:6px;">&copy; 2026 CoreScalar Inc. All rights reserved. Patent pending.</div>
+    </div>
+    <div class="footer-right">
+      <div><a href="ko/gnss.html">한국어 페이지 (Korean Version)</a></div>
+      <span class="inception-badge-box">
+        <img src="assets/nvidia-inception-program-badge-rgb-for-screen.png" alt="NVIDIA Inception Program Member" />
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

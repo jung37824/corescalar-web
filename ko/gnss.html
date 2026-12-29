@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>보정료 0원 GNSS 측위 · 동물 태그 · 항재밍 스위트 | 주식회사 코어스칼라</title>
+  <meta name="description" content="무료 위성 보정(Galileo HAS · QZSS MADOCA · KASS · SouthPAN)과 제로-힙 순수 C99 엔진(Nav v1.4.8 Pro &amp; L1-Lite · ESKF v1.1.2 · I/O Add-On v1.0.0), 초저전력 야생동물·가축 가상울타리 벤치마크를 결합한 보정료 0원 단말기 측위·항재밍 스위트." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+<header>
+  <div class="container nav-wrap">
+    <a href="index.html" class="brand">
+      <span class="brand-badge">CS</span>
+      <span>CoreScalar Inc.</span>
+    </a>
+    <nav aria-label="주요 메뉴">
+      <a href="index.html">개요</a>
+      <a href="gnss.html" class="active">GNSS &middot; 보정료 0원</a>
+      <a href="gnc.html">위성 GNC</a>
+      <a href="nav-stack.html">통합 항법 스택</a>
+      <a href="dem.html">6-DOF DEM</a>
+      <a href="#contact">평가판 문의</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="../gnss.html" class="lang-btn" title="Switch to English">EN</a>
+      <a href="mailto:k.jung@corescalar.com?subject=%5B%EB%B3%B4%EC%A0%95%EB%A3%8C%200%EC%9B%90%20GNSS%20PoC%20%EB%AC%B8%EC%9D%98%5D%20%EC%BD%94%EC%96%B4%EC%8A%A4%EC%B9%BC%EB%9D%BC" class="cta-sm">평가판 요청</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">개요</a> <span>/</span> <span>보정료 0원 GNSS &middot; 항재밍 스위트</span></div>
+      <span class="eyebrow">01 &middot; 보정료 0원(Zero-Subscription) PNT &middot; Nav v1.4.8 (Pro &amp; L1-Lite) &middot; ESKF v1.1.2 &middot; I/O Add-On v1.0.0</span>
+      <h1>보정료 0원 GNSS 측위 &middot; 동물 태그 &middot; 항재밍 스위트</h1>
+      <p class="lead">
+        <strong>무료 위성 보정 신호(Galileo HAS &middot; QZSS MADOCA-PPP/CLAS &middot; KASS &middot; SouthPAN)</strong>와
+        <strong>순수 ISO C99 &middot; 0-Heap 온디바이스 엔진</strong>을 결합해, 1&ndash;5 cm 특수 측량 외 대다수 단말기의
+        유료 보정 구독료(DGNSS/PPP)와 RTK용 통신비를 <strong>0원</strong>으로 전환합니다.
+        별도 리눅스 OBC 없이 기존 제어 보드나 초저전력 야생동물&middot;가축 태그 MCU에 직접 탑재되며,
+        도심 100% 가용성&middot;가상울타리 오충격 0.00%&middot;항재밍&middot;이중안테나 스푸핑 차단까지 단일 ABI로 제공합니다.
+      </p>
+
+      <div class="spec-strip">
+        <div class="spec-chip"><span>보정 구독료</span> 0원 (위성 SSR / SBAS)</div>
+        <div class="spec-chip"><span>개활지 / 도심</span> 15&ndash;30 cm / 가용성 100%</div>
+        <div class="spec-chip"><span>정적 SRAM</span> 32.4&ndash;431 KB (0 B 힙)</div>
+        <div class="spec-chip"><span>L1-Lite 동물 태그</span> 50.6 KB &middot; 오충격 0.00%</div>
+        <div class="spec-chip"><span>항재밍 &middot; 스푸핑</span> C3 60/60 &middot; -8 기선 게이트</div>
+      </div>
+
+      <div class="hero-btns" style="margin-bottom:0;">
+        <a href="#zero-sub-bench" class="btn-primary">유료 보정 대비 실측 벤치마크 보기</a>
+        <a href="#animal-tag" class="btn-secondary">동물 태그 &middot; 가상울타리 (50.6 KB)</a>
+        <a href="#convergence" class="btn-secondary">초기 수렴(0&ndash;5분) 단계별 안내</a>
+        <a href="https://github.com/jung37824" target="_blank" rel="noopener noreferrer" class="gh-btn"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub &middot; 벤치마크 &amp; ABI</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture & Regional Free Augmentation -->
+  <section>
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">보정료 0원 아키텍처 &amp; 모듈형 구성</div>
+          <h2>현행 &middot; 차기 단말기를 위한 4대 온디바이스 C99 스택</h2>
+          <p class="sec-desc">
+            동결된 3종 C99 엔진은 <code>168 B</code> 관측치&middot;<code>48 B</code> 에폭 구조체가 100% 일치해 헤더 전용 제로카피 브리지로 즉시 결합됩니다.
+            <strong>동적 힙 0 B</strong>, <strong>전역 <code>.data/.bss</code> 0 B</strong>, <strong>최대 함수 스택 &le; 784 B</strong>로
+            수신기 칩셋 벤더 종속(Lock-in) 없이 동일한 항법 성능을 보장합니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="card card-highlight">
+          <span class="pill pill-blue">등급 1 &middot; 보정료 0원 표준형</span>
+          <h3 style="margin-top:8px;">Add-On + Nav Pro</h3>
+          <p>정적 SRAM <strong>권장 약 330 KB</strong> (실측 ~257 KB) &middot; <code>96&ndash;137 &mu;s/ep</code>. IMU 없는 최소 BOM 구성으로 유료 DGNSS&middot;유료 PPP 대비 <strong>6/6 트랙 전승</strong> 및 가용성 100%를 달성합니다.</p>
+        </div>
+        <div class="card card-highlight">
+          <span class="pill pill-amber">등급 2 &middot; 도심 &middot; 항재밍 생존형</span>
+          <h3 style="margin-top:8px;">3-Engine Full Suite</h3>
+          <p>정적 SRAM <strong>권장 약 431 KB</strong> (실측 ~358 KB) &middot; <code>110&ndash;208 &mu;s/ep</code>. 6축 IMU + ESKF 4중 게이트로 도심 고가도로 스파이크(160 m &rarr; 9.45 m) 억제 및 C3 강재밍 <strong>60/60 (트랙당 10/10)</strong> 차단.</p>
+        </div>
+        <div class="card">
+          <span class="pill">경량 항재밍 / SBAS형</span>
+          <h3 style="margin-top:8px;">Add-On + ESKF</h3>
+          <p>정적 SRAM <strong>약 106 KB</strong> (Lite 17D) / <strong>약 175 KB</strong> (Full 49D) &middot; <code>19.9&ndash;29.6 &mu;s/ep</code>. L2&rarr;L5 대역 페일오버, KASS/WAAS/EGNOS 안정화 및 이중안테나 스푸핑 게이트(<code>-8</code>).</p>
+        </div>
+        <div class="card card-highlight">
+          <span class="pill pill-blue">초저전력 태그형</span>
+          <h3 style="margin-top:8px;"><a href="#animal-tag" style="color:inherit;text-decoration:none;">Nav L1-Lite &rarr;</a></h3>
+          <p>실측 <strong>50.62 KB</strong> (64 KB 권장) &middot; <code>25.15 &mu;s/ep</code>. 야생동물 추적 태그 및 가축 가상울타리 특화: <strong>오충격 0.00%</strong>, <strong>TX 에너지 -90%</strong> 및 모델 배터리 수명 <strong>3.2&ndash;8.1배</strong> 연장.</p>
+        </div>
+      </div>
+
+      <div class="sub-heading">글로벌 권역별 무료 위성 보정 인프라 (보정 구독료 0원 &middot; 통신비 0원)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>권역 / 시장</th>
+              <th>무료 위성 SSR / PPP (10&ndash;30 cm &middot; cm급)</th>
+              <th>무료 위성 SBAS (L1 / L5)</th>
+              <th>권장 코어스칼라 적용 전략</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>북미</strong> (미국 &middot; 캐나다)</td>
+              <td class="highlight-cell">Galileo HAS (E6-B, 15&ndash;30 cm)</td>
+              <td>WAAS (1.0&ndash;1.5 m)</td>
+              <td>비중국산 전대역 단일 SKU(<code>u-blox ZED-X20P</code> / <code>Septentrio mosaic-G5 P3/P3H</code>) + CoreScalar로 미 전역 보정료 $0 통일</td>
+            </tr>
+            <tr>
+              <td><strong>유럽</strong> (EU &middot; 영국 &middot; 북유럽)</td>
+              <td class="highlight-cell">Galileo HAS (E6-B, 15&ndash;30 cm)</td>
+              <td>EGNOS Open Service (1.0&ndash;1.5 m)</td>
+              <td>국가별 RTK 계약 없이 범유럽 보정료 0원 표준화; 필요 시 오픈 NTRIP(Centipede/SAPOS) 하이브리드</td>
+            </tr>
+            <tr>
+              <td><strong>일본 &amp; 동아시아</strong></td>
+              <td class="highlight-cell">QZSS CLAS (L6D, 일본 내 cm급) &middot; MADOCA-PPP (L6E, 15&ndash;30 cm)</td>
+              <td>MSAS (L1)</td>
+              <td>일본 내수 무통신 고정밀 + 미국&middot;유럽 수출형(Galileo HAS) 글로벌 단일 SKU 통합</td>
+            </tr>
+            <tr>
+              <td><strong>대한민국</strong></td>
+              <td class="highlight-cell">QZSS MADOCA-PPP (L6E) &middot; Galileo HAS (E6-B)</td>
+              <td>KASS (L1, 전국 무료 1.0&ndash;1.6 m)</td>
+              <td>현행 L1(KASS)&middot;LTE 단말(국토지리정보원 무료 NTRIP) 즉시 전환, 차기 E6/L6 무통신화</td>
+            </tr>
+            <tr>
+              <td><strong>호주 &amp; 뉴질랜드</strong></td>
+              <td class="highlight-cell">SouthPAN PVS (10&ndash;30 cm) &middot; QZSS MADOCA-PPP</td>
+              <td>SouthPAN Open Service (L1 + DFMC L5)</td>
+              <td>셀룰러 음영지(내륙&middot;항만&middot;농업&middot;해양 EEZ)에서도 통신비 0원으로 끊김 없는 자율 측위</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub-note">
+        <strong>호환 전대역(E6/L6) GNSS 모듈:</strong> 미국&middot;유럽 NDAA/보안 요건 대응 비중국산 모듈(<code>u-blox ZED-X20P</code> 55 mA, <code>Septentrio mosaic-X5 / mosaic-G5 P3 &middot; P3H</code> SBF 네이티브) 및 민수 양산 원가 최적화 모듈 모두 지원. v1.0.0 기본 내장 프로토콜: UBX, SBF, RTCM 10403.3(기존 RTK 하이브리드 호환), NMEA. 칩셋 확정 시 권역별 위성 SSR 디코더를 맞춤형 NRE로 통합합니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- Benchmark 1: Paid vs Zero-Subscription -->
+  <section id="zero-sub-bench" class="section-alt">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">실측 벤치마크 01 &middot; 유료 보정군 vs. CoreScalar 보정료 0원</div>
+          <h2>도쿄 &middot; 나고야 도심 협곡 6트랙 실측 비교 (PPC-Dataset)</h2>
+          <p class="sec-desc">
+            일본 도쿄&middot;나고야 고층 빌딩&middot;고가도로 실측 데이터셋(<strong>PPC-Dataset 6트랙</strong>, 1 Hz Clean)에서
+            기준국 기반 유료 보정군과 기준국&middot;통신 없는 CoreScalar 0원 구성을 동일 조건(힙 0 B &middot; NaN 0건)으로 검증했습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>비교 모델 (6트랙 1 Hz Clean)</th>
+              <th>보정료 &middot; 통신비</th>
+              <th>출력 가용성</th>
+              <th>1 Hz P50 범위</th>
+              <th>1 Hz 2D RMS 범위</th>
+              <th>최대 스파이크 (도쿄 run1 / run2)</th>
+              <th>핵심 요약</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>유료 기본 DGNSS</strong> (RTKLIB DGNSS, 기준국)</td>
+              <td class="bad-cell">유료</td>
+              <td>98.4&ndash;100%</td>
+              <td>1.42&ndash;6.23 m</td>
+              <td>6.86&ndash;36.88 m</td>
+              <td class="bad-cell">593.6 m / 39.8 m</td>
+              <td>코드 차분 방식 유료 단말</td>
+            </tr>
+            <tr>
+              <td><strong>유료 상용 PPP</strong> (RTKLIB Final PPP, 무잡음 정밀궤도)</td>
+              <td class="bad-cell">유료</td>
+              <td>65.0&ndash;94.8%</td>
+              <td>1.14&ndash;1.96 m</td>
+              <td>2.38&ndash;12.38 m</td>
+              <td class="bad-cell">152.2 m / 199.5 m</td>
+              <td>유료 구독형 글로벌 단독 단말</td>
+            </tr>
+            <tr>
+              <td><strong>유료 RTK 단독 참고</strong> (2E_IO_NAV, 기준국)</td>
+              <td class="bad-cell">유료</td>
+              <td>Fix 5.2&ndash;38.5%</td>
+              <td>0.27&ndash;1.13 m</td>
+              <td>3.58&ndash;27.61 m</td>
+              <td>&mdash;</td>
+              <td>도심 단절 참고 <em>(1&ndash;5 cm 정밀 측량 제외)</em></td>
+            </tr>
+            <tr class="summary-row">
+              <td>CoreScalar 0원 표준형 (Add-On + Nav Pro, IMU 미탑재)</td>
+              <td class="good-cell">0원</td>
+              <td class="good-cell">100.0%</td>
+              <td class="highlight-cell">0.53&ndash;1.31 m (평균 0.93 m)</td>
+              <td class="highlight-cell">1.50&ndash;8.73 m (평균 4.60 m)</td>
+              <td>160.0 m / 42.8 m</td>
+              <td><strong>유료 DGNSS &middot; 유료 PPP 대비 6전 전승</strong></td>
+            </tr>
+            <tr class="summary-row">
+              <td>CoreScalar 0원 생존형 (3-Engine Suite, 6축 IMU 탑재)</td>
+              <td class="good-cell">0원</td>
+              <td class="good-cell">100.0%</td>
+              <td>0.61&ndash;12.95 m (도쿄 0.61&ndash;1.56 m)</td>
+              <td>도쿄 <strong>1.58&ndash;5.12 m</strong></td>
+              <td class="good-cell">9.45 m / 11.87 m</td>
+              <td><strong>고가도로 스파이크 최우수 억제 &middot; C3 재밍 60/60 (트랙당 10/10) 차단</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub-note">
+        <strong>공정성 및 투명성 고지:</strong> 본 솔루션은 서브미터 DGNSS 및 데시미터 유료 PPP/SSR 구독 대체를 목표로 하며, 개활지 1&ndash;5 cm 정밀 측량용 RTK는 제외합니다(단, 기존 <code>RTCM3</code> 기준국과 단일 펌웨어 하이브리드 연동 지원). 유료 PPP 대조군에는 오차 없는 사후 정밀 궤도(Final SP3/CLK)를 제공한 반면, CoreScalar 0원 구성에는 실시간 Galileo HAS / MADOCA-PPP 방송 정확도를 모사한 상관 SISRE 잡음(궤도 5 cm, 시계 8 cm, &tau;=300 s)을 불리하게 인입한 보수적 평가 결과입니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- Initial Convergence Behavior (0-5 Min) -->
+  <section id="convergence">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">현장 도입 투명성 안내</div>
+          <h2>초기 수렴 구간(0&ndash;5분) 단계별 정확도 및 실측 근거</h2>
+          <p class="sec-desc">
+            무료 위성 SSR의 「초기 수렴 2&ndash;5분」은 위치가 나오지 않는 공백 시간이 아닙니다.
+            전원 인가 직후부터 위치가 연속 출력되며 시간 경과에 따라 오차가 단계적으로 좁혀집니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="sub-heading">1. 초기 수렴 구간(0&ndash;5분) 단계별 정확도 (Cold Start 기준)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>경과 시간 (Cold Start 기준)</th>
+              <th>동작 상태</th>
+              <th>기대 수평 정확도 (개활지)</th>
+              <th>기대 수평 정확도 (도심 &middot; IMU 결합 시)</th>
+              <th>현장 운용 가능 수준</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>0 &ndash; 30초</strong> (보정 수신 대기)</td>
+              <td>방송궤도력 이중주파수 코드/도플러 단독 (또는 SBAS 병행)</td>
+              <td>1.0 &ndash; 2.0 m (SBAS 시 1.0&ndash;1.5 m)</td>
+              <td>2.0 &ndash; 4.5 m</td>
+              <td>즉시 위치 출력 개시 &middot; 일반 GPS(3&ndash;5 m / 도심 10&ndash;30 m) 대비 이미 안정</td>
+            </tr>
+            <tr>
+              <td><strong>30초 &ndash; 1분</strong> (SSR 수신 개시)</td>
+              <td>위성 SSR(HAS E6-B &middot; MADOCA L6E) 첫 프레임 수신 &middot; PPP 플로트 진입</td>
+              <td class="highlight-cell">0.5 &ndash; 1.2 m</td>
+              <td>1.0 &ndash; 2.5 m</td>
+              <td>기본 유료 DGNSS 수준 진입 &middot; 일반 주행 및 관제 즉시 가능</td>
+            </tr>
+            <tr>
+              <td><strong>1분 &ndash; 2분</strong> (반송파 수렴 중)</td>
+              <td>이중주파수 반송파 모호성 추정 안정화 구간</td>
+              <td class="highlight-cell">0.3 &ndash; 0.6 m</td>
+              <td>0.6 &ndash; 1.8 m</td>
+              <td>서브미터(1 m 미만) 안정화 &middot; 보도/차도 및 차선급 구분 진입</td>
+            </tr>
+            <tr class="summary-row">
+              <td>2분 &ndash; 5분 이후 (수렴 완료)</td>
+              <td>위성 SSR-PPP 정상 수렴 유지</td>
+              <td class="good-cell">0.15 &ndash; 0.30 m</td>
+              <td class="good-cell">0.5 &ndash; 1.5 m (가용성 100%)</td>
+              <td>최종 목표 정밀도 도달 &middot; 고가도로/터널 통과 시 IMU 코스팅으로 재수렴 지연 억제</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub-note">
+        실제 위성 방송에서 첫 SSR 보정 메시지를 모두 수신하는 시간은 Galileo HAS E6-B 약 10&ndash;30초, QZSS MADOCA-PPP L6E 약 30&ndash;60초 수준입니다.
+      </p>
+
+      <div class="grid-3" style="margin-top:24px;">
+        <div class="card card-highlight">
+          <span class="pill pill-blue">Warm Start 실측 (tokyo/run2)</span>
+          <h3 style="margin-top:8px;">초기 0&ndash;108초 1 Hz 수렴 곡선</h3>
+          <ul>
+            <li><strong>0 &rarr; 10초:</strong> <code>0.79 m &rarr; 0.50 m</code> (유료 비교군 <code>1.73 &rarr; 1.61 m</code>)</li>
+            <li><strong>10 &ndash; 60초:</strong> <code>0.30 &ndash; 0.57 m</code> 유지 (56초에 <strong>0.30 m</strong> 진입)</li>
+            <li><strong>60 &ndash; 108초:</strong> <code>0.18 &ndash; 0.45 m</code> (1&ndash;2분 구간 20&ndash;40 cm대 안착)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="pill">대기 모드 (Hot / Warm Start)</span>
+          <h3 style="margin-top:8px;">운행 개시 직후 2분 대기 소멸</h3>
+          <p>공유 PM&middot;배달 로봇&middot;도킹 드론/잔디깎이처럼 대기 중 저전력으로 GNSS 수신기와 SSR 캐시를 유지하면 0&ndash;30초 대기가 사라지고 출발 직후부터 <strong>0.3&ndash;0.8 m급</strong>으로 동작합니다.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-amber">고가도로 통과 후 재수렴 방어</span>
+          <h3 style="margin-top:8px;">ESKF IMU 코스팅 연속성</h3>
+          <p>칩셋 단독 PPP는 고가도로를 통과해 위성 잠금이 끊기면 1&ndash;3분 수렴을 처음부터 반복하지만, CoreScalar 3-Engine Suite는 <strong>ESKF IMU 코스팅</strong>으로 단절 구간을 메워 재수렴 지연을 최소화합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benchmark 2: Anti-Jamming, Raw UBX & Dual-Antenna Defense -->
+  <section id="antijam" class="section-alt">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">실측 벤치마크 02 &middot; 항재밍 &middot; 원시 파싱 &middot; 이중안테나 스푸핑 방어</div>
+          <h2>실물 ZED-F9P 원시 주입, Nav E2E 및 신호 계층 방어</h2>
+          <p class="sec-desc">
+            실물 u-blox ZED-F9P(Zenodo JammerTest 2024)와 Septentrio mosaic-X5 로그에서
+            <strong>힙 호출 0건</strong>, <strong>NaN/Inf 0건</strong>, <strong><code>libstdc++</code> 미의존</strong>으로 검증했습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="sub-heading">1. 실물 u-blox ZED-F9P 원시 <code>.ubx</code> 직접 주입 (84.55 MB Zenodo JammerTest)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>원시 <code>.ubx</code> 파일 (시나리오)</th>
+              <th>용량 [MB]</th>
+              <th>UBX 프레임</th>
+              <th><code>RXM-RAWX</code> 에폭</th>
+              <th>실시간 <code>SFRBX</code></th>
+              <th><code>MON-RF</code> 경보</th>
+              <th>L2&rarr;L5 페일오버</th>
+              <th>반파장 마스킹</th>
+              <th>평균 속도 [&mu;s/ep]</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1.6.4 Jamming</strong></td>
+              <td>19.13</td>
+              <td>23,294</td>
+              <td>6,627</td>
+              <td>37</td>
+              <td>1</td>
+              <td class="highlight-cell">4,638</td>
+              <td><strong>779</strong></td>
+              <td class="good-cell">9.55</td>
+            </tr>
+            <tr>
+              <td><strong>2.1.3 / 2.1.2 Spoof Jump</strong></td>
+              <td>42.96</td>
+              <td>60,023</td>
+              <td>18,355</td>
+              <td>45</td>
+              <td>214</td>
+              <td class="highlight-cell">28,406</td>
+              <td><strong>481</strong></td>
+              <td class="good-cell">6.08</td>
+            </tr>
+            <tr>
+              <td><strong>3.1.1 / 3.1.2 Meaconing</strong></td>
+              <td>22.46</td>
+              <td>28,179</td>
+              <td>8,165</td>
+              <td>55</td>
+              <td>17</td>
+              <td class="highlight-cell">6,700</td>
+              <td><strong>2,145</strong></td>
+              <td class="good-cell">10.28</td>
+            </tr>
+            <tr class="summary-row">
+              <td>합계 (0 B 힙 &middot; NaN 0건)</td>
+              <td>84.55</td>
+              <td>111,496</td>
+              <td>33,147</td>
+              <td>137</td>
+              <td>232</td>
+              <td class="highlight-cell">39,744</td>
+              <td>3,405</td>
+              <td class="good-cell">6.08&ndash;10.28</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sub-heading">2. CoreScalar Nav v1.4.8 종단간(E2E) 하이브리드 RTK/PPP 검증 (오고정 0건)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>데이터셋 / 시나리오</th>
+              <th>Nav 엔진 모드</th>
+              <th>유효 에폭</th>
+              <th>Fixed율</th>
+              <th>False-Fix</th>
+              <th>2D RMS [m]</th>
+              <th>평균 속도 [&mu;s/ep]</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>sample_urban_drive</strong> (이동국+기준국)</td>
+              <td><strong>Pro <code>GROUND_RTK</code> / <code>HYBRID</code></strong></td>
+              <td>120 / 120</td>
+              <td class="highlight-cell">100.0%</td>
+              <td class="good-cell">0</td>
+              <td class="good-cell">0.0022 (2.2 mm)</td>
+              <td>61.19 / 62.07</td>
+            </tr>
+            <tr>
+              <td><strong>sample_urban_drive</strong> (이동국+기준국)</td>
+              <td><strong>L1-Lite <code>GROUND_RTK</code></strong></td>
+              <td>120 / 120</td>
+              <td class="highlight-cell">98.3%</td>
+              <td class="good-cell">0</td>
+              <td class="good-cell">0.0445 (4.45 cm)</td>
+              <td>25.15</td>
+            </tr>
+            <tr>
+              <td><strong>JT0_clean</strong> (기준국 없음)</td>
+              <td>Pro <code>GROUND_PPP</code> / <code>HYBRID</code></td>
+              <td>421 / 421</td>
+              <td>&mdash;</td>
+              <td class="good-cell">0</td>
+              <td><strong>0.4165</strong></td>
+              <td>114.37 / 111.17</td>
+            </tr>
+            <tr>
+              <td><strong>JT1_jamming</strong> (재밍 후 복구)</td>
+              <td>Pro <code>GROUND_PPP</code> / <code>HYBRID</code></td>
+              <td>891 / 1,061</td>
+              <td>&mdash;</td>
+              <td class="good-cell">0</td>
+              <td><strong>0.6546</strong> (정상 0.39 m)</td>
+              <td>98.84 / 95.77</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-3" style="margin-top:24px;">
+        <div class="card">
+          <span class="pill">이중안테나 기선 게이트</span>
+          <h3 style="margin-top:8px;">1.00 m &plusmn; 0.15 m 스푸핑 차단</h3>
+          <p><code>UBX RELPOSNED</code>, <code>SBF AttEuler</code>, 외부 NED, <code>$xxHDT</code>를 중재합니다. 스푸핑 붕괴(<code>0.30 m</code>)&middot;신장(<code>2.40 m</code>) 시 <code>CS_IO_ERR_REJECTED (-8)</code>로 즉시 차단하고 구버전 헤딩을 재사용하지 않습니다.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-blue">5위성군 &middot; 4종 프로토콜</span>
+          <h3 style="margin-top:8px;">UBX &middot; SBF &middot; RTCM3 &middot; NMEA</h3>
+          <p>3채널(Rover/Base/Aux) 자동 감지 프레이머가 1바이트 분할&middot;CRC 손상 패킷을 처리(최대 스택 <code>736 B</code>)하며, L2&rarr;L5 항재밍 대역 페일오버와 반파장 마스킹을 수행합니다.</p>
+        </div>
+        <div class="card">
+          <span class="pill pill-amber">시스템 역할 경계</span>
+          <h3 style="margin-top:8px;">수신기 후단 경량 안전망</h3>
+          <p>수신기 관측치 계층에서 결정론적으로 동작하며, RF 앞단 물리 노치 필터나 군용 CRPA 물리 널링을 통째로 대체하기보다 후단 안전망으로 결합할 때 가장 효과적입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benchmark 3: Ultra-Low-Power Wildlife Animal Tag & Livestock Virtual Fence -->
+  <section id="animal-tag">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">실측 벤치마크 03 &middot; 초저전력 야생동물 태그 &amp; 가축 가상울타리 (Nav v1.4.8 L1-Lite)</div>
+          <h2>야생동물 추적 태그 및 가축 가상울타리 실측 벤치마크 (정적 50.62 KB)</h2>
+          <p class="sec-desc">
+            간헐 버스트(Intermittent-Burst) 방식의 L1 단일주파수 야생동물 추적 칼라 및 가축 가상울타리 태그의 Cortex-M4F 탑재용
+            순수 ISO C99 엔진(<code>51,840 B</code> / <code>50.62 KB</code> 정적 SRAM, <strong>동적 힙 0 B</strong>, <code>ABI 0x010402</code>, 공개 심볼 7개)입니다.
+            품질 게이트 조기 RF 차단, 가상울타리 오충격 0건, 온보드 10-Fix 배치 전송을 단일 엔진으로 구현합니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="sub-heading">1. 실측 RINEX 조기 RF 차단 (T1, 392버스트) 및 수관 &middot; 가상울타리 스트레스 (T2)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>솔버 (<code>Nav v1.4.8 L1-Lite</code>)</th>
+              <th>T1 실측 RINEX 5초 P50 / P95</th>
+              <th>T1 5초 &lt;10 m</th>
+              <th>T1 평균 RF 시간 / 재시도</th>
+              <th>T1 차단 시 &gt;20 m 스파이크</th>
+              <th>T2 수관 5초 P50 / &lt;10 m</th>
+              <th>T2 가상울타리 오충격 (&gt;5 m)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="summary-row">
+              <td><strong>CS Burst-PPP</strong> (가상울타리 권장)</td>
+              <td class="highlight-cell">1.67 m / 17.34 m</td>
+              <td class="good-cell">91.3%</td>
+              <td class="good-cell">1.26 s / 0.5%</td>
+              <td class="good-cell">4.3%</td>
+              <td class="highlight-cell">2.53 m / 95.5%</td>
+              <td class="good-cell"><strong>0.00%</strong> (최대 3.33 m, NLOS 0.00%)</td>
+            </tr>
+            <tr>
+              <td><strong>CS WLS (Full)</strong></td>
+              <td class="highlight-cell">1.65 m / 15.09 m</td>
+              <td class="good-cell">92.7%</td>
+              <td>1.36 s / 0.8%</td>
+              <td class="good-cell">4.3%</td>
+              <td class="highlight-cell">2.40 m / 96.0%</td>
+              <td>0.78% (최대 6.82 m, NLOS 1.67%)</td>
+            </tr>
+            <tr>
+              <td>CS WLS (no IGG-III)</td>
+              <td>1.83 m / 21.77 m</td>
+              <td>84.8%</td>
+              <td>5.76 s / 16.6%</td>
+              <td>6.2%</td>
+              <td>3.62 m / 93.5%</td>
+              <td>0.67% (최대 5.79 m, NLOS 1.67%)</td>
+            </tr>
+            <tr>
+              <td>RTKLIB L1 Single (품질 게이트 없음)</td>
+              <td class="bad-cell">4.56 m / 43.34 m</td>
+              <td class="bad-cell">69.0%</td>
+              <td>1.00 s* / 0.0%</td>
+              <td class="bad-cell">15.1%</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub-note">
+        *T1은 PPC-Dataset 실측 6트랙 392개 간헐 버스트 기준이며, RTKLIB <code>.xyz</code> 출력에는 PDOP/RMS가 없어 <code>sats_used &ge; 5</code> 프록시만 평가되었습니다(차단 시간 1.00 s이나 &gt;20 m 스파이크 15.1%, 차단 P95 45.3 m 발생). T2 가상울타리는 경계 3 m 내측 1,800초 방목 중 주기적 10초 +25 m NLOS 다중경로 주입 조건입니다.
+      </p>
+
+      <div class="sub-heading">2. 하드웨어 전류 모델 태그 배터리 수명 (T3, 실효 Hot-Start RF 3.77초 &middot; Li-SOCl<sub>2</sub> 10년 상한)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>상용 태그 등급 (가용 용량 80%)</th>
+              <th>일 측위 횟수</th>
+              <th>CS 12 mA 일 소비 [mAh/일]</th>
+              <th>CoreScalar 12 mA 수명</th>
+              <th>기존 20초 (12 mA)</th>
+              <th>기존 20초 (22 mA)</th>
+              <th>3년 목표 최대 일 측위</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>ATS W500급</strong> (1&times; AA, 2,000 mAh)</td>
+              <td>3</td>
+              <td>2.3977</td>
+              <td class="highlight-cell">2.28년</td>
+              <td>2.14년</td>
+              <td>2.01년</td>
+              <td>N/A (VHF 8시간/일 상한)</td>
+            </tr>
+            <tr>
+              <td><strong>Lotek LiteTrack 330</strong> (1C, 6,000 mAh)</td>
+              <td>24</td>
+              <td>1.2947</td>
+              <td class="good-cell"><strong>&gt;10년</strong> (이론 12.69년)</td>
+              <td>6.34년</td>
+              <td>4.19년</td>
+              <td class="highlight-cell"><strong>254회</strong> (기존 36회)</td>
+            </tr>
+            <tr class="summary-row">
+              <td><strong>Lotek LiteTrack 330</strong> (1C, 6,000 mAh)</td>
+              <td>144</td>
+              <td>3.4683</td>
+              <td class="good-cell"><strong>4.74년</strong> (3.2&ndash;5.6배)</td>
+              <td>1.46년</td>
+              <td class="bad-cell">0.85년</td>
+              <td class="highlight-cell"><strong>254회</strong> (기존 36회)</td>
+            </tr>
+            <tr>
+              <td><strong>G5M-D / VERTEX급</strong> (1D, 13,600 mAh)</td>
+              <td>72</td>
+              <td>2.6641</td>
+              <td class="good-cell"><strong>&gt;10년</strong> (이론 13.98년)</td>
+              <td>5.68년</td>
+              <td>3.53년</td>
+              <td class="highlight-cell"><strong>610회</strong> (기존 86회)</td>
+            </tr>
+            <tr class="summary-row">
+              <td><strong>가축 가상울타리 태그</strong> (1,800 mAh)</td>
+              <td>288</td>
+              <td>4.4566</td>
+              <td class="good-cell"><strong>1.11년</strong> (4.5&ndash;8.1배)</td>
+              <td class="bad-cell">0.25년</td>
+              <td class="bad-cell">0.14년</td>
+              <td class="highlight-cell"><strong>90회</strong> (기존 10회)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub-note">
+        <strong>투명성 및 모델링 전제:</strong> 배터리 수명은 데이터시트 전류 기반 SIL 모델(Hardware-Modeled Energy)이며, CoreScalar 실효 RF 시간 <code>3.766초</code>(Hot-Start 락인 2.5초 + 연산 1.26초 &times; 재시도 1.0051) 대 기존 고정 <code>20.0초</code>, Cortex-M4F <code>0.0663 mAs/fix</code>, 슬립 <code>15 &mu;A</code>, VHF <code>0.25 mA</code>를 적용했습니다. Warm/Hot Start는 단말 내 캐시&middot;예측 궤도력 보유를 전제로 합니다(순수 Cold Start는 방송 궤도력 물리 수신에 약 30초 소요). 10년을 초과하는 수명은 <strong>Li-SOCl<sub>2</sub> 실용 보존수명 10년 상한</strong>으로 표기했습니다(괄호 안은 이론 전하 예산치).
+      </p>
+
+      <div class="grid-3" style="margin-top:24px;">
+        <div class="card card-highlight">
+          <span class="pill pill-blue">T4 &middot; 온보드 대 클라우드 전송</span>
+          <h3 style="margin-top:8px;">업링크 TX 에너지 -90.0%</h3>
+          <p>온보드 연산으로 측위 페이로드를 원시 클라우드 스냅샷(<code>120 B</code>)에서 <code>10 B</code>로 압축하고 10-Fix 배치 전송(<code>2.4회</code> vs. <code>24회/일</code>, <code>480</code> vs. <code>4,800 mAs/일</code>)해 1C 수명을 <code>8.16년</code>에서 <strong>&gt;10년</strong>(이론 20.19년, <code>2.47배</code>)으로 연장합니다.</p>
+        </div>
+        <div class="card card-highlight">
+          <span class="pill pill-blue">T5 &middot; RF:CPU 에너지 감사</span>
+          <h3 style="margin-top:8px;">RF 대 CPU 비율 681:1</h3>
+          <p>Cortex-M4F 연산 에너지(<code>0.0663 mAs/버스트</code>)는 3.77초 RF 에너지(<code>45.2 mAs</code>)의 <strong>0.15%</strong>(1.26초 연산 창 대비 <code>0.44%</code>)에 불과해 엄격한 <code>&lt; 0.5%</code> 오버헤드 게이트를 통과했습니다.</p>
+        </div>
+        <div class="card">
+          <span class="pill">T5 &middot; 임베디드 ABI 감사</span>
+          <h3 style="margin-top:8px;">50.62 KB SRAM &middot; 힙 0 B</h3>
+          <p>동결된 <code>ABI 0x010402</code>는 정확히 <strong>7개 C99 심볼</strong>만 공개하며 <code>libc</code>/<code>libm</code>만 링크(<code>libstdc++</code> 미의존)하고, 호출자 소유 정적 SRAM <code>51,840 B</code> 내에서 동적 할당 없이 동작합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Target Verticals & Industry Matching -->
+  <section class="section-alt">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-tag">산업군별 적용 매트릭스</div>
+          <h2>8대 핵심 모빌리티 &middot; 로봇 &middot; 해양 &middot; 태그 분야 권장 구성</h2>
+          <p class="sec-desc">
+            보정료와 현장 기준국 비용, 도심 멀티패스&middot;재밍 이슈가 큰 주요 OEM 산업군별 최적 도입 조합입니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>적용 산업군</th>
+              <th>핵심 비용 &middot; 기술 병목</th>
+              <th>권장 코어스칼라 구성</th>
+              <th>핵심 기대 효과 (보정료 0원)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>공유 PM (킥보드 &middot; 전기자전거)</strong></td>
+              <td>지자체 주차존(1&ndash;2 m) 견인비 vs. 유료 SSR 고정비</td>
+              <td><code>3-Engine Suite</code> (431 KB) 또는 <code>Add-On + ESKF</code> + 휠 오도미터</td>
+              <td>보정료 0원 &middot; 도심 P50 0.5&ndash;1.5 m &middot; 가용성 100%</td>
+            </tr>
+            <tr>
+              <td><strong>무선 로봇 잔디깎이</strong></td>
+              <td>$300&ndash;$900 로컬 기준국 또는 본사 평생 NetRTK&middot;4G OPEX</td>
+              <td><code>3-Engine Suite</code> + Galileo HAS / MADOCA + AI 비전&middot;LiDAR 앵커</td>
+              <td>기준국 0원 &middot; 클라우드 보정 OPEX 0원 &middot; 수목 음영 연속성(0.4&ndash;1.2 m)</td>
+            </tr>
+            <tr>
+              <td><strong>자율 배달 &middot; 순찰 로봇</strong></td>
+              <td>적설&middot;야간&middot;빌딩숲 시각 SLAM 이탈 및 원격 관제 인건비</td>
+              <td><code>3-Engine Suite</code> (431 KB) + 지상 ZUPT/NHC/휠 프리셋</td>
+              <td>개활지 15&ndash;30 cm / 도심 0.5&ndash;1.5 m 전역 앵커 &middot; 원격 개입률 축소</td>
+            </tr>
+            <tr>
+              <td><strong>상업 &middot; 국방 드론 (UAV)</strong></td>
+              <td>유료 NTRIP(연 $400&ndash;$2,500), 5G 음영 &amp; 전자전 재밍</td>
+              <td><code>3-Engine Suite</code> + UAV 6-DOF 프리셋 (비중국산 <code>ZED-X20P</code>/<code>mosaic-G5</code>)</td>
+              <td>기존 FC MCU 직접 탑재 &middot; 보정료 $0 &middot; C3 강재밍 60/60 차단</td>
+            </tr>
+            <tr>
+              <td><strong>해양 무인수상정 (USV)</strong></td>
+              <td>연 $3k&ndash;$15k L-Band 구독, 위성통신 장애 &amp; 해상 스푸핑</td>
+              <td><code>3-Engine Suite</code> + 이중안테나 <code>-8</code> 게이트 (<code>mosaic-G5 P3H</code>)</td>
+              <td>대양 15&ndash;30 cm 보정료 $0 &middot; 위성통신 대역폭 0 bps &middot; 스푸핑 방어</td>
+            </tr>
+            <tr>
+              <td><strong>자동화 항만 물류 (RTG &middot; 스트래들)</strong></td>
+              <td>전용 기준국 시공&middot;RF 허가 &amp; 1-over-6 철제 컨테이너 협곡</td>
+              <td><code>3-Engine Suite</code> + 이중안테나 게이트 + <code>RTCM3</code> 하이브리드</td>
+              <td>무기준국 브라운필드 Auto-TOS 개조(15&ndash;30 cm) + 항만 항스푸핑</td>
+            </tr>
+            <tr>
+              <td><strong>골프카트 &middot; 야외 특수차량 관제</strong></td>
+              <td>수목 하부 오정지(Cart-Locking) vs. 현장 RTK 기준국 비용</td>
+              <td><code>3-Engine Suite</code> + 차량 CAN 휠 속도 &amp; IMU (<code>ZED-X20P</code>)</td>
+              <td>현장 기준국 0원 &middot; 페어웨이 15&ndash;30 cm / 수목 0.4&ndash;1.2 m 정밀 지오펜싱</td>
+            </tr>
+            <tr>
+              <td><strong>야생동물 &middot; 가축 가상울타리 태그</strong></td>
+              <td>극소 SRAM&middot;배터리 제약, 클라우드 업링크 소모 및 GPS 튐 오충격</td>
+              <td><code>Nav L1-Lite</code> (실측 50.62 KB, 64 KB 권장, <code>CS Burst-PPP</code>)</td>
+              <td><strong>오충격 0.00%</strong> &middot; <strong>TX 에너지 -90%</strong> &middot; 배터리 수명 <strong>3.2&ndash;8.1배</strong> 연장</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="border-bottom:none;">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h3>보유 중인 주행 &middot; 비행 &middot; 태그 로그로 성능을 먼저 확인해 보세요</h3>
+          <p>
+            익명화된 UBX/SBF/RTCM3/RINEX 원시 GNSS + IMU 로그 1&ndash;2개 트랙만 전달해 주시면 1주 내 무료 오프라인 리플레이 비교 결과를 제공하며,
+            AES-256 암호화 평가판 SDK(<code>libcs_gnss_io</code>, <code>libcs_eskf</code>, <code>libcs_nav</code>, <code>libcs_nav_l1</code>) 발급도 가능합니다.
+          </p>
+          <div class="cta-checklist">
+            <span>1. 희망 구성 (0원 표준형 330 KB &middot; 3-Engine 431 KB &middot; L1-Lite 동물 태그 50.6 KB)</span>
+            <span>2. 대상 MCU/OS (Cortex-M4F/M7/R &middot; RTOS &middot; ARM64 &middot; Linux x86_64)</span>
+          </div>
+        </div>
+        <div>
+          <a href="mailto:k.jung@corescalar.com?subject=%5B%EB%B3%B4%EC%A0%95%EB%A3%8C%200%EC%9B%90%20GNSS%20PoC%20%EB%AC%B8%EC%9D%98%5D%20%EC%BD%94%EC%96%B4%EC%8A%A4%EC%B9%BC%EB%9D%BC" class="btn-primary">
+            보정료 0원 PoC 요청
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <strong>주식회사 코어스칼라 (CoreScalar Inc.)</strong> &middot; 대표이사: 정기만<br />
+      세종특별자치시 남세종로 454 &middot; 이메일: <a href="mailto:k.jung@corescalar.com">k.jung@corescalar.com</a> &middot; ORCID: <a href="https://orcid.org/0009-0007-7283-2083" target="_blank" rel="noopener noreferrer">0009-0007-7283-2083</a>
+      <div class="footer-links">
+        <a href="index.html">개요</a> &middot;
+        <a href="gnss.html">GNSS &middot; 보정료 0원</a> &middot;
+        <a href="#animal-tag">동물 태그</a> &middot;
+        <a href="gnc.html">위성 GNC</a> &middot;
+        <a href="nav-stack.html">통합 항법 스택</a> &middot;
+        <a href="dem.html">6-DOF DEM</a> &middot;
+        <a href="https://github.com/jung37824" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <div style="font-size:0.82rem;margin-top:6px;">&copy; 2026 CoreScalar Inc. All rights reserved. Patent pending.</div>
+    </div>
+    <div class="footer-right">
+      <div><a href="../gnss.html">English Version (영문 페이지)</a></div>
+      <span class="inception-badge-box">
+        <img src="../assets/nvidia-inception-program-badge-rgb-for-screen.png" alt="NVIDIA Inception Program Member" />
+      </span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
